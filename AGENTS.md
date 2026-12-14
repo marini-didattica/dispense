@@ -18,6 +18,8 @@ in `../slides`. The visual language comes from `../marini-didattica.github.io`.
 
 - Use `##` for a slide topic/section and `###` for its subsections. Do not add
   `#` headings: the module title is rendered by the layout from frontmatter.
+- Quote frontmatter strings that contain a colon (`:`), e.g.
+  `summary: "Un programma completo: ..."`.
 - Keep the original Italian prose. Convert slide punctuation to normal prose,
   but do not rewrite explanations or invent content.
 - Remove Slidev frontmatter, `---` slide separators, layout directives
