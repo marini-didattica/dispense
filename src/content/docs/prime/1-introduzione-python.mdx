@@ -5,11 +5,18 @@ order: 1
 summary: Le regole d'oro, i mattoni del linguaggio e la nomenclatura per scrivere i primi programmi in Python.
 ---
 
-*Le regole d'oro per scrivere codice*
+## Le regole d'oro del codice
 
-## Il computer prende alla lettera
+Un computer esegue esattamente ciò che è scritto, senza indovinare l'intenzione. Per programmare servono precisione e la capacità di seguire il programma passo passo.
 
-Noi, tra umani, ci capiamo anche con errori e ambiguità: una parola storta, una virgola fuori posto, e ci arrangiamo.
+- **Il computer prende alla lettera**: ogni errore è un'informazione da leggere.
+- **Una istruzione alla volta**, dall'alto verso il basso; l'eccezione sono i cicli.
+- **La sintassi è precisa**: spazi, caratteri, parentesi e maiuscole contano.
+- **Fai la traccia**: esegui il codice a mano per capire e correggere.
+
+<Collapse title="Il computer prende alla lettera">
+
+Tra umani ci capiamo anche con errori e ambiguità: una parola storta, una virgola fuori posto, e ci arrangiamo.
 
 > "vai a comprare il pane e, se ci sono, prendi anche le uova"
 
@@ -17,7 +24,9 @@ Un computer **no**: esegue esattamente, e solo, ciò che è scritto. Non indovin
 
 > **N.B.** Imparare a programmare è soprattutto imparare a essere **precisi**. Un errore non è una fatalità: è un'informazione da leggere.
 
-## Regola 1 — Una istruzione alla volta
+</Collapse>
+
+<Collapse title="Regola 1 — Una istruzione alla volta (e l'eccezione dei cicli)">
 
 Il codice viene eseguito **istruzione per istruzione**, **dall'alto verso il basso**.
 
@@ -33,9 +42,7 @@ print("terza")     # 3ª
 
 > **N.B.** "Riga per riga" non significa "tutte le righe": un ramo di `if` escluso non viene eseguito **affatto**.
 
-## L'eccezione: i cicli
-
-Un **ciclo** ripete lo stesso blocco più volte. È l'unico punto in cui l'esecuzione **torna indietro**.
+**L'eccezione: i cicli.** Un **ciclo** ripete lo stesso blocco più volte. È l'unico punto in cui l'esecuzione **torna indietro**.
 
 ```python
 i = 0
@@ -49,10 +56,11 @@ Passo passo: `i = 0` → stampa `0` → `i = 1` → stampa `1` → `i = 2` → s
 
 > **N.B.** A ogni **iterazione** il blocco riparte dall'alto verso il basso. Quando il ciclo finisce, si riprende dalla riga **successiva** al ciclo.
 
-## Regola 2 — La sintassi è precisa
+</Collapse>
 
-In italiano, con una parola inventata o una punteggiatura sbagliata, spesso ti capiscono lo stesso.
-**Da un computer no**: se qualcosa è scritto male, il programma **non parte** e segnala un errore.
+<Collapse title="Regola 2 — La sintassi è precisa">
+
+In italiano, con una parola inventata o una punteggiatura sbagliata, spesso ti capiscono lo stesso. **Da un computer no**: se qualcosa è scritto male, il programma **non parte** e segnala un errore.
 
 Per il computer **conta tutto**:
 
@@ -63,7 +71,34 @@ Per il computer **conta tutto**:
 
 > **N.B.** Python non tira a indovinare: o il codice è esatto, o si ferma con un **errore di sintassi**.
 
-## Dove possiamo scrivere "liberamente"
+</Collapse>
+
+<Collapse title="Regola 3 — Esegui tu il codice, a mano">
+
+Quando il programma non fa quello che pensavi, **non tirare a indovinare**: prendi carta e penna e fai la **traccia**, cioè esegui il codice **una riga alla volta**, annotando il valore delle variabili.
+
+```python
+i = 0
+while i < 3:
+    print(i)
+    i = i + 1
+print("fine")
+```
+
+> **N.B.** Essere precisi e sapersi immaginare il programma passo passo: è quasi tutto qui.
+
+</Collapse>
+
+## Sintassi, indentazione e commenti
+
+La sintassi di Python è rigida, ma esistono pochi spazi di libertà: righe vuote, spazi non a inizio riga, commenti e stringhe. L'indentazione invece è vera e propria sintassi.
+
+- **Spazi e maiuscole contano**: Python si ferma al primo errore di sintassi.
+- **Puoi andare a capo** tra istruzioni e dentro parentesi.
+- **L'indentazione identifica i blocchi**: 1 tab per livello, senza mescolare tab e spazi.
+- **I commenti** iniziano con `#` e servono a spiegare il codice a un umano.
+
+<Collapse title="Dove possiamo scrivere liberamente">
 
 Visto che quasi tutto conta, conviene elencare i (pochi) posti in cui il computer **ignora** ciò che scrivi:
 
@@ -77,7 +112,9 @@ Dentro questi confini puoi formattare come vuoi: il programma non cambia.
 
 > **N.B.** Tutto il resto è sintassi: se lo cambi, cambi (o rompi) il programma.
 
-## "Andare a capo" non è sempre libero
+</Collapse>
+
+<Collapse title="Andare a capo: quando si può">
 
 Puoi andare a capo liberamente **tra un'istruzione e l'altra**:
 
@@ -96,7 +133,9 @@ totale = (prezzo
 
 **Non** puoi spezzare a metà un'istruzione senza parentesi: esiste il carattere `\` per farlo, ma a questo livello **evitalo**.
 
-## Indentazione
+</Collapse>
+
+<Collapse title="Indentazione: sintassi, non decorazione">
 
 L'**indentazione** è lo spazio vuoto all'inizio di una riga. In Python non è decorazione: è **sintassi**.
 
@@ -120,41 +159,38 @@ if a<b:
 
 > **N.B.** Se l'indentazione non è coerente Python si ferma con un `IndentationError`, **prima ancora** di eseguire il programma.
 
-## Regola 3 — Esegui tu il codice, a mano
+</Collapse>
 
-Quando il programma non fa quello che pensavi, **non tirare a indovinare**: prendi carta e penna e fai la **traccia**, cioè esegui il codice **una riga alla volta**, annotando il valore delle variabili.
+<Collapse title="Bonus: i commenti">
+
+Un **commento** inizia con `#`: da lì in poi Python **ignora** tutto.
 
 ```python
-i = 0
-while i < 3:
-    print(i)
-    i = i + 1
-print("fine")
+# Calcola l'area del rettangolo
+base = 4
+altezza = 3
+area = base * altezza     # risultato
+print(area)
 ```
 
-## Le tre regole d'oro
+- servono a spiegare **a un umano** cosa fa il codice (a te, tra una settimana);
+- non cambiano l'esecuzione: sono uno dei posti "liberi";
+- **non** si usa il commento per nascondere codice confuso.
 
-1. **Una istruzione alla volta**, dall'alto verso il basso; l'eccezione sono i cicli.
-2. **La sintassi è precisa**: spazi, caratteri, parentesi e maiuscole contano.
-3. **Fai la traccia**: esegui il codice a mano, una riga alla volta, per capire e correggere.
+> **N.B.** Un commento non salva un codice scritto male: prima si scrive chiaro, poi semmai si commenta.
 
-> **N.B.** Essere precisi e sapersi immaginare il programma passo passo: è quasi tutto qui.
+</Collapse>
 
-## I mattoncini di costruzione
+## Variabili, liste e output
 
-### Le tre cose con cui scriveremo ogni programma
+Ogni programma usa **variabili** per immagazzinare dati, **liste** per tenere più valori in ordine e `print()` per mostrare i risultati.
 
-Ogni programma che scriveremo userà solo **tre mattoni**:
+- Una **variabile** è un nome che fa riferimento a un valore, inizializzato e poi aggiornato.
+- Una **lista** contiene più valori in ordine, accessibili tramite **indice** (da 0).
+- I **metodi** delle liste si chiamano con il punto, ad esempio `voti.append(6)`.
+- `print()` mostra a schermo valori ed espressioni.
 
-- **Variabili** → immagazzinano dati;
-- **Cicli (`while`)** → ripetono istruzioni;
-- **`if` / `elif` / `else`** → decidono cosa eseguire.
-
-A questi si aggiunge **`print()`**, la "voce" del programma: senza di lei il risultato non si vede.
-
-> **N.B.** Anche il programma più complicato è una combinazione di questi mattoni.
-
-## Variabili
+<Collapse title="Variabili: inizializzare e aggiornare">
 
 Una **variabile** è un nome che fa riferimento a un valore: una "scatola" etichettata in cui mettiamo un dato per riutilizzarlo.
 
@@ -171,19 +207,13 @@ eta = 37      # aggiorna: ora eta vale 37
 
 > **N.B.** I valori hanno un **tipo**; Python lo deduce da solo.
 
-## Inizializziamo, poi aggiorniamo
-
-### Inizializzazione
-
-La **prima** volta che il nome compare: creiamo la variabile e le diamo un valore.
+**Inizializzazione.** La **prima** volta che il nome compare: creiamo la variabile e le diamo un valore.
 
 ```python
 x = 2
 ```
 
-### Aggiornamento
-
-Le volte successive: **sostituiamo** il vecchio valore.
+**Aggiornamento.** Le volte successive: **sostituiamo** il vecchio valore.
 
 ```python
 x = 13
@@ -191,7 +221,9 @@ x = 13
 
 > **N.B.** `=` non significa "è uguale a": significa "**metti dentro**". E una variabile va **inizializzata prima di usarla**, altrimenti `NameError`.
 
-## Una variabile speciale: la lista
+</Collapse>
+
+<Collapse title="Liste: più valori in un nome">
 
 Una **lista** è una **variabile** che contiene **più valori**, tenuti **in ordine**.
 
@@ -207,7 +239,9 @@ vuota = []         # nessun elemento
 
 > **N.B.** Una variabile normale contiene **un solo** valore; una lista ne contiene **molti**, tutti dentro un unico nome.
 
-## Accedere agli elementi
+</Collapse>
+
+<Collapse title="Accedere agli elementi e i metodi principali">
 
 Ogni elemento ha una **posizione** (detta **indice**), che parte da **0**.
 
@@ -225,8 +259,6 @@ print(voti[2])     # 9
 
 > **N.B.** Le posizioni valide vanno da `0` a `len(voti) - 1`: chiedere `voti[3]` causa un `IndexError`.
 
-## I metodi principali delle liste
-
 | Metodo               | Cosa fa                                |
 | -------------------- | -------------------------------------- |
 | `lista.append(x)`    | aggiunge `x` **in fondo**              |
@@ -243,7 +275,9 @@ voti.append(6)     # [7, 4, 9, 6]
 
 > **N.B.** `len(voti)` è una **funzione**; `voti.append(6)` è un **metodo** (col **punto**).
 
-## `print()`: la voce del programma
+</Collapse>
+
+<Collapse title="print(): la voce del programma">
 
 `print()` **mostra a schermo** il valore che le passi tra parentesi.
 
@@ -258,7 +292,18 @@ print("x =", 5)      # x = 5
 
 > **N.B.** `input()` è il fratello di `print()`: chiede un dato all'utente. Lo incontreremo più avanti.
 
-## Il ciclo `while`
+</Collapse>
+
+## Cicli e condizioni
+
+Con `while` si ripete un blocco finché una condizione è vera; con `if` / `elif` / `else` si decide quale blocco eseguire. Le condizioni producono `True` o `False`.
+
+- **`while`**: inizializza la variabile di controllo, controlla la condizione, esegui il corpo, aggiorna.
+- **Senza aggiornamento** la condizione resta vera e si ha un ciclo infinito.
+- **`if` / `elif` / `else`**: di tutta la catena viene eseguito **un solo blocco**.
+- **Confronti e logica**: `==`, `!=`, `<`, `>`, `<=`, `>=`, combinati con `and`, `or`, `not`.
+
+<Collapse title="Il ciclo while, passo passo">
 
 Un **ciclo** ripete un **blocco** di istruzioni. `while` ripete **finché** una condizione è vera.
 
@@ -276,7 +321,7 @@ while i < 3:
 
 > **N.B.** Se la condizione non diventa mai falsa si ha il **ciclo infinito**: il programma non finisce più.
 
-## Un ciclo, passo passo
+**Traccia completa:**
 
 ```python
 i = 0
@@ -295,7 +340,9 @@ print("fine")
 
 > **N.B.** Output: `0` `1` `2` `fine`. Il corpo viene eseguito **3 volte**; la condizione è controllata **4 volte**: l'ultima fallisce e fa uscire dal ciclo.
 
-## `if` / `elif` / `else`
+</Collapse>
+
+<Collapse title="if / elif / else">
 
 Servono a eseguire un blocco **solo se** una condizione è vera.
 
@@ -314,12 +361,14 @@ else:
 - `else:` → **nessuna condizione**, è l'ultima alternativa e può mancare;
 - di tutta la catena viene eseguito **un solo blocco**.
 
-## Le condizioni che useremo
+</Collapse>
+
+<Collapse title="Le condizioni che useremo">
 
 Una **condizione** confronta valori e produce `True` o `False`.
 
 | Confronto  | Significato              | Esempio  | Risultato |
-| ---------  | ------------------------ | -------- | --------- |
+| ---------- | ------------------------ | -------- | --------- |
 | `==`       | uguale                   | `5 == 5` | `True`    |
 | `!=`       | diverso                  | `5 != 5` | `False`   |
 | `<` , `>`  | minore / maggiore        | `5 > 3`  | `True`    |
@@ -334,25 +383,9 @@ if voto >= 6 and voto <= 10:
 
 > **N.B.** `=` **assegna**, `==` **confronta**: `if x = 5:` è un errore di sintassi.
 
-## Bonus: i commenti
+</Collapse>
 
-Un **commento** inizia con `#`: da lì in poi Python **ignora** tutto.
-
-```python
-# Calcola l'area del rettangolo
-base = 4
-altezza = 3
-area = base * altezza     # risultato
-print(area)
-```
-
-- servono a spiegare **a un umano** cosa fa il codice (a te, tra una settimana);
-- non cambiano l'esecuzione: sono uno dei posti "liberi";
-- **non** si usa il commento per nascondere codice confuso.
-
-> **N.B.** Un commento non salva un codice scritto male: prima si scrive chiaro, poi semmai si commenta.
-
-## I mattoni, in breve
+<Collapse title="I mattoni, in breve">
 
 - **Variabili**: `nome = valore`; si inizializzano e si aggiornano.
 - **`print()`**: mostra il risultato.
@@ -362,11 +395,19 @@ print(area)
 
 > **N.B.** Ogni blocco è identificato dall'**indentazione** e introdotto dai **due punti** `:`.
 
-## Nomenclatura
+</Collapse>
 
-### Imparare i nomi delle cose per capirsi
+## Nomenclatura essenziale
 
-## Blocco
+Imparare i nomi delle cose serve a leggere la documentazione e a farsi capire quando si chiede aiuto. Conoscere i termini di base aiuta anche a distinguere ciò che produce un valore da ciò che esegue un'azione.
+
+- **Blocco**: gruppo di istruzioni indentate allo stesso livello.
+- **Espressione**: codice che viene valutato e produce un valore.
+- **Istruzione**: codice che esegue un'azione.
+- **Operatore / operando**: il simbolo e i valori su cui agisce.
+- **Parola chiave, valore letterale e iterazione**: le parole riservate, i valori scritti direttamente e ogni giro di un ciclo.
+
+<Collapse title="Blocco">
 
 Un **blocco** è un gruppo di istruzioni che stanno insieme, indentate allo stesso livello. Dice al computer "queste righe vanno eseguite insieme" (in un `if`, in un ciclo…).
 
@@ -384,7 +425,9 @@ print("Fine")           # <- fuori dal blocco
 
 > **N.B.** Blocchi uno dentro l'altro si chiamano **annidati**: ogni livello aggiunge 4 spazi.
 
-## Espressione
+</Collapse>
+
+<Collapse title="Espressione e istruzione">
 
 Un'**espressione** è un pezzo di codice che viene **valutato** e produce **un valore**.
 
@@ -404,9 +447,7 @@ print(x < y)   # True
 
 > **N.B.** Ogni espressione, quando viene eseguita, "diventa" un valore: è il computer che fa il calcolo al posto tuo.
 
-## La stessa espressione, valori diversi
-
-Il valore di un'espressione **cambia** al cambiare delle variabili che contiene.
+**La stessa espressione, valori diversi.** Il valore di un'espressione **cambia** al cambiare delle variabili che contiene.
 
 ```python
 x = 2
@@ -424,11 +465,7 @@ print(x + 10)   # 15
 
 > **N.B.** L'espressione è la **domanda**, il valore è la **risposta**: dipende dal momento.
 
-## Istruzione vs espressione
-
-### Espressione
-
-**Produce un valore.** Da sola non "fa" nulla di visibile.
+**Espressione vs istruzione.** Un'**espressione** produce un valore e da sola non "fa" nulla di visibile:
 
 ```python
 2 + 3
@@ -438,9 +475,7 @@ voto >= 6
 
 → `5`, `True`, `"ciao"`
 
-### Istruzione
-
-**Esegue un'azione.** Spesso contiene espressioni.
+Un'**istruzione** esegue un'azione e spesso contiene espressioni:
 
 ```python
 x = 2 + 3
@@ -453,7 +488,9 @@ if voto >= 6:
 
 > **N.B.** In `x = 2 + 3` prima si **valuta** l'espressione `2 + 3` (→ `5`), poi l'istruzione **assegna** `5` a `x`. Sono due momenti distinti.
 
-## Operatore e operando
+</Collapse>
+
+<Collapse title="Operatori, parole chiave e valori letterali">
 
 Un **operatore** è un simbolo che combina uno o più **operandi** per produrre un valore.
 
@@ -472,17 +509,11 @@ Un **operatore** è un simbolo che combina uno o più **operandi** per produrre 
 
 > **N.B.** Lo **stesso** operatore può comportarsi diversamente: `+` somma i numeri ma **concatena** le stringhe (`"a" + "b"` → `"ab"`).
 
-## Parola chiave e valore letterale
-
-### Parola chiave (*keyword*)
-
-Una parola **riservata** del linguaggio: non si può usare come nome di variabile.
+**Parola chiave (*keyword*).** Una parola **riservata** del linguaggio: non si può usare come nome di variabile.
 
 > `if` · `elif` · `else` · `while` · `and` · `or` · `not` · `True` · `False` · `None`
 
-### Valore letterale (*literal*)
-
-Un valore scritto **direttamente** nel codice, senza calcoli.
+**Valore letterale (*literal*).** Un valore scritto **direttamente** nel codice, senza calcoli.
 
 ```python
 42          # intero
@@ -493,7 +524,9 @@ True        # booleano
 
 > **Rifletti.** Come mai non si possono usare le keywords come nome delle variabili?
 
-## Iterare / iterazione
+</Collapse>
+
+<Collapse title="Iterare e iterazione">
 
 **Iterare** significa **ripetere** un blocco di istruzioni. Ogni ripetizione è una **iterazione** (o "giro").
 
@@ -512,7 +545,9 @@ Termini collegati:
 
 > **N.B.** Si dice anche "iterare su una lista", cioè passare uno per uno sui suoi elementi.
 
-## Nomenclatura, in breve
+</Collapse>
+
+<Collapse title="Nomenclatura, in breve">
 
 - **Blocco** — gruppo di istruzioni indentate allo stesso livello.
 - **Espressione** — codice che produce un valore.
@@ -523,3 +558,5 @@ Termini collegati:
 - **Iterazione** — una ripetizione del blocco di un ciclo.
 
 > **N.B.** Usare i nomi giusti serve a leggere la documentazione e a farsi capire quando si chiede aiuto.
+
+</Collapse>
