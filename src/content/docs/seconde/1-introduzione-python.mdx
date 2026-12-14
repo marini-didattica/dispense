@@ -13,7 +13,11 @@ Una **variabile** è un nome che riferisce a un valore: una "scatola" in memoria
 - **Inizializzazione** e **assegnamento** sembrano uguali, ma la prima crea la variabile, il secondo la aggiorna.
 - Una variabile deve essere inizializzata prima di essere usata, altrimenti Python segnala un `NameError`.
 
-<Collapse title="Che cos'è una variabile e quali tipi esistono">
+### Concetti di base
+
+<Collapse title="Che cos'è una variabile e quali tipi esistono" variant="plain">
+
+#### Esempi di variabili
 
 Ad esempio:
 
@@ -23,7 +27,7 @@ my_int = 2                      # Crea una variabile di tipo 'int' chiamata my_i
 my_float = 2.2                  # Crea una variabile di tipo 'float' chiamata my_float
 ```
 
-**I tipi di Python**
+#### I tipi di Python
 
 | Tipo    | Esempio          | Cosa rappresenta      |
 | ------- | ---------------- | --------------------- |
@@ -35,7 +39,9 @@ my_float = 2.2                  # Crea una variabile di tipo 'float' chiamata my
 
 </Collapse>
 
-<Collapse title="Inizializzazione o assegnamento?">
+### Inizializzazione, assegnamento ed esempi
+
+<Collapse title="Inizializzazione o assegnamento?" variant="plain">
 
 **Inizializzazione** ed **assegnamento** possono sembrare la stessa operazione, ma non è proprio così:
 
@@ -48,10 +54,14 @@ print(x)
 
 > **N.B.** Una variabile deve essere inizializzata prima di essere utilizzata, altrimenti ci sarà un errore!
 
+#### Errore: variabile non inizializzata
+
 ```python
 print(x)    # NameError: x non è ancora definita
 x = 2       # la variabile viene creata solo qui
 ```
+
+#### Cosa succede in memoria
 
 Prendiamo ad esempio `my_var = 42`: l'inizializzazione avviene solo la **prima** volta che si incontra una variabile, e l'istruzione si comporta in modo diverso a seconda che sia un'inizializzazione o un assegnamento.
 
@@ -63,7 +73,7 @@ Prendiamo ad esempio `my_var = 42`: l'inizializzazione avviene solo la **prima**
 
 <Collapse title="Esempi con testo, numeri e calcolo">
 
-**Testo e numeri**
+#### Testo e numeri
 
 ```python
 nome = "Ada"
@@ -77,7 +87,7 @@ print(f"Ciao {nome}, hai {eta} anni.")
 "Ciao Ada, hai 36 anni."
 ```
 
-**Calcolo**
+#### Calcolo
 
 ```python
 prezzo = 19.99
@@ -102,7 +112,11 @@ Un **operatore** è un simbolo che combina uno o più valori (**operandi**) per 
 - Lo stesso simbolo può comportarsi diversamente in base al tipo: `+` somma i numeri ma concatena le stringhe.
 - Fai attenzione a `/` (restituisce sempre un `float`), a `//` e `%` con i numeri negativi e alla precedenza tra operatori.
 
-<Collapse title="Operatori aritmetici e casi meno intuitivi">
+### Numeri ed espressioni
+
+<Collapse title="Operatori aritmetici: tabella e casi limite" variant="plain">
+
+#### Gli operatori aritmetici
 
 | Operatore | Nome             | Esempio  | Risultato             |
 | --------- | ---------------- | -------- | --------------------- |
@@ -115,6 +129,8 @@ Un **operatore** è un simbolo che combina uno o più valori (**operandi**) per 
 | `**`      | Potenza          | `2 ** 3` | `8`                   |
 
 > **N.B.** `/` restituisce **sempre** un `float`, anche quando la divisione è esatta: `10 / 2` vale `5.0`, non `5`.
+
+#### Casi particolari: negativi, floor e modulo
 
 ```python
 print(10 / 2)     # 5.0   -> la divisione dà sempre un float
@@ -135,21 +151,31 @@ print(2 ** -1)    # 0.5   -> esponente negativo = frazione
 
 <Collapse title="Float e stringhe nell'aritmetica">
 
+#### Precisione dei float
+
 ```python
 print(0.1 + 0.2)         # 0.30000000000000004  -> i float non sono esatti!
 print(0.1 + 0.2 == 0.3)  # False
+```
 
+> **N.B.** I numeri con la virgola sono memorizzati in binario con un'approssimazione: per confrontarli con uguaglianza conviene usare una tolleranza, non `==`.
+
+#### Stringhe e aritmetica
+
+```python
 print("a" + "b")         # "ab"      -> + concatena le stringhe
 print("ab" * 3)          # "ababab"  -> * ripete la stringa
 print("3" + "4")         # "34"      -> NON è 7!
 # print("3" + 4)         # TypeError: str e int non si mescolano
 ```
 
-> **N.B.** I numeri con la virgola sono memorizzati in binario con un'approssimazione: per confrontarli con uguaglianza conviene usare una tolleranza, non `==`.
-
 </Collapse>
 
-<Collapse title="Confronti e confronti concatenati">
+### Confronti e logica
+
+<Collapse title="Tavola dei confronti e concatenazioni" variant="plain">
+
+#### Gli operatori di confronto
 
 | Operatore | Significato       | Esempio   | Risultato |
 | --------- | ----------------- | --------- | --------- |
@@ -164,7 +190,7 @@ Il risultato di un confronto è **sempre** un valore booleano (`True` o `False`)
 
 > **N.B.** Non confondere `=` (assegnamento) con `==` (confronto): `x = 5` mette 5 dentro `x`, `x == 5` chiede se `x` vale 5.
 
-**Casi meno intuitivi**
+#### Casi meno intuitivi
 
 ```python
 print(1 == 1.0)          # True   -> int e float si confrontano per valore
@@ -186,13 +212,13 @@ print("casa" < "casale") # True   -> una stringa più corta viene "prima"
 
 <Collapse title="Operatori logici, short-circuit e precedenza">
 
+#### and, or e not
+
 | Operatore | Significato                  | Esempio          | Risultato |
 | --------- | ---------------------------- | ---------------- | --------- |
 | `and`     | vero se **entrambi** veri    | `True and False` | `False`   |
 | `or`      | vero se **almeno uno** vero  | `True or False`  | `True`    |
 | `not`     | nega il valore               | `not True`       | `False`   |
-
-**Tavola di verità**
 
 | `a`     | `b`     | `a and b` | `a or b` |
 | ------- | ------- | --------- | -------- |
@@ -201,7 +227,7 @@ print("casa" < "casale") # True   -> una stringa più corta viene "prima"
 | `False` | `True`  | `False`   | `True`   |
 | `False` | `False` | `False`   | `False`  |
 
-**Casi meno intuitivi**
+#### Valutazione short-circuit
 
 ```python
 print(5 or 0)               # 5       -> or restituisce un operando, non True/False
@@ -219,7 +245,7 @@ print(True or False and False)   # True -> prima (False and False) = False
 
 > **N.B.** `and` e `or` non restituiscono per forza `True`/`False`: restituiscono **uno degli operandi**. È un errore comune scrivere `if x == 1 or 2:` (sempre vero); va scritto `if x == 1 or x == 2:`.
 
-**Precedenza degli operatori**
+#### Precedenza e parentesi
 
 | Priorità (dalla più alta) | Operatori                       |
 | ------------------------- | ------------------------------- |
@@ -241,9 +267,11 @@ print((2 + 3) * 4)     # 20
 
 </Collapse>
 
-<Collapse title="Esempi d'uso degli operatori">
+### Applicare gli operatori
 
-**Pari o dispari**
+<Collapse title="Quattro esercizi guidati">
+
+#### Pari o dispari
 
 ```python
 numero = 7
@@ -253,7 +281,7 @@ else:
     print("Dispari")
 ```
 
-**Conversione minuti**
+#### Conversione minuti
 
 ```python
 minuti = 137
@@ -262,7 +290,7 @@ resto = minuti % 60     # 17
 print(f"{ore}h {resto}m")
 ```
 
-**Media con controllo**
+#### Media con controllo
 
 ```python
 voto1 = 7
@@ -274,7 +302,7 @@ promosso = media >= 6 and voto2 >= 4
 print(f"Promosso: {promosso}")
 ```
 
-**Fascia di età**
+#### Fascia di età
 
 ```python
 eta = 25
@@ -294,7 +322,11 @@ Le istruzioni `if` / `elif` / `else` scelgono **quale blocco** di codice eseguir
 - `:` e **indentazione** (di norma 4 spazi) sono parte della sintassi: non esistono le graffe `{ }` come in altri linguaggi.
 - `else` è opzionale e non ha condizione; `elif` aggiunge alternative valutate in ordine dall'alto verso il basso.
 
-<Collapse title="Perché serve una condizione e sintassi di base">
+### Condizioni e sintassi di base
+
+<Collapse title="Perché serve e come si scrive `if`" variant="plain">
+
+#### Il flusso lineare e le condizioni
 
 Finora il programma esegue le istruzioni **dall'alto verso il basso**, una dopo l'altra, sempre tutte. Ma spesso vogliamo eseguire un pezzo di codice **solo se** succede qualcosa:
 
@@ -315,7 +347,7 @@ Qualsiasi espressione che produce un booleano va bene:
 - un **operatore logico**: `voto >= 6 and voto <= 10`
 - un **valore diretto**: `if nome:` → dipende da cosa Python considera "vero" o "falso"
 
-**Sintassi di base: `if`**
+#### Anatomia di un blocco `if`
 
 ```python
 if condizione:
@@ -330,6 +362,8 @@ Analizziamo pezzo per pezzo — **nulla è opzionale**:
 3. `:` i **due punti** chiudono la riga e dicono "qui inizia il blocco".
 4. Le righe seguenti sono **indentate** (di norma 4 spazi): formano il **blocco** eseguito solo se la condizione è `True`.
 
+#### Esempio: dentro e fuori dal blocco
+
 ```python
 voto = 7
 if voto >= 6:
@@ -341,9 +375,11 @@ print("Fine")           # eseguito sempre: non è indentato, è fuori dal blocco
 
 </Collapse>
 
-<Collapse title="if / else, elif e valori truthy">
+### Diramazioni alternative
 
-**if / else**
+<Collapse title="if / else, elif e valori truthy" variant="plain">
+
+#### La clausola else
 
 `else` introduce il blocco **alternativo**, eseguito quando la condizione è `False`.
 
@@ -362,7 +398,7 @@ Regole di `else`:
 - va scritto alla **stessa indentazione** dell'`if` a cui appartiene;
 - è **opzionale**: se lo ometti e la condizione è falsa, semplicemente non succede nulla.
 
-**if / elif / else**
+#### La catena elif
 
 Per più di due alternative si usa `elif` (abbreviazione di *else if*).
 
@@ -382,7 +418,7 @@ else:
 - le condizioni sono valutate **in ordine, dall'alto verso il basso**;
 - appena una condizione è `True`, si esegue il suo blocco e **le successive vengono saltate**.
 
-**Cosa Python considera vero o falso**
+#### Cosa Python considera vero o falso
 
 La condizione non deve essere per forza un confronto. Alcuni valori contano come **falsi** (*falsy*); **tutto il resto** è considerato **vero** (*truthy*).
 
@@ -404,9 +440,11 @@ else:
 
 </Collapse>
 
+### Casi avanzati
+
 <Collapse title="If annidati, clausole complesse ed esempi">
 
-**If innestato**
+#### Annidamento
 
 Un `if` può contenere un altro `if`: si parla di **if annidato** (o innestato).
 
@@ -427,7 +465,7 @@ else:
 - Ogni livello di annidamento aggiunge **4 spazi**.
 - Il blocco interno viene valutato **solo** se il blocco esterno è stato eseguito (cioè la sua condizione era `True`).
 
-**Clausole più complesse**
+#### Clausole più complesse
 
 Una condizione può combinare più confronti con `and`, `or`, `not` e con i **confronti concatenati**.
 
@@ -447,7 +485,7 @@ else:
 - `18 <= eta <= 65` è la forma compatta di `eta >= 18 and eta <= 65`.
 - `not iscritto` funziona da solo: `iscritto` è un booleano, quindi `not` lo nega.
 
-**Esempio — if annidato**
+#### Esempio — if annidato
 
 Con if annidati:
 
@@ -480,7 +518,7 @@ else:
 
 Le due versioni producono lo **stesso risultato**: gli `and` e gli `elif` spesso sostituiscono un annidamento, rendendo il codice più piatto e leggibile.
 
-**Esempio — clausola complessa**
+#### Esempio — clausola complessa
 
 Un programma che classifica un triangolo in base ai lati:
 
@@ -508,6 +546,8 @@ else:
 
 <Collapse title="Errori comuni e riepilogo">
 
+#### Errori comuni
+
 | Errore                    | Codice sbagliato     | Codice corretto  |
 | ------------------------- | -------------------- | ---------------- |
 | confondere `=` con `==`   | `if x = 5:`          | `if x == 5:`     |
@@ -524,7 +564,7 @@ if x = 5:      # SyntaxError
 
 > **N.B.** `=` assegna un valore a una variabile; `==` confronta due valori e produce `True`/`False`.
 
-**Riepilogo**
+#### Riepilogo
 
 - `if condizione:` → esegue il blocco indentato solo se la condizione è `True`.
 - `else:` → blocco alternativo, senza condizione.
@@ -546,7 +586,11 @@ I cicli ripetono un **blocco** di istruzioni più volte: `for` quando il numero 
 - Nel `while` serve qualcosa che faccia cambiare la condizione, altrimenti si crea un **ciclo infinito**.
 - L'**indentazione** dice quali istruzioni vengono ripetute; `break` esce dal ciclo, `continue` salta al giro successivo.
 
-<Collapse title="Il ciclo for e le varianti di range()">
+### Cicli determinati
+
+<Collapse title="Il ciclo for e le varianti di range()" variant="plain">
+
+#### Ripetere istruzioni con for
 
 Spesso la stessa istruzione va ripetuta molte volte. Invece di copiarla, usiamo un **ciclo** che la ripete per noi.
 
@@ -565,7 +609,7 @@ for i in range(5):
 
 `range(5)` produce i numeri `0, 1, 2, 3, 4`: a ogni giro `i` assume uno di questi valori e il blocco viene eseguito.
 
-**Le varianti di `range()`**
+#### Inizio, fine e passo
 
 | Scrittura         | Valori prodotti |
 | ----------------- | --------------- |
@@ -583,7 +627,11 @@ for i in range(1, 4):
 
 </Collapse>
 
-<Collapse title="Il ciclo while">
+### Cicli condizionali
+
+<Collapse title="Il ciclo while" variant="plain">
+
+#### Esempio guidato
 
 ```python
 i = 0
@@ -594,11 +642,17 @@ while i < 5:
 
 La condizione è controllata **prima** di ogni giro: quando diventa falsa il ciclo termina.
 
+#### Attenzione al ciclo infinito
+
 > **N.B.** Se la condizione non diventa mai falsa il ciclo non termina: è il **ciclo infinito**. Nel blocco serve sempre qualcosa che faccia cambiare la condizione (qui `i += 1`).
 
 </Collapse>
 
+### Scegliere e controllare i cicli
+
 <Collapse title="for o while? break e continue">
+
+#### Scegliere il ciclo giusto
 
 | Usa `for` quando…                | Usa `while` quando…                      |
 | -------------------------------- | ---------------------------------------- |
@@ -608,7 +662,7 @@ La condizione è controllata **prima** di ogni giro: quando diventa falsa il cic
 
 Spesso lo stesso problema si può risolvere con entrambi: scegli quello che rende più chiaro il codice.
 
-**break e continue**
+#### Uscire o saltare un giro
 
 ```python
 for i in range(1, 10):
@@ -629,7 +683,9 @@ for i in range(1, 6):
 
 </Collapse>
 
-<Collapse title="Esempi con for e while e riepilogo">
+<Collapse title="Quattro esercizi con i cicli e riepilogo">
+
+#### Quattro esercizi con i cicli
 
 **Somma dei primi `n` numeri**
 
@@ -667,7 +723,7 @@ while somma <= 10:
 print(somma)      # 12
 ```
 
-**Riepilogo**
+#### Riepilogo
 
 - **`for i in range(...)`** → ripete un numero noto di volte.
 - **`range(stop)`**, **`range(start, stop)`**, **`range(start, stop, step)`**: il limite finale è **escluso**.
@@ -687,7 +743,11 @@ Una **stringa** (`str`) è una sequenza **ordinata** di caratteri, memorizzata i
 - Le stringhe sono **immutabili**: i metodi non modificano l'originale, ma restituiscono una **nuova** stringa.
 - Operatori utili: `+` concatena, `*` ripete, `in` verifica l'appartenenza, `len()` conta; le f-string inseriscono valori nel testo.
 
-<Collapse title="Caratteri, indici e slice">
+### Struttura e accesso
+
+<Collapse title="Caratteri, indici e slice" variant="plain">
+
+#### Memoria contigua e indici
 
 In memoria i caratteri sono memorizzati in un blocco **contiguo**, uno dopo l'altro, e ognuno ha un **indice**.
 
@@ -703,6 +763,8 @@ s = "Python"
 
 > **N.B.** L'essere contigui in memoria è ciò che rende possibile accedere direttamente a un carattere tramite il suo indice.
 
+#### Indici negativi e slice
+
 ```python
 s = "Python"
 print(s[0])      # P      -> primo carattere
@@ -716,7 +778,11 @@ print(s[3:])     # hon    -> fino alla fine
 
 </Collapse>
 
+### Usare le stringhe
+
 <Collapse title="Metodi principali e operazioni utili">
+
+#### I metodi più comuni
 
 | Metodo           | Cosa fa                   | Esempio                       | Risultato            |
 | ---------------- | ------------------------- | ----------------------------- | -------------------- |
@@ -731,6 +797,8 @@ print(s[3:])     # hon    -> fino alla fine
 
 > **N.B.** Le stringhe sono **immutabili**: i metodi non modificano l'originale, restituiscono una **nuova** stringa.
 
+#### Operazioni e indici
+
 | Operazione     | Esempio          | Risultato        |
 | -------------- | ---------------- | ---------------- |
 | Concatenazione | `"a" + "b"`      | `"ab"`           |
@@ -744,6 +812,8 @@ print(s[3:])     # hon    -> fino alla fine
 </Collapse>
 
 <Collapse title="Esempi con le stringhe e riepilogo">
+
+#### Quattro esercizi con le stringhe
 
 **Pulire e normalizzare**
 
@@ -780,7 +850,7 @@ print(frase.count("a"))          # 3
 print(frase.replace("a", "o"))   # bonono
 ```
 
-**Riepilogo**
+#### Riepilogo
 
 - Una **stringa** è una sequenza **ordinata** di caratteri, memorizzata in modo **contiguo**.
 - È **immutabile**: i metodi restituiscono una **nuova** stringa.
@@ -800,7 +870,11 @@ Una **lista** (`list`) è una sequenza **ordinata** e **modificabile** di valori
 - È **mutabile**: si possono cambiare, aggiungere e togliere elementi; i metodi modificano la lista sul posto.
 - Operazioni utili: `+` concatena, `*` ripete, `in` verifica l'appartenenza, `len()` conta; `max()` e `min()` trovano gli estremi.
 
-<Collapse title="Elementi, indici e slice">
+### Struttura e accesso
+
+<Collapse title="Elementi, indici e slice" variant="plain">
+
+#### Memoria contigua e indici
 
 In memoria gli elementi sono memorizzati in un blocco **contiguo**, uno dopo l'altro, e ognuno ha un **indice**.
 
@@ -816,6 +890,8 @@ v = [10, 20, 30]
 
 > **N.B.** L'essere contigui in memoria è ciò che rende possibile accedere direttamente a un elemento tramite il suo indice.
 
+#### Modifica, indici negativi e slice
+
 ```python
 v = [10, 20, 30, 40]
 print(v[0])      # 10       -> primo elemento
@@ -830,7 +906,11 @@ v[0] = 99        # modifica il primo elemento
 
 </Collapse>
 
+### Usare le liste
+
 <Collapse title="Metodi principali e operazioni utili">
+
+#### I metodi più comuni
 
 | Metodo          | Cosa fa                              | Esempio          |
 | --------------- | ------------------------------------ | ---------------- |
@@ -845,6 +925,8 @@ v[0] = 99        # modifica il primo elemento
 
 > **N.B.** Questi metodi **modificano** la lista originale (la lista è mutabile).
 
+#### Operazioni e modifica
+
 | Operazione     | Esempio             | Risultato        |
 | -------------- | ------------------- | ---------------- |
 | Concatenazione | `[1, 2] + [3]`      | `[1, 2, 3]`      |
@@ -858,6 +940,8 @@ v[0] = 99        # modifica il primo elemento
 </Collapse>
 
 <Collapse title="Esempi con le liste e riepilogo">
+
+#### Quattro esercizi con le liste
 
 **Media dei voti**
 
@@ -896,7 +980,7 @@ numeri.reverse()
 print(numeri)      # [8, 6, 3, 1]
 ```
 
-**Riepilogo**
+#### Riepilogo
 
 - Una **lista** è una sequenza **ordinata** e **mutabile**, memorizzata in modo **contiguo**.
 - Indici da `0`; nello slice `[inizio:fine]` la fine è **esclusa**.
