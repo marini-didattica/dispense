@@ -93,7 +93,7 @@
 </script>
 
 {#if items.length > 0}
-  <nav class="outline" aria-label="Indice della pagina">
+  <nav class="page-outline" aria-label="Indice della pagina">
     <p class="outline-heading">In questa pagina</p>
     <ul class="outline-list">
       {#each items as item (item.slug)}
