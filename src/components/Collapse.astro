@@ -3,12 +3,17 @@ export interface Props {
   title: string;
   /** Open the disclosure by default. */
   open?: boolean;
+  /**
+   * `boxed` keeps the detail inside a card; `plain` lets the expanded body
+   * read as normal top-level content.
+   */
+  variant?: 'boxed' | 'plain';
 }
 
-const { title, open = false } = Astro.props;
+const { title, open = false, variant = 'boxed' } = Astro.props;
 ---
 
-<details class="doc-collapse" open={open}>
+<details class:list={['doc-collapse', `doc-collapse--${variant}`]} open={open}>
   <summary>
     <span class="collapse-title">{title}</span>
     <svg
@@ -43,10 +48,10 @@ const { title, open = false } = Astro.props;
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    padding: 0.7rem 0.9rem;
+    padding: 0.78rem 1rem;
     cursor: pointer;
     list-style: none;
-    font-size: 0.95rem;
+    font-size: 1.02rem;
     font-weight: 650;
     color: var(--color-text);
     transition: background-color var(--transition-fast);
@@ -65,8 +70,8 @@ const { title, open = false } = Astro.props;
   }
 
   .collapse-chevron {
-    width: 1rem;
-    height: 1rem;
+    width: 1.05rem;
+    height: 1.05rem;
     flex-shrink: 0;
     color: var(--color-text-secondary);
     transition: transform var(--transition-fast);
@@ -77,16 +82,51 @@ const { title, open = false } = Astro.props;
   }
 
   .collapse-body {
-    padding: 0 0.9rem 0.9rem;
+    padding: 0 1rem 1rem;
     border-top: 1px solid var(--color-border);
   }
 
   .collapse-body > :first-child {
-    margin-top: 0.75rem;
+    margin-top: 0.85rem;
   }
 
   .collapse-body > :last-child {
     margin-bottom: 0;
+  }
+
+  /* Plain variant: the summary is a lightweight disclosure line and the
+     expanded body participates directly in the page flow. */
+  .doc-collapse--plain {
+    margin: 0.85rem 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .doc-collapse--plain summary {
+    padding: 0.45rem 0.2rem;
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: 1.02rem;
+    font-weight: 620;
+  }
+
+  .doc-collapse--plain summary:hover {
+    background: var(--color-bg-secondary);
+  }
+
+  .doc-collapse--plain .collapse-chevron {
+    color: var(--color-accent);
+  }
+
+  .doc-collapse--plain .collapse-body {
+    padding: 0.7rem 0.2rem 0.35rem;
+    border-top: 0;
+  }
+
+  .doc-collapse--plain .collapse-body > :first-child {
+    margin-top: 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
