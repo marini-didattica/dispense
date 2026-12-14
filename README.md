@@ -2,8 +2,9 @@
 
 A small Astro documentation site for the didactic material that used to live in
 the Slidev decks. It is intentionally simpler than a presentation: each deck
-becomes a long-form module with a collapsible outline on the left and readable
-content on the right.
+becomes a compact study module. The left bar switches between a few large
+sections, one visible at a time, while detailed explanations live in
+collapsible blocks.
 
 ## Development
 
@@ -40,10 +41,11 @@ The URL is derived from the file path, e.g.
 
 Content rules:
 
-- plain MDX/Markdown, with `##` for sections and `###` for subsections;
-- fenced code blocks, lists, tables and blockquotes;
-- `<Collapse title="...">...</Collapse>` for optional digressions;
-- no slide layouts, slide separators, raw HTML wrappers or per-deck scripts.
+- 3–6 conceptual `##` sections per module, no preamble before the first one;
+- top layer: a short lead and/or 2–5 key bullet points;
+- details, examples, tables and code go inside `<Collapse title="...">...</Collapse>`;
+- no slide layouts, slide separators, raw HTML wrappers or per-deck scripts;
+- see `AGENTS.md` for the full authoring contract.
 
 The landing page is temporary and only links the modules.
 
@@ -52,4 +54,5 @@ The landing page is temporary and only links the modules.
 The visual language is copied from the main site in
 `../marini-didattica.github.io`: same OKLCH tokens, Inter, spacing, surfaces and
 light/dark theme. Documentation-specific typography is in
-`src/styles/docs.css`.
+`src/styles/docs.css`. Code blocks use Astro Expressive Code with the
+Catppuccin Latte/Mocha themes.
