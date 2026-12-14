@@ -23,12 +23,16 @@ export default function rehypeDocSections() {
 
     for (const node of original) {
       if (node.type === 'element' && node.tagName === 'h2') {
+        const number = String(sections.length + 1).padStart(2, '0');
+        node.properties = node.properties ?? {};
+        node.properties['data-section-number'] = number;
         current = {
           type: 'element',
           tagName: 'section',
           properties: {
             className: ['doc-section'],
             'data-section-slug': headingSlug(node),
+            'data-section-number': number,
           },
           children: [node],
         };

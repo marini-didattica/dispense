@@ -27,7 +27,7 @@ const hasSections = headings.some((heading) => heading.depth === 2);
   <Navbar slot="header" siteName={SITE_NAME} moduleTitle={title} />
 
   <div
-    class="mx-auto grid w-full max-w-[84rem] grid-cols-1 gap-0 px-[var(--space-lg)] lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-12"
+    class="mx-auto grid w-full max-w-[82rem] grid-cols-1 gap-0 px-[var(--space-lg)] lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-10"
   >
     <aside
       class="hidden border-r border-border py-8 pr-6 lg:sticky lg:top-[var(--nav-height)] lg:block lg:max-h-[calc(100dvh-var(--nav-height))] lg:self-start lg:overflow-y-auto lg:py-12"
@@ -39,7 +39,7 @@ const hasSections = headings.some((heading) => heading.depth === 2);
         <span aria-hidden="true">←</span>
         Tutti i moduli
       </a>
-      <p class="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-accent">
+      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-accent">
         {trackLabel}
       </p>
       <SectionNav headings={headings} />
@@ -235,18 +235,33 @@ const hasSections = headings.some((heading) => heading.depth === 2);
     }
     content.dataset.sectionsReady = 'true';
 
-    // Collapse every other branch in both tree copies, then open the path to
-    // the selected heading. Selecting a main section also closes its old
-    // sub-branches so the tree stays compact.
-    const isSectionTarget = target.tagName === 'H2';
+    // Show only the active main section, the path to the selected heading and
+    // (for a subsection link) its direct sub-subsections. Everything else
+    // stays tucked away so the tree remains quiet and linear.
     for (const root of getTreeRoots()) {
+      const items = getTreeItems(root);
+      const itemBySlug = new Map(items.map((item) => [item.dataset.treeItem ?? '', item]));
       const toggles = getToggleMap(root);
-      for (const item of getTreeItems(root)) {
+      const path = new Set<string>();
+
+      let current = itemBySlug.get(activeSlug);
+      while (current) {
+        const currentSlug = current.dataset.treeItem ?? '';
+        if (!currentSlug) break;
+        path.add(currentSlug);
+        const parentSlug = current.dataset.treeParent ?? '';
+        current = parentSlug ? itemBySlug.get(parentSlug) : undefined;
+      }
+
+      for (const item of items) {
         const itemSlug = item.dataset.treeItem ?? '';
-        const isTopLevel = (item.dataset.treeLevel ?? '') === '0';
-        if (itemSlug === activeSlug) continue;
-        if (isTopLevel || isSectionTarget) {
-          toggles.get(itemSlug)?.setAttribute('aria-expanded', 'false');
+        const toggle = toggles.get(itemSlug);
+        if (!toggle) continue;
+
+        if ((item.dataset.treeLevel ?? '') === '0') {
+          toggle.setAttribute('aria-expanded', String(itemSlug === sectionSlug));
+        } else {
+          toggle.setAttribute('aria-expanded', String(path.has(itemSlug)));
         }
       }
     }
