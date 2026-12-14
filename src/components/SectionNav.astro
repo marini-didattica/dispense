@@ -1,0 +1,114 @@
+---
+export interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+export interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const sections = headings.filter((heading) => heading.depth === 2);
+---
+
+{
+  sections.length > 0 && (
+    <nav class="section-nav" aria-label="Sezioni del modulo">
+      <p class="section-nav-heading">Sezioni</p>
+      <ol class="section-nav-list">
+        {sections.map((section, index) => (
+          <li>
+            <a
+              href={`#${section.slug}`}
+              class="section-nav-link"
+              data-section-link={section.slug}
+            >
+              <span class="section-nav-index">{String(index + 1).padStart(2, '0')}</span>
+              <span class="section-nav-label">{section.text}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+<style>
+  .section-nav-heading {
+    margin-bottom: 0.7rem;
+    color: var(--color-text-secondary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .section-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .section-nav-link {
+    display: grid;
+    grid-template-columns: 1.55rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.5rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: var(--radius-lg);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .section-nav-link:hover {
+    background: var(--color-bg-secondary);
+    color: var(--color-text);
+  }
+
+  .section-nav-link.is-active {
+    background: var(--color-bg-secondary);
+    color: var(--color-text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .section-nav-index {
+    padding-top: 0.22rem;
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    opacity: 0.7;
+  }
+
+  .section-nav-link.is-active .section-nav-index {
+    color: var(--color-accent);
+    opacity: 1;
+  }
+
+  .section-nav-label {
+    font-family: var(--font-sans);
+    font-size: 1.06rem;
+    font-weight: 540;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+
+  .section-nav-link.is-active .section-nav-label {
+    font-weight: 670;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .section-nav-link {
+      transition: none;
+    }
+  }
+</style>

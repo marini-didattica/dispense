@@ -19,6 +19,7 @@
 		"@lucide/svelte": "^1.91.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"astro": "^7.5.1",
+		"astro-expressive-code": "^0.44.4",
 		"katex": "^0.19.1",
 		"rehype-katex": "^7.0.1",
 		"remark-math": "^6.0.0",

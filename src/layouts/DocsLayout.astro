@@ -1,6 +1,6 @@
 ---
 import Navbar from '@/components/Navbar.astro';
-import Outline from '@/components/Outline.svelte';
+import SectionNav from '@/components/SectionNav.astro';
 import { SITE_NAME, TRACK_LABELS, type TrackSlug } from '@/consts';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { withBase } from '@/utils/base';
@@ -20,45 +20,54 @@ export interface Props {
 
 const { title, track, summary, headings } = Astro.props;
 const trackLabel = TRACK_LABELS[track];
+const hasSections = headings.some((heading) => heading.depth === 2);
 ---
 
 <BaseLayout title={`${title} — ${SITE_NAME}`} description={summary}>
   <Navbar slot="header" siteName={SITE_NAME} moduleTitle={title} />
 
   <div
-    class="mx-auto grid w-full max-w-[80rem] grid-cols-1 gap-0 px-[var(--space-lg)] lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10"
+    class="mx-auto grid w-full max-w-[84rem] grid-cols-1 gap-0 px-[var(--space-lg)] lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-12"
   >
     <aside
-      class="hidden border-r border-border py-8 pr-5 lg:sticky lg:top-[var(--nav-height)] lg:block lg:max-h-[calc(100dvh-var(--nav-height))] lg:self-start lg:overflow-y-auto lg:py-10"
+      class="hidden border-r border-border py-8 pr-6 lg:sticky lg:top-[var(--nav-height)] lg:block lg:max-h-[calc(100dvh-var(--nav-height))] lg:self-start lg:overflow-y-auto lg:py-12"
     >
       <a
         href={withBase('/')}
-        class="mb-5 inline-flex items-center gap-1 text-xs font-semibold text-text-secondary no-underline hover:text-text"
+        class="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-text-secondary no-underline hover:text-text"
       >
         <span aria-hidden="true">←</span>
         Tutti i moduli
       </a>
-      <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">{trackLabel}</p>
-      <Outline headings={headings} client:load />
+      <p class="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-accent">
+        {trackLabel}
+      </p>
+      <SectionNav headings={headings} />
     </aside>
 
-    <article class="min-w-0 max-w-[48rem] py-8 sm:py-10 lg:py-12">
-      <header class="mb-9">
-        <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-accent">{trackLabel}</p>
+    <article class="min-w-0 max-w-[52rem] py-8 sm:py-10 lg:py-12">
+      <header class="mb-10">
+        <p class="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-accent">
+          {trackLabel}
+        </p>
         <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
-        {summary && <p class="mt-3 text-lg text-text-secondary">{summary}</p>}
+        {summary && <p class="mt-4 text-xl leading-relaxed text-text-secondary">{summary}</p>}
       </header>
 
-      {headings.length > 0 && (
+      {hasSections && (
         <details class="mb-8 rounded-xl border border-border bg-surface px-4 py-3 lg:hidden">
-          <summary class="cursor-pointer text-sm font-semibold">Indice della pagina</summary>
+          <summary class="cursor-pointer text-base font-semibold">Sezioni</summary>
           <div class="mt-4">
-            <Outline headings={headings} client:load />
+            <SectionNav headings={headings} />
           </div>
         </details>
       )}
 
-      <div class="docs-prose">
+      <div
+        class="docs-prose"
+        data-docs-content
+        data-has-sections={hasSections ? 'true' : 'false'}
+      >
         <slot />
       </div>
     </article>
@@ -71,3 +80,94 @@ const trackLabel = TRACK_LABELS[track];
     <p>&copy; {new Date().getFullYear()} {SITE_NAME}.</p>
   </footer>
 </BaseLayout>
+
+<script>
+  type DocsWindow = typeof window & { __docsSectionsBound?: boolean };
+
+  function initDocSections(): void {
+    const content = document.querySelector<HTMLElement>('[data-docs-content]');
+    if (!content) return;
+
+    const sections = Array.from(content.children).filter(
+      (child): child is HTMLElement =>
+        child instanceof HTMLElement && child.classList.contains('doc-section'),
+    );
+    if (sections.length === 0) return;
+
+    const slugOf = (section: HTMLElement): string => section.dataset.sectionSlug ?? '';
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-section-link]'));
+
+    const activate = (slug: string, scroll: boolean): void => {
+      const activeSection =
+        sections.find((section) => slugOf(section) === slug) ?? sections[0];
+      const activeSlug = slugOf(activeSection);
+
+      for (const section of sections) {
+        section.classList.toggle('is-active', section === activeSection);
+      }
+      for (const link of links) {
+        const active = link.dataset.sectionLink === activeSlug;
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+
+      content.dataset.sectionsReady = 'true';
+      if (scroll) {
+        history.replaceState(null, '', `#${activeSlug}`);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    };
+
+    const initial = decodeURIComponent(window.location.hash.slice(1));
+    const initialSlug = sections.some((section) => slugOf(section) === initial)
+      ? initial
+      : slugOf(sections[0]);
+    activate(initialSlug, false);
+  }
+
+  const win = window as DocsWindow;
+  if (!win.__docsSectionsBound) {
+    win.__docsSectionsBound = true;
+
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target.closest('[data-section-link]') : null;
+      if (!target) return;
+
+      const content = document.querySelector<HTMLElement>('[data-docs-content]');
+      if (!content) return;
+
+      const sections = Array.from(content.children).filter(
+        (child): child is HTMLElement =>
+          child instanceof HTMLElement && child.classList.contains('doc-section'),
+      );
+      const slug = target.getAttribute('data-section-link');
+      const activeSection = sections.find((section) => section.dataset.sectionSlug === slug);
+      if (!slug || !activeSection) return;
+
+      event.preventDefault();
+
+      for (const section of sections) {
+        section.classList.toggle('is-active', section === activeSection);
+      }
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')) {
+        const active = link.dataset.sectionLink === slug;
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+      content.dataset.sectionsReady = 'true';
+      history.replaceState(null, '', `#${slug}`);
+      target.closest('details')?.removeAttribute('open');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+
+    document.addEventListener('astro:page-load', initDocSections);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDocSections, { once: true });
+  } else {
+    initDocSections();
+  }
+</script>

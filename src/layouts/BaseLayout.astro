@@ -15,7 +15,7 @@ const { title, description = '', lang = 'it', robots } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang} class="no-js">
+<html lang={lang} class="no-js" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -49,6 +49,7 @@ const { title, description = '', lang = 'it', robots } = Astro.props;
           storedTheme === 'dark' ||
           (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
         root.classList.toggle('dark', isDark);
+        root.dataset.theme = isDark ? 'dark' : 'light';
         root.classList.remove('no-js');
         root.style.colorScheme = isDark ? 'dark' : 'light';
       }
@@ -62,6 +63,7 @@ const { title, description = '', lang = 'it', robots } = Astro.props;
         const isDark = document.documentElement.classList.contains('dark');
         const newRoot = event.newDocument.documentElement;
         newRoot.classList.toggle('dark', isDark);
+        newRoot.dataset.theme = isDark ? 'dark' : 'light';
         newRoot.classList.remove('no-js');
         newRoot.style.colorScheme = isDark ? 'dark' : 'light';
       });

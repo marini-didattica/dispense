@@ -8,7 +8,7 @@ export interface Props {
 const { title, open = false } = Astro.props;
 ---
 
-<details class="collapse" open={open}>
+<details class="doc-collapse" open={open}>
   <summary>
     <span class="collapse-title">{title}</span>
     <svg
@@ -31,7 +31,7 @@ const { title, open = false } = Astro.props;
 </details>
 
 <style>
-  .collapse {
+  .doc-collapse {
     margin: 1.25rem 0;
     overflow: hidden;
     border: 1px solid var(--color-border);
@@ -39,7 +39,7 @@ const { title, open = false } = Astro.props;
     background: var(--color-surface);
   }
 
-  .collapse summary {
+  .doc-collapse summary {
     display: flex;
     align-items: center;
     gap: var(--space-sm);
@@ -52,11 +52,11 @@ const { title, open = false } = Astro.props;
     transition: background-color var(--transition-fast);
   }
 
-  .collapse summary::-webkit-details-marker {
+  .doc-collapse summary::-webkit-details-marker {
     display: none;
   }
 
-  .collapse summary:hover {
+  .doc-collapse summary:hover {
     background: var(--color-bg-secondary);
   }
 
@@ -72,7 +72,7 @@ const { title, open = false } = Astro.props;
     transition: transform var(--transition-fast);
   }
 
-  .collapse[open] .collapse-chevron {
+  .doc-collapse[open] .collapse-chevron {
     transform: rotate(90deg);
   }
 

@@ -10,6 +10,7 @@ $effect(() => {
 function toggle() {
   isDark = !isDark;
   document.documentElement.classList.toggle('dark', isDark);
+  document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
   document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
   const theme = isDark ? 'dark' : 'light';
 

@@ -1,13 +1,13 @@
 /*
-  Long-form documentation typography. The structure follows the judge's
-  markdown renderer and the main site's token palette, so deck content keeps
-  the same reading rhythm as the rest of the didactic sites.
+  Long-form documentation typography. The palette and reading rhythm follow the
+  main didactic site and the judge, while the text is sized generously for
+  studying and projection.
 */
 
 .docs-prose {
   color: var(--color-text);
-  font-size: 1rem;
-  line-height: 1.75;
+  font-size: 1.1rem;
+  line-height: 1.8;
 }
 
 .docs-prose > :first-child {
@@ -18,47 +18,62 @@
   margin-bottom: 0;
 }
 
+/* Only one main section is visible at a time. Before the client script marks
+   the content ready, the first section is shown so there is no blank flash. */
+.docs-prose[data-has-sections='true'] > .doc-section {
+  display: none;
+}
+
+.docs-prose[data-has-sections='true']:not([data-sections-ready]) > .doc-section:first-child,
+.docs-prose[data-has-sections='true'][data-sections-ready] > .doc-section.is-active {
+  display: block;
+}
+
+.docs-prose .doc-section > h2:first-child {
+  margin-top: 0;
+}
+
 .docs-prose h2,
 .docs-prose h3,
 .docs-prose h4,
 .docs-prose h5 {
   color: var(--color-text);
-  font-weight: 750;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-weight: 760;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
   scroll-margin-top: calc(var(--nav-height) + 1.25rem);
 }
 
 .docs-prose h2 {
-  margin: 2.75rem 0 0.9rem;
-  padding-bottom: 0.35rem;
+  margin: 2.75rem 0 1rem;
+  padding-bottom: 0.45rem;
   border-bottom: 1px solid var(--color-border);
-  font-size: 1.5rem;
+  font-size: 1.78rem;
 }
 
 .docs-prose h3 {
-  margin: 2rem 0 0.65rem;
-  font-size: 1.2rem;
+  margin: 2rem 0 0.7rem;
+  font-size: 1.36rem;
 }
 
 .docs-prose h4 {
-  margin: 1.5rem 0 0.5rem;
-  font-size: 1.05rem;
+  margin: 1.5rem 0 0.55rem;
+  font-size: 1.14rem;
 }
 
 .docs-prose h5 {
-  margin: 1.25rem 0 0.4rem;
-  font-size: 1rem;
+  margin: 1.25rem 0 0.45rem;
+  font-size: 1.03rem;
 }
 
 .docs-prose p {
-  margin: 0.9rem 0;
+  margin: 1rem 0;
 }
 
 .docs-prose ul,
 .docs-prose ol {
-  margin: 0.9rem 0;
-  padding-left: 1.45rem;
+  margin: 1rem 0;
+  padding-left: 1.55rem;
 }
 
 .docs-prose ul {
@@ -70,12 +85,18 @@
 }
 
 .docs-prose li {
-  margin: 0.3rem 0;
+  margin: 0.42rem 0;
+  padding-left: 0.15rem;
+}
+
+.docs-prose li::marker {
+  color: var(--color-accent);
+  font-weight: 650;
 }
 
 .docs-prose li > ul,
 .docs-prose li > ol {
-  margin: 0.25rem 0;
+  margin: 0.35rem 0;
 }
 
 .docs-prose strong {
@@ -87,65 +108,37 @@
   text-underline-offset: 2px;
 }
 
-.docs-prose code {
-  padding: 0.12em 0.35em;
+/* Inline code only: Expressive Code owns the styling of block code. */
+.docs-prose :not(pre) > code {
+  padding: 0.13em 0.38em;
   border: 1px solid var(--color-border);
-  border-radius: 0.3rem;
+  border-radius: 0.35rem;
   background: var(--color-bg-secondary);
   font-family: var(--font-mono);
   font-size: 0.86em;
   font-variant-ligatures: common-ligatures contextual;
 }
 
-.docs-prose pre {
-  margin: 1rem 0;
-  padding: 1rem 1.1rem;
-  overflow-x: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  line-height: 1.65;
-  tab-size: 4;
+.docs-prose .expressive-code {
+  margin: 1.3rem 0;
 }
 
-.docs-prose pre code {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  font-size: inherit;
-}
-
-.docs-prose pre.astro-code {
-  background-color: var(--shiki-light-bg) !important;
-  color: var(--shiki-light) !important;
-}
-
-.docs-prose pre.astro-code span {
-  color: var(--shiki-light);
-}
-
-html.dark .docs-prose pre.astro-code {
-  background-color: var(--shiki-dark-bg) !important;
-  color: var(--shiki-dark) !important;
-}
-
-html.dark .docs-prose pre.astro-code span {
-  color: var(--shiki-dark);
+.docs-prose .expressive-code figure {
+  margin: 0;
 }
 
 .docs-prose img {
   max-width: 100%;
   height: auto;
-  margin: 1.25rem auto;
+  margin: 1.35rem auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
 }
 
 .docs-prose blockquote {
-  margin: 1rem 0;
-  padding: 0.25rem 0 0.25rem 1rem;
+  margin: 1.15rem 0;
+  padding: 0.35rem 0 0.35rem 1.1rem;
   border-left: 3px solid var(--color-accent);
   color: var(--color-text-secondary);
 }
@@ -167,15 +160,15 @@ html.dark .docs-prose pre.astro-code span {
 .docs-prose table {
   display: block;
   max-width: 100%;
-  margin: 1rem 0;
+  margin: 1.15rem 0;
   overflow-x: auto;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 0.96rem;
 }
 
 .docs-prose th,
 .docs-prose td {
-  padding: 0.5rem 0.75rem;
+  padding: 0.55rem 0.8rem;
   border: 1px solid var(--color-border);
   text-align: left;
 }
@@ -196,7 +189,7 @@ html.dark .docs-prose pre.astro-code span {
 }
 
 .docs-prose .katex-display {
-  margin: 1.25rem 0;
+  margin: 1.3rem 0;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.25rem 0;
@@ -208,11 +201,15 @@ html.dark .docs-prose pre.astro-code span {
 }
 
 @media (max-width: 640px) {
+  .docs-prose {
+    font-size: 1.05rem;
+  }
+
   .docs-prose h2 {
-    font-size: 1.35rem;
+    font-size: 1.48rem;
   }
 
   .docs-prose h3 {
-    font-size: 1.12rem;
+    font-size: 1.22rem;
   }
 }
