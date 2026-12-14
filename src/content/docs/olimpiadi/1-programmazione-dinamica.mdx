@@ -5,13 +5,20 @@ order: 1
 summary: Scomporre i problemi, riusare i sottoproblemi e scambiare memoria per tempo.
 ---
 
-*Quando un problema si ripete, non calcolarlo due volte*
+## Perché serve la programmazione dinamica
 
-## Lo scopo
+La **programmazione dinamica** (dp) risolve problemi scomponendoli in sottoproblemi più piccoli e riutilizzandone i risultati, evitando di ripetere calcoli già fatti.
+
+- **Idea chiave**: barattare un po' di **memoria** per risparmiare molto **tempo**.
+- La dp **scompone** il problema, **riusa** le soluzioni dei sottoproblemi e le **combina** per ottenere la risposta finale.
+- **Non è un algoritmo**, ma uno schema applicabile a conteggio, ottimizzazione e decisione.
+- Senza dp, la ricorsione ingenua di Fibonacci cresce in modo esponenziale pur avendo pochi valori distinti.
+
+<Collapse title="Barattare memoria per tempo">
 
 Molti problemi si possono risolvere provando tutte le possibilità. Il guaio è che il numero di possibilità cresce molto in fretta: la **programmazione dinamica** (dp) serve a non ripetere lo stesso lavoro.
 
-> **Idea fondamentale**: Barattare un po' di **memoria** per risparmiare molto **tempo**.
+> **Idea fondamentale**: barattare un po' di **memoria** per risparmiare molto **tempo**.
 
 In pratica la dp fa tre cose:
 
@@ -21,7 +28,9 @@ In pratica la dp fa tre cose:
 
 > **Non è un algoritmo** — è un modo di organizzare la soluzione. Lo stesso schema risolve problemi di conteggio, di ottimizzazione (minimo o massimo) e di decisione.
 
-## Il costo di non usarla
+</Collapse>
+
+<Collapse title="Il costo della ricorsione ingenua di Fibonacci">
 
 La ricorsione ingenua di Fibonacci ricalcola gli stessi valori un numero enorme di volte.
 
@@ -35,19 +44,17 @@ Il numero di chiamate cresce in modo **esponenziale**, mentre i valori da calcol
 
 > **La domanda da fare** — «Sto ricalcolando qualcosa che ho già calcolato?» Se la risposta è sì, c'è spazio per la programmazione dinamica.
 
-## I tre ingredienti
+</Collapse>
+
+## I tre ingredienti della dp
 
 La dp funziona quando il problema ha tutte e tre queste proprietà. Ognuna risponde a una domanda diversa.
 
-| Ingrediente | La domanda a cui risponde |
-| --- | --- |
-| **Sottoproblemi sovrapponibili** | Lo stesso sottoproblema ricompare più volte? |
-| **Sottostruttura ottimale** | La soluzione ottima si costruisce da soluzioni ottime più piccole? |
-| **Memoizzazione** | Come conservo i risultati e li riuso? |
+- **Sottoproblemi sovrapponibili**: lo stesso sottoproblema ricompare più volte.
+- **Sottostruttura ottimale**: la soluzione ottima si costruisce da soluzioni ottime più piccole.
+- **Memoizzazione**: conserva i risultati per riutilizzarli.
 
-> **In sintesi** — un problema di DP può essere scomposto in sottoproblemi più piccoli, i cui risultati possono essere salvati e riutilizzati per costruire la soluzione globale.
-
-## Sottoproblemi sovrapponibili
+<Collapse title="Sottoproblemi sovrapponibili">
 
 Un problema ha **sottoproblemi sovrapponibili** quando la ricorsione ingenua calcola più volte lo **stesso** sottoproblema.
 
@@ -55,7 +62,9 @@ I nodi colorati calcolano lo stesso valore: $F_3$ e $F_2$ compaiono già due vol
 
 > **Sovrapposizione, non divide et impera** — in merge sort i sottoproblemi sono disgiunti: ogni elemento finisce in un solo ramo. Senza sovrapposizione la dp non porta vantaggi.
 
-## Sottostruttura ottimale
+</Collapse>
+
+<Collapse title="Sottostruttura ottimale">
 
 Un problema ha **sottostruttura ottimale** quando la soluzione ottima si ottiene combinando soluzioni ottime dei suoi sottoproblemi. Ad esempio, in una griglia di costi vogliamo il costo minimo per raggiungere una cella partendo dall'angolo in alto a sinistra:
 
@@ -65,11 +74,37 @@ $$
 
 $C[i][j]$ è il costo della cella, $D[i][j]$ il costo minimo per raggiungerla. Il valore di $D[i][j]$ dipende solo da due soluzioni ottime già calcolate: quella della cella sopra e quella della cella a sinistra.
 
-> **Attenzione** — la difficoltà sta nel capire **come** combinare le soluzioni che abbiamo già calcolato per sintetizzare quella corrente
+> **Attenzione** — la difficoltà sta nel capire **come** combinare le soluzioni che abbiamo già calcolato per sintetizzare quella corrente.
 
-## Memoizzazione
+</Collapse>
+
+<Collapse title="I tre ingredienti in sintesi">
+
+| Ingrediente | La domanda a cui risponde |
+| --- | --- |
+| **Sottoproblemi sovrapponibili** | Lo stesso sottoproblema ricompare più volte? |
+| **Sottostruttura ottimale** | La soluzione ottima si costruisce da soluzioni ottime più piccole? |
+| **Memoizzazione** | Come conservo i risultati e li riuso? |
+
+> **In sintesi** — un problema di DP può essere scomposto in sottoproblemi più piccoli, i cui risultati possono essere salvati e riutilizzati per costruire la soluzione globale.
+
+</Collapse>
+
+## Memoizzazione e approcci
+
+La memoizzazione è una **cache**: quando un sottoproblema viene risolto il risultato si salva in una tabella e, incontrandolo di nuovo, si legge invece di ricalcolarlo.
+
+- **Top-down (memoizzazione)**: ricorsione più cache; calcola solo gli stati che servono.
+- **Bottom-up (tabulazione)**: tabella riempita dai casi base, senza ricorsione.
+- Non cambia la ricorrenza, ma **quante volte** la si esegue.
+
+<Collapse title="Come funziona la memoizzazione">
 
 La memoizzazione è una **cache**: quando risolvo un sottoproblema scrivo il risultato in una tabella; quando lo incontro di nuovo lo leggo, invece di ricalcolarlo. Non cambia la ricorrenza: cambia **quante volte** la esegui.
+
+</Collapse>
+
+<Collapse title="Fibonacci con la memoizzazione">
 
 ```cpp
 vector<long long> memo;
@@ -90,20 +125,46 @@ int main() {
 }
 ```
 
+</Collapse>
+
+<Collapse title="Complessità: tempo e memoria">
+
 - Ogni stato viene calcolato **una sola volta**.
 - Tempo: numero di stati × costo per stato. Fibonacci passa da $O(2^n)$ a $O(n)$.
 - Memoria: $O(n)$ per la tabella, più $O(n)$ per la ricorsione.
+
+</Collapse>
+
+<Collapse title="Top-down contro bottom-up">
 
 **Top-down (memoizzazione)** — ricorsione + cache: calcolo solo gli stati che servono.
 
 **Bottom-up (tabulazione)** — tabella dai casi base, niente ricorsione; per Fibonacci bastano due variabili ($O(1)$ di memoria).
 
-## Consigli per affrontare un problema
+</Collapse>
 
-1. **Individua subito il sottoproblema.** Chiarisci che cosa rappresenta `dp[...]`, definisci anche il **caso base** e verifica che sia davvero immediato da calcolare.
+## Come affrontare un problema
 
-2. **Chiediti quali opzioni hai.** Per il sottoproblema *i*-esimo: prendo o non prendo un elemento? Salto o mi muovo? Fissata una scelta, **come uso le soluzioni ai problemi precedenti** per calcolare quella attuale?
+Se sai rispondere a queste tre domande, la ricorrenza è già scritta.
 
-3. **Concentrati sulla sovrapposizione.** Dedica la maggior parte delle energie a capire **dove** sta e **come** sfruttarla: quali sottoproblemi ho già risolto e mi servono per calcolare il prossimo?
+- **Individua subito il sottoproblema** e definisci il caso base.
+- **Chiediti quali opzioni hai** e come usare le soluzioni ai problemi precedenti.
+- **Concentrati sulla sovrapposizione**: quali sottoproblemi già risolti servono per il prossimo?
 
-> **In sintesi** — se sai rispondere a queste tre domande, la ricorrenza è già scritta.
+<Collapse title="Individua il sottoproblema e il caso base">
+
+**Individua subito il sottoproblema.** Chiarisci che cosa rappresenta `dp[...]`, definisci anche il **caso base** e verifica che sia davvero immediato da calcolare.
+
+</Collapse>
+
+<Collapse title="Chiediti quali opzioni hai">
+
+**Chiediti quali opzioni hai.** Per il sottoproblema *i*-esimo: prendo o non prendo un elemento? Salto o mi muovo? Fissata una scelta, **come uso le soluzioni ai problemi precedenti** per calcolare quella attuale?
+
+</Collapse>
+
+<Collapse title="Sfrutta la sovrapposizione">
+
+**Concentrati sulla sovrapposizione.** Dedica la maggior parte delle energie a capire **dove** sta e **come** sfruttarla: quali sottoproblemi ho già risolto e mi servono per calcolare il prossimo?
+
+</Collapse>
