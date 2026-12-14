@@ -37,11 +37,12 @@ const { title, open = false, variant = 'boxed' } = Astro.props;
 
 <style>
   .doc-collapse {
-    margin: 1.25rem 0;
+    margin: 1.2rem 0;
     overflow: hidden;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
   }
 
   .doc-collapse summary {
@@ -51,10 +52,13 @@ const { title, open = false, variant = 'boxed' } = Astro.props;
     padding: 0.78rem 1rem;
     cursor: pointer;
     list-style: none;
-    font-size: 1.02rem;
-    font-weight: 650;
+    font-size: 1rem;
+    font-weight: 620;
+    letter-spacing: -0.005em;
     color: var(--color-text);
-    transition: background-color var(--transition-fast);
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
   }
 
   .doc-collapse summary::-webkit-details-marker {
@@ -70,11 +74,13 @@ const { title, open = false, variant = 'boxed' } = Astro.props;
   }
 
   .collapse-chevron {
-    width: 1.05rem;
-    height: 1.05rem;
+    width: 1rem;
+    height: 1rem;
     flex-shrink: 0;
     color: var(--color-text-secondary);
-    transition: transform var(--transition-fast);
+    transition:
+      transform var(--transition-fast),
+      color var(--transition-fast);
   }
 
   .doc-collapse[open] .collapse-chevron {
@@ -82,46 +88,54 @@ const { title, open = false, variant = 'boxed' } = Astro.props;
   }
 
   .collapse-body {
-    padding: 0 1rem 1rem;
+    padding: 0 1rem 1.05rem;
     border-top: 1px solid var(--color-border);
   }
 
   .collapse-body > :first-child {
-    margin-top: 0.85rem;
+    margin-top: 0.9rem;
   }
 
   .collapse-body > :last-child {
     margin-bottom: 0;
   }
 
-  /* Plain variant: the summary is a lightweight disclosure line and the
-     expanded body participates directly in the page flow. */
+  /* Plain variant: a hairline accordion row whose expanded body is part of
+     the normal reading flow, with no card chrome around it. */
   .doc-collapse--plain {
-    margin: 0.85rem 0;
+    margin: 0.15rem 0;
     overflow: visible;
     border: 0;
     border-radius: 0;
     background: transparent;
+    box-shadow: none;
   }
 
   .doc-collapse--plain summary {
-    padding: 0.45rem 0.2rem;
-    border-radius: var(--radius-md);
-    color: var(--color-text);
-    font-size: 1.02rem;
-    font-weight: 620;
+    padding: 0.66rem 0.15rem;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+    font-size: 1rem;
+    font-weight: 600;
   }
 
   .doc-collapse--plain summary:hover {
-    background: var(--color-bg-secondary);
+    background: transparent;
+    color: var(--color-accent);
+  }
+
+  .doc-collapse--plain summary:hover .collapse-chevron {
+    color: var(--color-accent);
   }
 
   .doc-collapse--plain .collapse-chevron {
+    width: 0.95rem;
+    height: 0.95rem;
     color: var(--color-accent);
   }
 
   .doc-collapse--plain .collapse-body {
-    padding: 0.7rem 0.2rem 0.35rem;
+    padding: 0.85rem 0.15rem 1.05rem;
     border-top: 0;
   }
 
@@ -130,7 +144,8 @@ const { title, open = false, variant = 'boxed' } = Astro.props;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .collapse-chevron {
+    .collapse-chevron,
+    .doc-collapse summary {
       transition: none;
     }
   }

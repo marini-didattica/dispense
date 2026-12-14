@@ -29,6 +29,21 @@
   display: block;
 }
 
+.docs-prose[data-sections-ready='true'] > .doc-section.is-active {
+  animation: doc-section-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes doc-section-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .docs-prose .doc-section > h2:first-child {
   margin-top: 0;
 }
@@ -45,44 +60,88 @@
 }
 
 .docs-prose h2 {
-  margin: 2.75rem 0 1rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--color-border);
-  font-size: 1.78rem;
+  margin: 0 0 0.8rem;
+  font-size: 1.66rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+.docs-prose .doc-section > h2:first-child::before {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: var(--color-accent);
+  content: attr(data-section-number);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
 }
 
 .docs-prose h3 {
-  margin: 2.2rem 0 0.75rem;
-  font-size: 1.28rem;
+  margin: 2rem 0 0.55rem;
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.012em;
 }
 
 .docs-prose h4 {
-  margin: 1.55rem 0 0.55rem;
-  font-size: 1.1rem;
-  font-weight: 720;
+  margin: 1.45rem 0 0.45rem;
+  font-size: 1.04rem;
+  font-weight: 680;
+  letter-spacing: -0.008em;
 }
 
 .docs-prose .doc-section > h3:first-of-type {
-  margin-top: 1.9rem;
+  margin-top: 1.75rem;
 }
 
 .docs-prose h5 {
-  margin: 1.25rem 0 0.45rem;
-  font-size: 1.03rem;
+  margin: 1.25rem 0 0.4rem;
+  font-size: 0.98rem;
+  font-weight: 650;
 }
 
 .docs-prose p {
-  margin: 1rem 0;
+  margin: 0.95rem 0;
+}
+
+/* The first paragraph after a section title is the section lead. */
+.docs-prose .doc-section > h2:first-child + p {
+  margin-top: 0;
+  margin-bottom: 1.2rem;
+  color: var(--color-text-secondary);
+  font-size: 1.08em;
+  line-height: 1.7;
 }
 
 .docs-prose ul,
 .docs-prose ol {
-  margin: 1rem 0;
-  padding-left: 1.55rem;
+  margin: 0.95rem 0;
+  padding-left: 1.5rem;
 }
 
 .docs-prose ul {
-  list-style: disc;
+  padding-left: 0;
+  list-style: none;
+}
+
+.docs-prose ul > li {
+  position: relative;
+  padding-left: 1.15rem;
+}
+
+.docs-prose ul > li::before {
+  position: absolute;
+  top: 0.68em;
+  left: 0.15rem;
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  content: '';
+  opacity: 0.7;
 }
 
 .docs-prose ol {
@@ -90,7 +149,10 @@
 }
 
 .docs-prose li {
-  margin: 0.42rem 0;
+  margin: 0.4rem 0;
+}
+
+.docs-prose ol > li {
   padding-left: 0.15rem;
 }
 
@@ -99,13 +161,22 @@
   font-weight: 650;
 }
 
+.docs-prose ul > li::marker {
+  content: '';
+}
+
 .docs-prose li > ul,
 .docs-prose li > ol {
   margin: 0.35rem 0;
 }
 
+.docs-prose li > ul {
+  padding-left: 0;
+}
+
 .docs-prose strong {
-  font-weight: 700;
+  font-weight: 680;
+  color: var(--color-text);
 }
 
 .docs-prose a {
@@ -115,8 +186,8 @@
 
 /* Inline code only: Expressive Code owns the styling of block code. */
 .docs-prose :not(pre) > code {
-  padding: 0.13em 0.38em;
-  border: 1px solid var(--color-border);
+  padding: 0.14em 0.4em;
+  border: 1px solid color-mix(in oklch, var(--color-border) 75%, transparent);
   border-radius: 0.35rem;
   background: var(--color-bg-secondary);
   font-family: var(--font-mono);
@@ -125,7 +196,7 @@
 }
 
 .docs-prose .expressive-code {
-  margin: 1.3rem 0;
+  margin: 1.25rem 0;
 }
 
 .docs-prose .expressive-code figure {
@@ -137,15 +208,21 @@
   height: auto;
   margin: 1.35rem auto;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
 }
 
 .docs-prose blockquote {
   margin: 1.15rem 0;
-  padding: 0.35rem 0 0.35rem 1.1rem;
+  padding: 0.7rem 0.95rem 0.7rem 1rem;
   border-left: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  background: color-mix(in oklch, var(--color-accent) 5%, var(--color-bg-secondary));
   color: var(--color-text-secondary);
+}
+
+.docs-prose blockquote strong {
+  color: var(--color-text);
 }
 
 .docs-prose blockquote > :first-child {
@@ -164,23 +241,40 @@
 
 .docs-prose table {
   display: block;
+  width: 100%;
   max-width: 100%;
   margin: 1.15rem 0;
   overflow-x: auto;
-  border-collapse: collapse;
-  font-size: 0.96rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
 }
 
 .docs-prose th,
 .docs-prose td {
-  padding: 0.55rem 0.8rem;
-  border: 1px solid var(--color-border);
+  padding: 0.58rem 0.85rem;
+  border: 0;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
   text-align: left;
+  vertical-align: top;
+}
+
+.docs-prose th:last-child,
+.docs-prose td:last-child {
+  border-right: 0;
+}
+
+.docs-prose tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .docs-prose th {
   background: var(--color-bg-secondary);
-  font-weight: 700;
+  font-weight: 650;
 }
 
 .docs-prose kbd {
@@ -205,16 +299,22 @@
   color: inherit;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .docs-prose[data-sections-ready='true'] > .doc-section.is-active {
+    animation: none;
+  }
+}
+
 @media (max-width: 640px) {
   .docs-prose {
     font-size: 1.05rem;
   }
 
   .docs-prose h2 {
-    font-size: 1.48rem;
+    font-size: 1.46rem;
   }
 
   .docs-prose h3 {
-    font-size: 1.22rem;
+    font-size: 1.14rem;
   }
 }

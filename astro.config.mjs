@@ -20,7 +20,7 @@ export default defineConfig({
       useDarkModeMediaQuery: false,
       themeCssSelector: (theme) => `[data-theme='${theme.type}']`,
       styleOverrides: {
-        borderRadius: 'var(--radius-lg)',
+        borderRadius: '0.65rem',
         borderColor: 'var(--color-border)',
         codeFontFamily: 'var(--font-mono)',
         codeFontSize: '0.95rem',
