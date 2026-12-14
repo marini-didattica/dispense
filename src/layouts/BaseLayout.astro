@@ -1,0 +1,86 @@
+---
+import '@/styles/app.css';
+import 'katex/dist/katex.min.css';
+import { ClientRouter } from 'astro:transitions';
+import { withBase } from '@/utils/base';
+
+export interface Props {
+  title: string;
+  description?: string;
+  lang?: string;
+  robots?: string;
+}
+
+const { title, description = '', lang = 'it', robots } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {robots && <meta name="robots" content={robots} />}
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link
+      rel="preload"
+      href={withBase('/fonts/inter-latin-wght-normal.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script is:inline>
+      function getStoredTheme() {
+        try {
+          const cookieTheme = document.cookie.match(/(?:^|;\s*)theme=(dark|light)(?:;|$)/)?.[1];
+          return cookieTheme || localStorage.getItem('theme');
+        } catch {
+          return null;
+        }
+      }
+
+      function applyTheme() {
+        const root = document.documentElement;
+        const storedTheme = getStoredTheme();
+        const isDark =
+          storedTheme === 'dark' ||
+          (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        root.classList.toggle('dark', isDark);
+        root.classList.remove('no-js');
+        root.style.colorScheme = isDark ? 'dark' : 'light';
+      }
+
+      applyTheme();
+
+      // ClientRouter parses the incoming document before swapping it. Copy the
+      // current theme across before the swap so the new page never flashes the
+      // server default.
+      document.addEventListener('astro:before-swap', (event) => {
+        const isDark = document.documentElement.classList.contains('dark');
+        const newRoot = event.newDocument.documentElement;
+        newRoot.classList.toggle('dark', isDark);
+        newRoot.classList.remove('no-js');
+        newRoot.style.colorScheme = isDark ? 'dark' : 'light';
+      });
+
+      if (window.__applyThemeHandler) {
+        document.removeEventListener('astro:after-swap', window.__applyThemeHandler);
+      }
+      window.__applyThemeHandler = applyTheme;
+      document.addEventListener('astro:after-swap', window.__applyThemeHandler);
+    </script>
+    <ClientRouter />
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#main" class="skip-link">Vai al contenuto</a>
+    <slot name="header" />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>
