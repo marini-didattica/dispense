@@ -43,7 +43,11 @@ Content rules:
 
 - 3–6 conceptual `##` sections per module, no preamble before the first one;
 - top layer: a short lead and/or 2–5 key bullet points;
+- `###` subsections and `####` sub-subsections form the collapsible tree in the
+  left bar;
 - details, examples, tables and code go inside `<Collapse title="...">...</Collapse>`;
+  use default boxed collapses for examples/reference material and
+  `variant="plain"` for explanations that should read like top-level content;
 - no slide layouts, slide separators, raw HTML wrappers or per-deck scripts;
 - see `AGENTS.md` for the full authoring contract.
 
