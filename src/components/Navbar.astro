@@ -1,0 +1,42 @@
+---
+import ThemeToggle from '@/components/ThemeToggle.svelte';
+import { withBase } from '@/utils/base';
+
+export interface Props {
+  siteName: string;
+  /** The title of the deck/module currently open, if any. */
+  moduleTitle?: string;
+}
+
+const { siteName, moduleTitle } = Astro.props;
+---
+
+<header
+  class="sticky top-0 z-[var(--z-sticky)] h-[var(--nav-height)] border-b border-border bg-[var(--color-surface)] backdrop-blur-[12px]"
+>
+  <nav aria-label="Navigazione principale" class="h-full">
+    <div
+      class="mx-auto flex h-full max-w-[80rem] items-center gap-[var(--space-sm)] px-[var(--space-lg)]"
+    >
+      <a href={withBase('/')} class="shrink-0 text-lg font-bold text-text no-underline">
+        {siteName}
+      </a>
+
+      {moduleTitle && (
+        <>
+          <span class="shrink-0 text-text-secondary" aria-hidden="true">/</span>
+          <span
+            class="min-w-0 truncate text-sm font-medium text-text"
+            title={moduleTitle}
+          >
+            {moduleTitle}
+          </span>
+        </>
+      )}
+
+      <div class="ml-auto flex shrink-0 items-center gap-[var(--space-sm)]">
+        <ThemeToggle client:load />
+      </div>
+    </div>
+  </nav>
+</header>

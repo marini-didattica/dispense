@@ -1,0 +1,55 @@
+# Dispense
+
+A small Astro documentation site for the didactic material that used to live in
+the Slidev decks. It is intentionally simpler than a presentation: each deck
+becomes a long-form module with a collapsible outline on the left and readable
+content on the right.
+
+## Development
+
+```sh
+bun install
+bun run dev
+bun run build
+```
+
+The dev server runs on <http://localhost:4321>.
+
+## Content
+
+One file per deck:
+
+```text
+src/content/docs/<track>/<deck>.mdx
+```
+
+The collection schema lives in `src/content.config.ts`. Frontmatter:
+
+```yaml
+---
+title: Introduzione a Python
+track: prime
+order: 1
+summary: Le regole d'oro per scrivere codice.
+---
+```
+
+The URL is derived from the file path, e.g.
+`src/content/docs/prime/1-introduzione-python.mdx` ->
+`/prime/1-introduzione-python/`.
+
+Content rules:
+
+- plain MDX/Markdown, with `##` for sections and `###` for subsections;
+- fenced code blocks, lists, tables and blockquotes;
+- `<Collapse title="...">...</Collapse>` for optional digressions;
+- no slide layouts, slide separators, raw HTML wrappers or per-deck scripts.
+
+The landing page is temporary and only links the modules.
+
+## Design
+
+The visual language is copied from the main site in
+`../marini-didattica.github.io`: same OKLCH tokens, Inter, spacing, surfaces and
+light/dark theme. Documentation-specific typography is in
+`src/styles/docs.css`.
