@@ -27,7 +27,7 @@ const hasSections = headings.some((heading) => heading.depth === 2);
   <Navbar slot="header" siteName={SITE_NAME} moduleTitle={title} />
 
   <div
-    class="mx-auto grid w-full max-w-[84rem] grid-cols-1 gap-0 px-[var(--space-lg)] lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-12"
+    class="mx-auto grid w-full max-w-[84rem] grid-cols-1 gap-0 px-[var(--space-lg)] lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-12"
   >
     <aside
       class="hidden border-r border-border py-8 pr-6 lg:sticky lg:top-[var(--nav-height)] lg:block lg:max-h-[calc(100dvh-var(--nav-height))] lg:self-start lg:overflow-y-auto lg:py-12"
@@ -84,46 +84,211 @@ const hasSections = headings.some((heading) => heading.depth === 2);
 <script>
   type DocsWindow = typeof window & { __docsSectionsBound?: boolean };
 
-  function initDocSections(): void {
-    const content = document.querySelector<HTMLElement>('[data-docs-content]');
-    if (!content) return;
+  function getContent(): HTMLElement | null {
+    return document.querySelector<HTMLElement>('[data-docs-content]');
+  }
 
-    const sections = Array.from(content.children).filter(
+  function getSections(content: HTMLElement): HTMLElement[] {
+    return Array.from(content.children).filter(
       (child): child is HTMLElement =>
         child instanceof HTMLElement && child.classList.contains('doc-section'),
     );
+  }
+
+  function slugOf(section: HTMLElement): string {
+    return section.dataset.sectionSlug ?? '';
+  }
+
+  function getTreeRoots(): HTMLElement[] {
+    return Array.from(document.querySelectorAll<HTMLElement>('[data-section-tree]'));
+  }
+
+  function getTreeItems(root: HTMLElement): HTMLElement[] {
+    return Array.from(root.querySelectorAll<HTMLElement>('[data-tree-item]'));
+  }
+
+  function getToggleMap(root: HTMLElement): Map<string, HTMLButtonElement> {
+    return new Map(
+      Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tree-toggle]')).flatMap(
+        (button) => (button.dataset.treeToggle ? [[button.dataset.treeToggle, button] as const] : []),
+      ),
+    );
+  }
+
+  function refreshTreeVisibility(root?: HTMLElement): void {
+    const roots = root ? [root] : getTreeRoots();
+
+    for (const treeRoot of roots) {
+      const items = getTreeItems(treeRoot);
+      const itemBySlug = new Map(items.map((item) => [item.dataset.treeItem ?? '', item]));
+      const toggles = getToggleMap(treeRoot);
+
+      for (const item of items) {
+        let parentSlug = item.dataset.treeParent ?? '';
+        let visible = true;
+        const visited = new Set<string>();
+
+        while (parentSlug && !visited.has(parentSlug)) {
+          visited.add(parentSlug);
+          const toggle = toggles.get(parentSlug);
+          if (toggle && toggle.getAttribute('aria-expanded') !== 'true') {
+            visible = false;
+            break;
+          }
+          parentSlug = itemBySlug.get(parentSlug)?.dataset.treeParent ?? '';
+        }
+
+        item.hidden = !visible;
+      }
+    }
+  }
+
+  function expandTreeFor(slug: string): void {
+    for (const root of getTreeRoots()) {
+      const items = getTreeItems(root);
+      const itemBySlug = new Map(items.map((item) => [item.dataset.treeItem ?? '', item]));
+      const toggles = getToggleMap(root);
+      const visited = new Set<string>();
+      let current = itemBySlug.get(slug);
+
+      while (current) {
+        const currentSlug = current.dataset.treeItem ?? '';
+        if (!currentSlug || visited.has(currentSlug)) break;
+        visited.add(currentSlug);
+        toggles.get(currentSlug)?.setAttribute('aria-expanded', 'true');
+        const parentSlug = current.dataset.treeParent ?? '';
+        current = parentSlug ? itemBySlug.get(parentSlug) : undefined;
+      }
+
+      refreshTreeVisibility(root);
+    }
+  }
+
+  function setActiveLink(slug: string, fallbackSectionSlug: string): void {
+    const links = Array.from(document.querySelectorAll<HTMLElement>('[data-doc-link]'));
+    let activeSlug = slug;
+    if (!links.some((link) => link.dataset.docLink === activeSlug)) {
+      activeSlug = fallbackSectionSlug;
+    }
+
+    for (const link of links) {
+      const active = link.dataset.docLink === activeSlug;
+      link.classList.toggle('is-active', active);
+      link.classList.remove('is-ancestor');
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+
+    // Subtly mark the ancestors of the active subsection in each tree copy.
+    for (const root of getTreeRoots()) {
+      const itemBySlug = new Map(getTreeItems(root).map((item) => [item.dataset.treeItem ?? '', item]));
+      let current = itemBySlug.get(activeSlug);
+      const visited = new Set<string>();
+      while (current) {
+        const parentSlug = current.dataset.treeParent ?? '';
+        if (!parentSlug || visited.has(parentSlug)) break;
+        visited.add(parentSlug);
+        const parentItem = itemBySlug.get(parentSlug);
+        parentItem?.querySelector<HTMLElement>('[data-doc-link]')?.classList.add('is-ancestor');
+        current = parentItem;
+      }
+    }
+  }
+
+  function openAncestorDetails(target: Element): void {
+    let details = target.closest('details');
+    const seen = new Set<Element>();
+    while (details && !seen.has(details)) {
+      seen.add(details);
+      details.open = true;
+      details = details.parentElement?.closest('details') ?? null;
+    }
+  }
+
+  function activateTarget(
+    requestedSlug: string,
+    options: {
+      scroll: boolean;
+      smooth: boolean;
+      updateHash: boolean;
+    },
+  ): void {
+    const content = getContent();
+    if (!content) return;
+
+    const sections = getSections(content);
     if (sections.length === 0) return;
 
-    const slugOf = (section: HTMLElement): string => section.dataset.sectionSlug ?? '';
-    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-section-link]'));
+    let target = document.getElementById(requestedSlug);
+    let section = target?.closest<HTMLElement>('.doc-section') ?? null;
+    let activeSlug = requestedSlug;
 
-    const activate = (slug: string, scroll: boolean): void => {
-      const activeSection =
-        sections.find((section) => slugOf(section) === slug) ?? sections[0];
-      const activeSlug = slugOf(activeSection);
+    if (!target || !section) {
+      section = sections[0];
+      target = section.querySelector('h2') ?? section;
+      activeSlug = slugOf(section);
+    }
 
-      for (const section of sections) {
-        section.classList.toggle('is-active', section === activeSection);
+    const sectionSlug = slugOf(section);
+    for (const candidate of sections) {
+      candidate.classList.toggle('is-active', candidate === section);
+    }
+    content.dataset.sectionsReady = 'true';
+
+    // Collapse every other branch in both tree copies, then open the path to
+    // the selected heading. Selecting a main section also closes its old
+    // sub-branches so the tree stays compact.
+    const isSectionTarget = target.tagName === 'H2';
+    for (const root of getTreeRoots()) {
+      const toggles = getToggleMap(root);
+      for (const item of getTreeItems(root)) {
+        const itemSlug = item.dataset.treeItem ?? '';
+        const isTopLevel = (item.dataset.treeLevel ?? '') === '0';
+        if (itemSlug === activeSlug) continue;
+        if (isTopLevel || isSectionTarget) {
+          toggles.get(itemSlug)?.setAttribute('aria-expanded', 'false');
+        }
       }
-      for (const link of links) {
-        const active = link.dataset.sectionLink === activeSlug;
-        link.classList.toggle('is-active', active);
-        if (active) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
+    }
+    expandTreeFor(activeSlug);
 
-      content.dataset.sectionsReady = 'true';
-      if (scroll) {
-        history.replaceState(null, '', `#${activeSlug}`);
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }
-    };
+    openAncestorDetails(target);
+    setActiveLink(activeSlug, sectionSlug);
 
-    const initial = decodeURIComponent(window.location.hash.slice(1));
-    const initialSlug = sections.some((section) => slugOf(section) === initial)
-      ? initial
-      : slugOf(sections[0]);
-    activate(initialSlug, false);
+    if (options.updateHash) {
+      history.replaceState(null, '', `#${activeSlug}`);
+    }
+
+    if (options.scroll) {
+      if (target.tagName === 'H2') {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      } else {
+        target.scrollIntoView({
+          block: 'start',
+          behavior: options.smooth ? 'smooth' : 'auto',
+        });
+      }
+    }
+  }
+
+  function initDocSections(): void {
+    const content = getContent();
+    if (!content) return;
+
+    const sections = getSections(content);
+    if (sections.length === 0) return;
+
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    const hashTarget = hash ? document.getElementById(hash) : null;
+    const hashSection = hashTarget?.closest<HTMLElement>('.doc-section') ?? null;
+    const validHash = Boolean(hashTarget && hashSection && sections.includes(hashSection));
+
+    const initialSlug = validHash ? hash : slugOf(sections[0]);
+    activateTarget(initialSlug, {
+      scroll: validHash,
+      smooth: false,
+      updateHash: false,
+    });
   }
 
   const win = window as DocsWindow;
@@ -131,35 +296,43 @@ const hasSections = headings.some((heading) => heading.depth === 2);
     win.__docsSectionsBound = true;
 
     document.addEventListener('click', (event) => {
-      const target = event.target instanceof Element ? event.target.closest('[data-section-link]') : null;
+      const target = event.target instanceof Element ? event.target : null;
       if (!target) return;
 
-      const content = document.querySelector<HTMLElement>('[data-docs-content]');
+      const toggle = target.closest<HTMLButtonElement>('[data-tree-toggle]');
+      if (toggle) {
+        event.preventDefault();
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        const root = toggle.closest<HTMLElement>('[data-section-tree]');
+        if (root) refreshTreeVisibility(root);
+        return;
+      }
+
+      const link = target.closest<HTMLElement>('[data-doc-link]');
+      if (!link) return;
+
+      const content = getContent();
       if (!content) return;
 
-      const sections = Array.from(content.children).filter(
-        (child): child is HTMLElement =>
-          child instanceof HTMLElement && child.classList.contains('doc-section'),
-      );
-      const slug = target.getAttribute('data-section-link');
-      const activeSection = sections.find((section) => section.dataset.sectionSlug === slug);
-      if (!slug || !activeSection) return;
+      const slug = link.dataset.docLink;
+      if (!slug) return;
+
+      const heading = document.getElementById(slug);
+      if (!heading) return;
 
       event.preventDefault();
+      const isSection = heading.tagName === 'H2';
 
-      for (const section of sections) {
-        section.classList.toggle('is-active', section === activeSection);
-      }
-      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')) {
-        const active = link.dataset.sectionLink === slug;
-        link.classList.toggle('is-active', active);
-        if (active) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
-      content.dataset.sectionsReady = 'true';
-      history.replaceState(null, '', `#${slug}`);
-      target.closest('details')?.removeAttribute('open');
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      // On mobile the nav is inside a <details>; close it before scrolling so
+      // its height does not offset the target heading.
+      link.closest('details')?.removeAttribute('open');
+
+      activateTarget(slug, {
+        scroll: true,
+        smooth: !isSection,
+        updateHash: true,
+      });
     });
 
     document.addEventListener('astro:page-load', initDocSections);

@@ -52,13 +52,18 @@
 }
 
 .docs-prose h3 {
-  margin: 2rem 0 0.7rem;
-  font-size: 1.36rem;
+  margin: 2.2rem 0 0.75rem;
+  font-size: 1.28rem;
 }
 
 .docs-prose h4 {
-  margin: 1.5rem 0 0.55rem;
-  font-size: 1.14rem;
+  margin: 1.55rem 0 0.55rem;
+  font-size: 1.1rem;
+  font-weight: 720;
+}
+
+.docs-prose .doc-section > h3:first-of-type {
+  margin-top: 1.9rem;
 }
 
 .docs-prose h5 {
