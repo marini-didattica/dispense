@@ -10,6 +10,9 @@ import remarkMath from 'remark-math';
 import rehypeDocSections from './src/utils/rehype-doc-sections.mjs';
 
 export default defineConfig({
+  // Deployed as a Cloudflare Pages project at
+  // https://dispense.didattica.mattia-marini.com/
+  site: 'https://dispense.didattica.mattia-marini.com',
   trailingSlash: 'always',
   build: {
     inlineStylesheets: 'always',

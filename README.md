@@ -16,6 +16,18 @@ bun run build
 
 The dev server runs on <http://localhost:4321>.
 
+## Deployment
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, builds the site and
+uploads `dist/` to the `marini-didattica-dispense` Cloudflare Pages project
+(<https://dispense.didattica.mattia-marini.com/>). It needs the
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, and the
+Pages project must exist first:
+
+```sh
+npx wrangler pages project create marini-didattica-dispense --production-branch=main
+```
+
 ## Content
 
 One file per deck:
