@@ -1,0 +1,99 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { content, modulesByTrack, moduleHref, TRACK_LABELS } from '../lib/content';
+
+const groups = modulesByTrack();
+const totalModules = content.modules.length;
+const totalSections = content.modules.reduce((sum, module) => sum + module.stats.sections, 0);
+const totalDetails = content.modules.reduce((sum, module) => sum + module.stats.details, 0);
+---
+
+<BaseLayout title={`Dispense — ${content.site.name}`} description={content.site.description}>
+  <SiteHeader />
+
+  <main id="contenuto" class="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-rule"></span> Dispense per studiare con metodo</p>
+        <h1>Il sapere,<br /><em>ben ordinato.</em></h1>
+        <p class="hero-desc">{content.site.description}</p>
+        <div class="hero-stats" aria-label="Contenuti del sito">
+          <div class="hero-stat">
+            <strong>{totalModules}</strong>
+            <span>moduli</span>
+          </div>
+          <div class="hero-stat">
+            <strong>{totalSections}</strong>
+            <span>capitoli</span>
+          </div>
+          <div class="hero-stat">
+            <strong>{totalDetails}</strong>
+            <span>approfondimenti</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-note" aria-label="Come leggere le dispense">
+        <div class="note-tab">Guida alla lettura</div>
+        <h2>Ogni modulo è un piccolo atlante.</h2>
+        <ul>
+          <li>
+            <span class="note-num">01</span>
+            <span>I <strong>capitoli</strong> sono numerati e separati da schede dedicate.</span>
+          </li>
+          <li>
+            <span class="note-num">02</span>
+            <span>In cima trovi sempre <strong>«In sintesi»</strong>: l'idea chiave a colpo d'occhio.</span>
+          </li>
+          <li>
+            <span class="note-num">03</span>
+            <span>Gli <strong>approfondimenti</strong> si aprono solo quando ti servono.</span>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <div class="tracks">
+      {groups.map(({ track, modules }, trackIndex) => (
+        <section class="track" aria-labelledby={`track-${track.slug}`}>
+          <div class="track-head">
+            <span class="track-index">{String(trackIndex + 1).padStart(2, '0')}</span>
+            <h2 id={`track-${track.slug}`}>{track.label}</h2>
+            <span class="track-line" aria-hidden="true"></span>
+            <span class="track-count">{modules.length} {modules.length === 1 ? 'modulo' : 'moduli'}</span>
+          </div>
+
+          <div class="module-grid">
+            {modules.map((module) => (
+              <a href={moduleHref(module.id)} class="module-card">
+                <div class="card-top">
+                  <span class="card-order">
+                    {module.hasSections ? `Modulo ${String(module.order).padStart(2, '0')}` : 'In preparazione'}
+                  </span>
+                  <span class="card-arrow" aria-hidden="true">→</span>
+                </div>
+                <h3>{module.title}</h3>
+                {!module.hasSections && <span class="sr-only">{TRACK_LABELS[module.track]}</span>}
+                <p>{module.summary}</p>
+                <div class="card-meta">
+                  {module.hasSections ? (
+                    <>
+                      <span>{module.stats.sections} capitoli</span>
+                      <span class="meta-dot" aria-hidden="true"></span>
+                      <span>{module.stats.details} approfondimenti</span>
+                      <span class="meta-dot" aria-hidden="true"></span>
+                      <span>{module.stats.readTime} min</span>
+                    </>
+                  ) : (
+                    <span>Pubblicazione in arrivo</span>
+                  )}
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </main>
+</BaseLayout>

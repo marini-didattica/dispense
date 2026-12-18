@@ -6,6 +6,25 @@ becomes a compact study module. The left bar switches between a few large
 sections, one visible at a time, while detailed explanations live in
 collapsible blocks.
 
+## Showcase: eighteen alternative designs
+
+The `options/` folder contains eighteen standalone redesigns of this site (Astro,
+React, Svelte, Vue and vanilla TypeScript), each with its own look and project:
+five original editions, 2.0 versions of Atlante/Focus/Officina, three new
+blended examples, three children of Atlante + Officina, two fullscreen variants
+of Atlante and Officina, and two 3.0 editions (Officina 3.0 and the
+conceptual-map Officina Mappa). Every navbar includes a
+`Versioni` menu to jump to the same module in another edition. To start all of
+them locally plus a gallery with live links:
+
+```sh
+bun run showcase        # gallery on http://localhost:4000/
+bun run showcase:open   # same, and open the gallery in the browser
+```
+
+See [`options/README.md`](options/README.md) for details, ports and structure.
+The original site below is unchanged and still runs on its own.
+
 ## Development
 
 ```sh

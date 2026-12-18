@@ -10,6 +10,8 @@
 		"dev": "astro dev",
 		"build": "astro build",
 		"preview": "astro preview",
+		"showcase": "node options/orchestrator/start.mjs",
+		"showcase:open": "node options/orchestrator/start.mjs --open",
 		"astro": "astro"
 	},
 	"dependencies": {
