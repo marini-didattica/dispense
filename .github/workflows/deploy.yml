@@ -46,35 +46,3 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=marini-didattica-dispense --branch=main
-
-      - name: Purge stale dispense HTML from Cloudflare cache
-        if: github.ref == 'refs/heads/main'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          set -euo pipefail
-          urls=(
-            "https://dispense.didattica.mattia-marini.com/prime/1-introduzione-python/"
-            "https://dispense.didattica.mattia-marini.com/prime/2-esercizi-python/"
-            "https://dispense.didattica.mattia-marini.com/prime/3-python-idiomatico/"
-            "https://dispense.didattica.mattia-marini.com/prime/4-funzioni-python/"
-            "https://dispense.didattica.mattia-marini.com/seconde/1-introduzione-python/"
-            "https://dispense.didattica.mattia-marini.com/seconde/2-esercizi-python/"
-            "https://dispense.didattica.mattia-marini.com/seconde/3-python-idiomatico/"
-            "https://dispense.didattica.mattia-marini.com/seconde/4-funzioni-python/"
-            "https://dispense.didattica.mattia-marini.com/seconde/5-esercizi-avanzati/"
-            "https://dispense.didattica.mattia-marini.com/olimpiadi/1-programmazione-dinamica/"
-            "https://dispense.didattica.mattia-marini.com/olimpiadi/2-soluzioni-problemi-oii/"
-            "https://dispense.didattica.mattia-marini.com/extra/vscode-web/"
-          )
-          payload='{"files":['
-          first=1
-          for url in "${urls[@]}"; do
-            if [ "$first" -eq 0 ]; then payload+=','; fi
-            payload+="\"$url\""
-            first=0
-          done
-          payload+=']}'
-          response="$(curl -fsS -X POST             "https://api.cloudflare.com/client/v4/zones/30364a111bcdfda6cfec62344fe6da55/purge_cache"             -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}"             -H "Content-Type: application/json"             --data "$payload")"
-          echo "$response"
-          echo "$response" | grep -q '"success":true'
