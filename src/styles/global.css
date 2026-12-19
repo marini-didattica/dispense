@@ -5008,3 +5008,22 @@ html[data-align="justify"] .o-map-detail-summary {
     flex-direction: column;
   }
 }
+
+/* ==========================================================================
+   Narrow subtle grid: 40px minor cells and 160px major anchors.
+   Light and sepia keep their existing line contrast; dark is a bit subtler.
+   ========================================================================== */
+
+body {
+  background-size:
+    160px 160px,
+    160px 160px,
+    40px 40px,
+    40px 40px;
+}
+
+html[data-theme="dark"] body,
+html.dark body {
+  --grid-line: oklch(100% 0 0 / 0.016);
+  --grid-line-strong: oklch(100% 0 0 / 0.026);
+}
