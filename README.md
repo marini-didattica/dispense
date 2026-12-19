@@ -51,6 +51,10 @@ gone. The repo now only ships the production dispense app.
   its `####` headings become concept leaves, and summaries/points/code
   snippets are extracted from the section content. Exercise collections use
   one map per category with each exercise as a topic branch.
+- Node labels and summaries are shown in full; the map layout relaxes
+  collisions and keeps every node inside its canvas. Maps in the same section
+  sit two per row when the viewport has enough room, adapt to their card size,
+  and only scroll horizontally on narrow screens (below 760px).
 - Reading preferences sync with the main site, materiale and judge through the
   shared `didattica-settings` cookie/localStorage key; the layout choice is
   local to this site.

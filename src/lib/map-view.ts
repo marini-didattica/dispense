@@ -232,8 +232,8 @@ function createController(card: HTMLElement, root: MapNode): MapController {
   let positions = new Map<string, Point>();
 
   function layout(): void {
-    const W = Math.max(canvasEl.clientWidth, 320);
-    const H = Math.max(canvasEl.clientHeight, 500);
+    const W = Math.max(canvasEl.clientWidth, 280);
+    const H = Math.max(canvasEl.clientHeight, 280);
     const cx = W / 2;
     const cy = H / 2;
 
@@ -276,6 +276,105 @@ function createController(card: HTMLElement, root: MapNode): MapController {
       });
     });
 
+    // Place the nodes once so the browser can measure their actual size
+    // (labels wrap freely and are never truncated).
+    nodeEls.forEach((element, id) => {
+      const point = positions.get(id);
+      if (!point) return;
+      element.style.left = `${point.x}px`;
+      element.style.top = `${point.y}px`;
+    });
+
+    const sizes = new Map<string, { w: number; h: number }>();
+    nodeEls.forEach((element, id) => {
+      sizes.set(id, {
+        w: element.offsetWidth || 110,
+        h: element.offsetHeight || 44,
+      });
+    });
+
+    const rootId = root.id;
+    const ids = [...positions.keys()].filter((id) => sizes.has(id));
+    const margin = 10;
+    const edgePad = 6;
+
+    // Relax any label collisions while keeping the radial flower shape and
+    // clamping every node inside the canvas.
+    for (let iteration = 0; iteration < 140; iteration += 1) {
+      let moved = false;
+      for (let i = 0; i < ids.length; i += 1) {
+        for (let j = i + 1; j < ids.length; j += 1) {
+          const idA = ids[i];
+          const idB = ids[j];
+          const a = positions.get(idA);
+          const b = positions.get(idB);
+          const sa = sizes.get(idA);
+          const sb = sizes.get(idB);
+          if (!a || !b || !sa || !sb) continue;
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const overlapX = sa.w / 2 + sb.w / 2 + margin - Math.abs(dx);
+          const overlapY = sa.h / 2 + sb.h / 2 + margin - Math.abs(dy);
+          if (overlapX <= 0.5 || overlapY <= 0.5) continue;
+          moved = true;
+          const aFixed = idA === rootId;
+          const bFixed = idB === rootId;
+          const factor = aFixed || bFixed ? 1 : 0.5;
+          const withinBounds = (id: string, x: number, y: number): boolean => {
+            const nodeSize = sizes.get(id);
+            if (!nodeSize) return true;
+            const halfW = nodeSize.w / 2 + edgePad;
+            const halfH = nodeSize.h / 2 + edgePad;
+            return (
+              x >= halfW - 0.01 &&
+              x <= W - halfW + 0.01 &&
+              y >= halfH - 0.01 &&
+              y <= H - halfH + 0.01
+            );
+          };
+          const pushAlong = (axis: 'x' | 'y'): boolean => {
+            const overlap = axis === 'x' ? overlapX : overlapY;
+            const delta = axis === 'x' ? dx : dy;
+            const dir = delta === 0 ? ((i + j) % 2 === 0 ? 1 : -1) : Math.sign(delta);
+            const ax = aFixed ? a.x : a.x - (axis === 'x' ? dir * overlap * factor : 0);
+            const ay = aFixed ? a.y : a.y - (axis === 'y' ? dir * overlap * factor : 0);
+            const bx = bFixed ? b.x : b.x + (axis === 'x' ? dir * overlap * factor : 0);
+            const by = bFixed ? b.y : b.y + (axis === 'y' ? dir * overlap * factor : 0);
+            if ((!aFixed && !withinBounds(idA, ax, ay)) || (!bFixed && !withinBounds(idB, bx, by))) {
+              return false;
+            }
+            if (!aFixed) {
+              a.x = ax;
+              a.y = ay;
+            }
+            if (!bFixed) {
+              b.x = bx;
+              b.y = by;
+            }
+            return true;
+          };
+          const primary: 'x' | 'y' = overlapX < overlapY ? 'x' : 'y';
+          const secondary: 'x' | 'y' = primary === 'x' ? 'y' : 'x';
+          if (!pushAlong(primary)) pushAlong(secondary);
+        }
+      }
+
+      for (const id of ids) {
+        if (id === rootId) continue;
+        const point = positions.get(id);
+        const size = sizes.get(id);
+        if (!point || !size) continue;
+        const halfW = size.w / 2 + edgePad;
+        const halfH = size.h / 2 + edgePad;
+        if (halfW * 2 >= W) point.x = W / 2;
+        else point.x = Math.min(W - halfW, Math.max(halfW, point.x));
+        if (halfH * 2 >= H) point.y = H / 2;
+        else point.y = Math.min(H - halfH, Math.max(halfH, point.y));
+      }
+
+      if (!moved) break;
+    }
+
     nodeEls.forEach((element, id) => {
       const point = positions.get(id);
       if (!point) return;
@@ -294,7 +393,9 @@ function createController(card: HTMLElement, root: MapNode): MapController {
 
     for (const branch of branchPositions) {
       const color = colorForBranch(branch.index);
-      const { x: bx, y: by, angle } = branch.point;
+      const branchPoint = positions.get(branch.node.id) ?? branch.point;
+      const { x: bx, y: by } = branchPoint;
+      const angle = Math.atan2(by - cy, bx - cx);
       const ctrlX = cx + Math.cos(angle) * r1 * 0.55;
       const ctrlY = cy + Math.sin(angle) * r1 * 0.55;
       branchEdges.push(
@@ -304,7 +405,8 @@ function createController(card: HTMLElement, root: MapNode): MapController {
       for (const leaf of branch.node.children ?? []) {
         const leafPoint = positions.get(leaf.id);
         if (!leafPoint) continue;
-        const { x: lx, y: ly, angle: leafAngle } = leafPoint;
+        const { x: lx, y: ly } = leafPoint;
+        const leafAngle = Math.atan2(ly - cy, lx - cx);
         const c1x = bx + Math.cos(angle) * (rx2 - r1) * 0.36;
         const c1y = by + Math.sin(angle) * (ry2 - r1) * 0.36;
         const c2x = lx - Math.cos(leafAngle) * (rx2 - r1) * 0.32;
@@ -417,10 +519,17 @@ function createController(card: HTMLElement, root: MapNode): MapController {
   const resizeObserver = new ResizeObserver(() => layout());
   resizeObserver.observe(canvasEl);
   layout();
+  let destroyed = false;
+  // Web fonts can change node sizes after the first layout: re-run the
+  // collision solver once the fonts are ready.
+  void document.fonts?.ready.then(() => {
+    if (!destroyed) layout();
+  });
 
   return {
     select,
     destroy: () => {
+      destroyed = true;
       card.removeEventListener('click', onClick);
       resizeObserver.disconnect();
     },

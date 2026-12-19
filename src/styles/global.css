@@ -4534,7 +4534,7 @@ html[data-layout="column"] .o-module {
 
 .o-sheet-maps {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
   gap: 1rem;
   align-items: start;
 }
@@ -4643,7 +4643,7 @@ html[data-layout="column"] .o-module {
 }
 
 .o-map-scroll {
-  overflow-x: auto;
+  overflow-x: hidden;
   overflow-y: hidden;
   background-image: radial-gradient(
     ellipse at 50% 50%,
@@ -4656,8 +4656,9 @@ html[data-layout="column"] .o-module {
 .o-map-canvas {
   position: relative;
   width: 100%;
-  min-width: 840px;
-  height: clamp(660px, 60vw, 800px);
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1 / 1;
 }
 
 .o-map-edges {
@@ -4993,6 +4994,10 @@ html[data-align="justify"] .o-map-detail-summary {
     padding: 0.85rem 0.8rem;
   }
 
+  .o-map-scroll {
+    overflow-x: auto;
+  }
+
   .o-map-canvas {
     min-width: 820px;
   }
@@ -5026,4 +5031,23 @@ html[data-theme="dark"] body,
 html.dark body {
   --grid-line: oklch(100% 0 0 / 0.016);
   --grid-line-strong: oklch(100% 0 0 / 0.026);
+}
+
+/* Mappa page: wider content shell so multiple maps can sit side by side. */
+html[data-layout="column"] .o-module--map .o-layout {
+  grid-template-columns: 20rem minmax(0, 1fr);
+}
+
+@media (max-width: 1060px) {
+  html[data-layout="column"] .o-module--map .o-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1061px) {
+  html[data-layout="column"] .o-module--map .o-sheet {
+    max-width: none;
+    margin-right: 0;
+    margin-left: 0;
+  }
 }

@@ -9,7 +9,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Le regole d'oro del codice",
         "root": {
           "id": "prime-1-introduzione-python--le-regole-doro-del-codice--root",
-          "label": "Regole d'oro del…",
+          "label": "Le regole d'oro del codice",
           "title": "Le regole d'oro del codice",
           "kind": "section",
           "summary": "Un computer esegue esattamente ciò che è scritto, senza indovinare l'intenzione. Per programmare servono precisione e la capacità di seguire il programma passo passo.",
@@ -22,7 +22,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "precisione-e-letteralità",
-              "label": "Precisione e…",
+              "label": "Precisione e letteralità",
               "title": "Precisione e letteralità",
               "kind": "topic",
               "summary": "Tra umani ci capiamo anche con errori e ambiguità: una parola storta, una virgola fuori posto, e ci arrangiamo."
@@ -36,7 +36,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "prime-1-introduzione-python--le-regole-doro-del-codice--b2-c1-il-codice-in-sequenza",
-                  "label": "Codice in sequenza",
+                  "label": "Il codice in sequenza",
                   "title": "Il codice in sequenza",
                   "kind": "concept",
                   "summary": "l'ordine in cui scrivi è l'ordine in cui le cose succedono; ogni riga termina prima che parta la successiva; non tutte le righe vengono eseguite: dipende dai rami (`if`) e dai cicli.",
@@ -54,7 +54,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "prime-1-introduzione-python--le-regole-doro-del-codice--b2-c2-l-eccezione-dei-cicli",
-                  "label": "L'eccezione dei…",
+                  "label": "L'eccezione dei cicli",
                   "title": "L'eccezione dei cicli",
                   "kind": "concept",
                   "summary": "L'eccezione: i cicli. Un ciclo ripete lo stesso blocco più volte. È l'unico punto in cui l'esecuzione torna indietro.",
@@ -69,7 +69,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "errori-e-verifica-manuale",
-              "label": "Errori e verifica…",
+              "label": "Errori e verifica manuale",
               "title": "Errori e verifica manuale",
               "kind": "topic",
               "summary": "In italiano, con una parola inventata o una punteggiatura sbagliata, spesso ti capiscono lo stesso. Da un computer no: se qualcosa è scritto male, il programma non parte e segnala un errore.",
@@ -96,7 +96,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Sintassi, indentazione e commenti",
         "root": {
           "id": "prime-1-introduzione-python--sintassi-indentazione-e-commenti--root",
-          "label": "Sintassi, indentazion…",
+          "label": "Sintassi, indentazione e commenti",
           "title": "Sintassi, indentazione e commenti",
           "kind": "section",
           "summary": "La sintassi di Python è rigida, ma esistono pochi spazi di libertà: righe vuote, spazi non a inizio riga, commenti e stringhe. L'indentazione invece è vera e propria sintassi.",
@@ -123,7 +123,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "disposizione-del-codice",
-              "label": "Disposizione del…",
+              "label": "Disposizione del codice",
               "title": "Disposizione del codice",
               "kind": "topic",
               "summary": "Puoi andare a capo liberamente tra un'istruzione e l'altra:",
@@ -140,7 +140,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "prime-1-introduzione-python--sintassi-indentazione-e-commenti--b2-c1-le-regole-dell-indentazione",
-                  "label": "Regole dell'indenta…",
+                  "label": "Le regole dell'indentazione",
                   "title": "Le regole dell'indentazione",
                   "kind": "concept",
                   "summary": "si usa 1 tab per ogni livello; non si mescolano tab e spazi; tutte le righe dello stesso blocco hanno la stessa indentazione.",
@@ -152,7 +152,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "prime-1-introduzione-python--sintassi-indentazione-e-commenti--b2-c2-confronto-corretto-e-sbagliato",
-                  "label": "Confronto: corretto…",
+                  "label": "Confronto: corretto e sbagliato",
                   "title": "Confronto: corretto e sbagliato",
                   "kind": "concept",
                   "summary": "N.B.: Se l'indentazione non è coerente Python si ferma con un `IndentationError`, prima ancora di eseguire il programma.",
@@ -193,7 +193,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Variabili, liste e output",
         "root": {
           "id": "prime-1-introduzione-python--variabili-liste-e-output--root",
-          "label": "Variabili, liste e…",
+          "label": "Variabili, liste e output",
           "title": "Variabili, liste e output",
           "kind": "section",
           "summary": "Ogni programma usa variabili per immagazzinare dati, liste per tenere più valori in ordine e `print()` per mostrare i risultati.",
@@ -277,7 +277,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "prime-1-introduzione-python--variabili-liste-e-output--b2-c1-i-metodi-principali",
-                  "label": "Metodi principali",
+                  "label": "I metodi principali",
                   "title": "I metodi principali",
                   "kind": "concept",
                   "summary": "N.B.: `len(voti)` è una funzione; `voti.append(6)` è un metodo (col punto ).",
@@ -389,14 +389,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "prime-1-introduzione-python--cicli-e-condizioni--b2-c1-operatori-di-confronto",
-                  "label": "Operatori di…",
+                  "label": "Operatori di confronto",
                   "title": "Operatori di confronto",
                   "kind": "concept",
                   "summary": "Approfondimento: Operatori di confronto."
                 },
                 {
                   "id": "prime-1-introduzione-python--cicli-e-condizioni--b2-c2-combinare-le-condizioni",
-                  "label": "Combinare le…",
+                  "label": "Combinare le condizioni",
                   "title": "Combinare le condizioni",
                   "kind": "concept",
                   "summary": "Per combinarne più di una: `and` (entrambe vere), `or` (almeno una vera), `not` (nega).",
@@ -411,10 +411,10 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "riepilogo-dei-costrutti",
-              "label": "Riepilogo dei…",
+              "label": "Riepilogo dei costrutti",
               "title": "Riepilogo dei costrutti",
               "kind": "topic",
-              "summary": "Variabili: `nome = valore`; si inizializzano e si aggiornano. `print()`: mostra il risultato. `while condizione:`: ripete un blocco finché la condizione è vera. `if` / `elif` / `else`: esegue un solo blocco in base alle condizioni.…",
+              "summary": "Variabili: `nome = valore`; si inizializzano e si aggiornano. `print()`: mostra il risultato. `while condizione:`: ripete un blocco finché la condizione è vera. `if` / `elif` / `else`: esegue un solo blocco in base alle condizioni. Commenti: `#` per spiegare a un umano.",
               "points": [
                 "Variabili: `nome = valore`; si inizializzano e si aggiornano.",
                 "`print()`: mostra il risultato.",
@@ -433,7 +433,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Nomenclatura essenziale",
         "root": {
           "id": "prime-1-introduzione-python--nomenclatura-essenziale--root",
-          "label": "Nomenclatura…",
+          "label": "Nomenclatura essenziale",
           "title": "Nomenclatura essenziale",
           "kind": "section",
           "summary": "Imparare i nomi delle cose serve a leggere la documentazione e a farsi capire quando si chiede aiuto. Conoscere i termini di base aiuta anche a distinguere ciò che produce un valore da ciò che esegue un'azione.",
@@ -459,7 +459,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "prime-1-introduzione-python--nomenclatura-essenziale--b1-c1-le-regole-del-blocco",
-                  "label": "Regole del blocco",
+                  "label": "Le regole del blocco",
                   "title": "Le regole del blocco",
                   "kind": "concept",
                   "summary": "inizia dopo i due punti `:`; è tutto indentato allo stesso livello; finisce quando l'indentazione torna indietro.",
@@ -477,7 +477,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "prime-1-introduzione-python--nomenclatura-essenziale--b1-c2-la-stessa-espressione-valori-diversi",
-                  "label": "Stessa espressione,…",
+                  "label": "La stessa espressione, valori diversi",
                   "title": "La stessa espressione, valori diversi",
                   "kind": "concept",
                   "summary": "Il valore di un'espressione cambia al cambiare delle variabili che contiene.",
@@ -490,7 +490,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "prime-1-introduzione-python--nomenclatura-essenziale--b1-c3-espressione-vs-istruzione",
-                  "label": "Espressione vs…",
+                  "label": "Espressione vs istruzione",
                   "title": "Espressione vs istruzione",
                   "kind": "concept",
                   "summary": "Un' espressione produce un valore e da sola non \"fa\" nulla di visibile:",
@@ -518,7 +518,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "prime-1-introduzione-python--nomenclatura-essenziale--b2-c1-categorie-di-operatori",
-                  "label": "Categorie di…",
+                  "label": "Categorie di operatori",
                   "title": "Categorie di operatori",
                   "kind": "concept",
                   "summary": "N.B.: Lo stesso operatore può comportarsi diversamente: `+` somma i numeri ma concatena le stringhe (`\"a\" + \"b\"` → `\"ab\"`)."
@@ -584,7 +584,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Primi esercizi con condizioni e cicli",
         "root": {
           "id": "prime-2-esercizi-python--primi-esercizi-con-condizioni-e-cicli--root",
-          "label": "Primi esercizi con…",
+          "label": "Primi esercizi con condizioni e cicli",
           "title": "Primi esercizi con condizioni e cicli",
           "kind": "section",
           "summary": "Esercizi per prendere confidenza con `if`/`elif`/`else`, variabili, `while` e l'accesso agli elementi tramite indice.",
@@ -656,7 +656,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Scorrere e cercare in una lista",
         "root": {
           "id": "prime-2-esercizi-python--scorrere-e-cercare-in-una-lista--root",
-          "label": "Scorrere e cercare…",
+          "label": "Scorrere e cercare in una lista",
           "title": "Scorrere e cercare in una lista",
           "kind": "section",
           "summary": "Esercizi su scansione con indice, ciclo `while`, ricerca con flag e conteggio delle occorrenze.",
@@ -723,7 +723,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Massimi, crescenza e conteggi",
         "root": {
           "id": "prime-2-esercizi-python--massimi-crescenza-e-conteggi--root",
-          "label": "Massimi, crescenza e…",
+          "label": "Massimi, crescenza e conteggi",
           "title": "Massimi, crescenza e conteggi",
           "kind": "section",
           "summary": "Esercizi su valore massimo, verifica di una lista crescente e conteggio condizionale.",
@@ -779,7 +779,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Perché servono le funzioni",
         "root": {
           "id": "prime-4-funzioni-python--perche-servono-le-funzioni--root",
-          "label": "Perché servono le…",
+          "label": "Perché servono le funzioni",
           "title": "Perché servono le funzioni",
           "kind": "section",
           "summary": "Una funzione è un blocco di codice con un nome, che possiamo eseguire (chiamare) ogni volta che serve. Serve a scrivere un calcolo una volta sola e riusarlo tutte le volte che vogliamo.",
@@ -792,14 +792,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "il-problema-della-ripetizione",
-              "label": "Problema della…",
+              "label": "Il problema della ripetizione",
               "title": "Il problema della ripetizione",
               "kind": "topic",
               "summary": "Calcoliamo la media di tre liste di voti:",
               "children": [
                 {
                   "id": "prime-4-funzioni-python--perche-servono-le-funzioni--b1-c1-il-codice-ripetuto",
-                  "label": "Codice ripetuto",
+                  "label": "Il codice ripetuto",
                   "title": "Il codice ripetuto",
                   "kind": "concept",
                   "summary": "Calcoliamo la media di tre liste di voti:"
@@ -818,7 +818,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "prime-4-funzioni-python--perche-servono-le-funzioni--b1-c3-la-versione-con-una-funzione",
-                  "label": "Versione con una…",
+                  "label": "La versione con una funzione",
                   "title": "La versione con una funzione",
                   "kind": "concept",
                   "summary": "Con una funzione, un solo calcolo e tre utilizzi:",
@@ -833,7 +833,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "il-modello-input--funzione--output",
-              "label": "Modello input →…",
+              "label": "Il modello input → funzione → output",
               "title": "Il modello input → funzione → output",
               "kind": "topic",
               "summary": "Una funzione si comporta come una scatola:",
@@ -856,14 +856,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "label": "Perché conviene usarle",
               "title": "Perché conviene usarle",
               "kind": "topic",
-              "summary": "Evitano le ripetizioni: un solo posto da correggere. Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato. Isolano la complessità: per usarla basta conoscere input e output. Semplificano i test: si prova la funzione una…",
+              "summary": "Evitano le ripetizioni: un solo posto da correggere. Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato. Isolano la complessità: per usarla basta conoscere input e output. Semplificano i test: si prova la funzione una volta, non ogni copia. Permettono di riusarla: anche in un altro programma. Rendono il `main` leggibile: poche righe che raccontano la storia.",
               "children": [
                 {
                   "id": "prime-4-funzioni-python--perche-servono-le-funzioni--b3-c1-i-vantaggi",
-                  "label": "Vantaggi",
+                  "label": "I vantaggi",
                   "title": "I vantaggi",
                   "kind": "concept",
-                  "summary": "Evitano le ripetizioni: un solo posto da correggere. Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato. Isolano la complessità: per usarla basta conoscere input e output. Semplificano i test: si prova la funzione una…",
+                  "summary": "Evitano le ripetizioni: un solo posto da correggere. Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato. Isolano la complessità: per usarla basta conoscere input e output. Semplificano i test: si prova la funzione una volta, non ogni copia. Permettono di riusarla: anche in un altro programma. Rendono il `main` leggibile: poche righe che raccontano la storia.",
                   "points": [
                     "Evitano le ripetizioni: un solo posto da correggere.",
                     "Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato.",
@@ -872,7 +872,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "prime-4-funzioni-python--perche-servono-le-funzioni--b3-c2-un-esempio-concreto",
-                  "label": "Esempio concreto",
+                  "label": "Un esempio concreto",
                   "title": "Un esempio concreto",
                   "kind": "concept",
                   "summary": "Ogni funzione fa una cosa sola, con un nome che lo dice.",
@@ -895,7 +895,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Definire e chiamare una funzione",
         "root": {
           "id": "prime-4-funzioni-python--definire-e-chiamare-una-funzione--root",
-          "label": "Definire e chiamare…",
+          "label": "Definire e chiamare una funzione",
           "title": "Definire e chiamare una funzione",
           "kind": "section",
           "summary": "Definire una funzione con `def` la prepara, ma il corpo viene eseguito solo quando la chiamiamo scrivendo il suo nome con le parentesi.",
@@ -908,7 +908,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "la-sintassi-di-base",
-              "label": "Sintassi di base",
+              "label": "La sintassi di base",
               "title": "La sintassi di base",
               "kind": "topic",
               "summary": "Il corpo della funzione è tutto ciò che è rientrato rispetto a `def`:",
@@ -938,7 +938,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "prime-4-funzioni-python--definire-e-chiamare-una-funzione--b2-c1-cosa-succede-alla-chiamata",
-                  "label": "Cosa succede alla…",
+                  "label": "Cosa succede alla chiamata",
                   "title": "Cosa succede alla chiamata",
                   "kind": "concept",
                   "summary": "La definizione prepara la funzione, ma il suo corpo non viene eseguito finché non la chiamiamo.",
@@ -982,7 +982,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "prime-4-funzioni-python--definire-e-chiamare-una-funzione--b3-c1-nomi-deboli-e-nomi-migliori",
-                  "label": "Nomi deboli e nomi…",
+                  "label": "Nomi deboli e nomi migliori",
                   "title": "Nomi deboli e nomi migliori",
                   "kind": "concept",
                   "summary": "Il nome deve descrivere cosa fa la funzione, non come lo fa."
@@ -1024,7 +1024,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Parametri: gli input della funzione",
         "root": {
           "id": "prime-4-funzioni-python--parametri-gli-input-della-funzione--root",
-          "label": "Parametri: gli input…",
+          "label": "Parametri: gli input della funzione",
           "title": "Parametri: gli input della funzione",
           "kind": "section",
           "summary": "I parametri sono le variabili elencate nella definizione e sono gli input della funzione. Gli argomenti sono i valori concreti passati a ogni chiamata.",
@@ -1037,14 +1037,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "parametri-argomenti-e-ordine",
-              "label": "Parametri, argomenti…",
+              "label": "Parametri, argomenti e ordine",
               "title": "Parametri, argomenti e ordine",
               "kind": "topic",
               "summary": "Una funzione senza input fa sempre lo stesso lavoro: aggiungiamo i parametri:",
               "children": [
                 {
                   "id": "prime-4-funzioni-python--parametri-gli-input-della-funzione--b1-c1-un-parametro-in-piu",
-                  "label": "Parametro in più",
+                  "label": "Un parametro in più",
                   "title": "Un parametro in più",
                   "kind": "concept",
                   "summary": "Una funzione senza input fa sempre lo stesso lavoro: aggiungiamo i parametri:",
@@ -1057,7 +1057,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "prime-4-funzioni-python--parametri-gli-input-della-funzione--b1-c2-la-differenza-tra-parametro-e-argomento",
-                  "label": "Differenza tra…",
+                  "label": "La differenza tra parametro e argomento",
                   "title": "La differenza tra parametro e argomento",
                   "kind": "concept",
                   "summary": "Alla chiamata, Python associa ogni argomento al parametro corrispondente:",
@@ -1076,14 +1076,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "valori-di-default-e-chiamate-per-nome",
-              "label": "Valori di default e…",
+              "label": "Valori di default e chiamate per nome",
               "title": "Valori di default e chiamate per nome",
               "kind": "topic",
               "summary": "Possiamo rendere un parametro opzionale dandogli un valore di default:",
               "children": [
                 {
                   "id": "prime-4-funzioni-python--parametri-gli-input-della-funzione--b2-c1-come-funziona-il-default",
-                  "label": "Come funziona il…",
+                  "label": "Come funziona il default",
                   "title": "Come funziona il default",
                   "kind": "concept",
                   "summary": "Possiamo rendere un parametro opzionale dandogli un valore di default:",
@@ -1119,7 +1119,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "scope-e-riepilogo-degli-input",
-              "label": "Scope e riepilogo…",
+              "label": "Scope e riepilogo degli input",
               "title": "Scope e riepilogo degli input",
               "kind": "topic",
               "summary": "Le variabili create dentro una funzione esistono solo dentro la funzione:",
@@ -1151,7 +1151,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Return: l'output della funzione",
         "root": {
           "id": "prime-4-funzioni-python--return-loutput-della-funzione--root",
-          "label": "Return: l'output…",
+          "label": "Return: l'output della funzione",
           "title": "Return: l'output della funzione",
           "kind": "section",
           "summary": "`return` è il modo in cui una funzione restituisce un risultato a chi l'ha chiamata ed è l' output del modello input → funzione → output.",
@@ -1171,7 +1171,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "prime-4-funzioni-python--return-loutput-della-funzione--b1-c1-il-valore-sostituisce-la-chiamata",
-                  "label": "Valore sostituisce…",
+                  "label": "Il valore sostituisce la chiamata",
                   "title": "Il valore sostituisce la chiamata",
                   "kind": "concept",
                   "summary": "Il valore prodotto da `somma(2, 3)` sostituisce la chiamata:",
@@ -1212,7 +1212,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "none-e-casi-senza-risultato",
-              "label": "None e casi senza…",
+              "label": "None e casi senza risultato",
               "title": "None e casi senza risultato",
               "kind": "topic",
               "summary": "In Python ogni funzione restituisce qualcosa. Se manca `return`, il risultato è `None`:",
@@ -1230,7 +1230,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "prime-4-funzioni-python--return-loutput-della-funzione--b2-c1-la-ricerca-dell-indice",
-                  "label": "Ricerca dell'indice",
+                  "label": "La ricerca dell'indice",
                   "title": "La ricerca dell'indice",
                   "kind": "concept",
                   "summary": "Un uso frequente di `None` è indicare che il risultato non esiste:",
@@ -1243,7 +1243,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "prime-4-funzioni-python--return-loutput-della-funzione--b2-c2-controllare-il-risultato",
-                  "label": "Controllare il…",
+                  "label": "Controllare il risultato",
                   "title": "Controllare il risultato",
                   "kind": "concept",
                   "summary": "Chi chiama la funzione deve controllare il risultato:",
@@ -1258,7 +1258,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "uscita-anticipata-e-valori-multipli",
-              "label": "Uscita anticipata e…",
+              "label": "Uscita anticipata e valori multipli",
               "title": "Uscita anticipata e valori multipli",
               "kind": "topic",
               "summary": "Quando Python incontra `return`, esce immediatamente dalla funzione:",
@@ -1325,7 +1325,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "prime-4-funzioni-python--annotazioni-di-tipo--b1-c1-la-sintassi-delle-annotazioni",
-                  "label": "Sintassi delle…",
+                  "label": "La sintassi delle annotazioni",
                   "title": "La sintassi delle annotazioni",
                   "kind": "concept",
                   "summary": "Python permette di documentare che tipo di dati una funzione si aspetta e che tipo restituisce:",
@@ -1346,7 +1346,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                   "label": "Perché usarle",
                   "title": "Perché usarle",
                   "kind": "concept",
-                  "summary": "Documentano l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi. Aiutano l'editor: completamento automatico e suggerimenti migliori. Permettono controlli automatici con strumenti come `mypy`. Fanno emergere gli errori prima…",
+                  "summary": "Documentano l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi. Aiutano l'editor: completamento automatico e suggerimenti migliori. Permettono controlli automatici con strumenti come `mypy`. Fanno emergere gli errori prima di eseguire il programma. Non cambiano il codice: Python resta a tipizzazione dinamica.",
                   "points": [
                     "Documentano l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi.",
                     "Aiutano l'editor: completamento automatico e suggerimenti migliori.",
@@ -1363,7 +1363,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "tipi-comuni-e-tipi-opzionali",
-              "label": "Tipi comuni e tipi…",
+              "label": "Tipi comuni e tipi opzionali",
               "title": "Tipi comuni e tipi opzionali",
               "kind": "topic",
               "summary": "N.B.: `list[int]` richiede Python 3.9 o successivo. Nei corsi usiamo versioni recenti.",
@@ -1392,7 +1392,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "limiti-delle-annotazioni",
-              "label": "Limiti delle…",
+              "label": "Limiti delle annotazioni",
               "title": "Limiti delle annotazioni",
               "kind": "topic",
               "summary": "Python non controlla i tipi a runtime:",
@@ -1417,10 +1417,10 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Riepilogo e controllo qualità",
         "root": {
           "id": "prime-4-funzioni-python--riepilogo-e-controllo-qualita--root",
-          "label": "Riepilogo e controllo…",
+          "label": "Riepilogo e controllo qualità",
           "title": "Riepilogo e controllo qualità",
           "kind": "section",
-          "summary": "La firma di una funzione racconta input, output e comportamento atteso. I parametri sono gli input; gli argomenti sono i valori concreti. `return` consegna il risultato e termina la funzione; `print` mostra soltanto. Leggere il messaggio…",
+          "summary": "La firma di una funzione racconta input, output e comportamento atteso. I parametri sono gli input; gli argomenti sono i valori concreti. `return` consegna il risultato e termina la funzione; `print` mostra soltanto. Leggere il messaggio d'errore è metà del lavoro: Python dice quasi sempre riga e motivo. Prima di consegnare, rileggi la checklist e prova ogni funzione con casi normali e limite.",
           "points": [
             "La firma di una funzione racconta input, output e comportamento atteso.",
             "I parametri sono gli input; gli argomenti sono i valori concreti.",
@@ -1450,10 +1450,10 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "prime-4-funzioni-python--riepilogo-e-controllo-qualita--b1-c2-significato-degli-elementi",
-                  "label": "Significato degli…",
+                  "label": "Significato degli elementi",
                   "title": "Significato degli elementi",
                   "kind": "concept",
-                  "summary": "I parametri sono gli input; gli argomenti sono i valori concreti. Gli argomenti posizionali vengono associati in ordine. I parametri con default vanno dopo quelli obbligatori. Gli argomenti per nome rendono la chiamata più chiara. Le…",
+                  "summary": "I parametri sono gli input; gli argomenti sono i valori concreti. Gli argomenti posizionali vengono associati in ordine. I parametri con default vanno dopo quelli obbligatori. Gli argomenti per nome rendono la chiamata più chiara. Le variabili locali non escono dalla funzione: serve `return`. `return` termina subito la funzione. Senza `return`, il risultato è `None`. `print` mostra; `return` consegna.",
                   "points": [
                     "I parametri sono gli input; gli argomenti sono i valori concreti.",
                     "Gli argomenti posizionali vengono associati in ordine.",
@@ -1474,7 +1474,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "label": "Esercizi proposti",
               "title": "Esercizi proposti",
               "kind": "topic",
-              "summary": "Scrivi `e_pari(n)` che restituisce `True` se `n` è pari. Scrivi `massimo(a, b, c)` che restituisce il maggiore tra tre numeri. Scrivi `conta_vocali(testo)` che restituisce quante vocali contiene una stringa. Scrivi `calcola_media(voti)` e…",
+              "summary": "Scrivi `e_pari(n)` che restituisce `True` se `n` è pari. Scrivi `massimo(a, b, c)` che restituisce il maggiore tra tre numeri. Scrivi `conta_vocali(testo)` che restituisce quante vocali contiene una stringa. Scrivi `calcola_media(voti)` e usala su tre liste diverse. Scrivi `minimo_e_massimo(lista)` che restituisce due valori. Scrivi `saluta(nome, saluto=\"Ciao\")` e prova entrambe le forme di chiamata. Scrivi `trova_indice(lista, cercato)` che restituisce la posizione oppure `None`. Aggiungi le annotazioni di tipo a tutte le funzioni degli esercizi precedenti.",
               "points": [
                 "Scrivi `e_pari(n)` che restituisce `True` se `n` è pari.",
                 "Scrivi `massimo(a, b, c)` che restituisce il maggiore tra tre numeri.",
@@ -1488,7 +1488,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "label": "Checklist finale",
               "title": "Checklist finale",
               "kind": "topic",
-              "summary": "Ogni funzione ha un nome che descrive cosa fa? Ogni funzione fa una sola cosa? I parametri sono quelli che servono davvero? Il risultato esce con `return` e non solo con `print`? Ho evitato di copiare lo stesso codice più volte? Ho…",
+              "summary": "Ogni funzione ha un nome che descrive cosa fa? Ogni funzione fa una sola cosa? I parametri sono quelli che servono davvero? Il risultato esce con `return` e non solo con `print`? Ho evitato di copiare lo stesso codice più volte? Ho aggiunto le annotazioni di tipo? Ho provato la funzione con un caso normale e uno limite? `main()` costruisce il programma usando le funzioni?",
               "points": [
                 "Ogni funzione ha un nome che descrive cosa fa?",
                 "Ogni funzione fa una sola cosa?",
@@ -1541,7 +1541,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--variabili-e-tipi--b1-c2-i-tipi-di-python",
-                  "label": "Tipi di Python",
+                  "label": "I tipi di Python",
                   "title": "I tipi di Python",
                   "kind": "concept",
                   "summary": "Approfondimento: I tipi di Python."
@@ -1550,7 +1550,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "inizializzazione-assegnamento-ed-esempi",
-              "label": "Inizializzazione,…",
+              "label": "Inizializzazione, assegnamento ed esempi",
               "title": "Inizializzazione, assegnamento ed esempi",
               "kind": "topic",
               "summary": "Inizializzazione ed assegnamento possono sembrare la stessa operazione, ma non è proprio così:",
@@ -1563,7 +1563,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "seconde-1-introduzione-python--variabili-e-tipi--b2-c1-errore-variabile-non-inizializzata",
-                  "label": "Errore: variabile…",
+                  "label": "Errore: variabile non inizializzata",
                   "title": "Errore: variabile non inizializzata",
                   "kind": "concept",
                   "summary": "Esempio di codice di riferimento.",
@@ -1576,7 +1576,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--variabili-e-tipi--b2-c2-cosa-succede-in-memoria",
-                  "label": "Cosa succede in…",
+                  "label": "Cosa succede in memoria",
                   "title": "Cosa succede in memoria",
                   "kind": "concept",
                   "summary": "Prendiamo ad esempio `my_var = 42`: l'inizializzazione avviene solo la prima volta che si incontra una variabile, e l'istruzione si comporta in modo diverso a seconda che sia un'inizializzazione o un assegnamento."
@@ -1619,7 +1619,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Operatori ed espressioni",
         "root": {
           "id": "seconde-1-introduzione-python--operatori-ed-espressioni--root",
-          "label": "Operatori ed…",
+          "label": "Operatori ed espressioni",
           "title": "Operatori ed espressioni",
           "kind": "section",
           "summary": "Un operatore è un simbolo che combina uno o più valori ( operandi ) per produrre un nuovo valore; l'insieme viene chiamato espressione e viene valutato.",
@@ -1638,17 +1638,17 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "seconde-1-introduzione-python--operatori-ed-espressioni--b1-c1-gli-operatori-aritmetici",
-                  "label": "Operatori aritmetici",
+                  "label": "Gli operatori aritmetici",
                   "title": "Gli operatori aritmetici",
                   "kind": "concept",
                   "summary": "N.B.: `/` restituisce sempre un `float`, anche quando la divisione è esatta: `10 / 2` vale `5.0`, non `5`."
                 },
                 {
                   "id": "seconde-1-introduzione-python--operatori-ed-espressioni--b1-c2-casi-particolari-negativi-floor-e-modulo",
-                  "label": "Casi particolari:…",
+                  "label": "Casi particolari: negativi, floor e modulo",
                   "title": "Casi particolari: negativi, floor e modulo",
                   "kind": "concept",
-                  "summary": "`//` è la divisione intera (floor): arrotonda verso `-\\infty`, per questo `-7 // 2` è `-4` e non `-3`. `%` si può calcolare come `a - (a // b) * b`: infatti `-7 - (-4) * 2 = 1`. Il modulo è utilissimo: `n % 2 == 0` dice se `n` è pari, e `n…",
+                  "summary": "`//` è la divisione intera (floor): arrotonda verso `-\\infty`, per questo `-7 // 2` è `-4` e non `-3`. `%` si può calcolare come `a - (a // b) * b`: infatti `-7 - (-4) * 2 = 1`. Il modulo è utilissimo: `n % 2 == 0` dice se `n` è pari, e `n % 10` prende l' ultima cifra.",
                   "points": [
                     "`//` è la divisione intera (floor): arrotonda verso `-\\infty`, per questo `-7 // 2` è `-4` e non `-3`.",
                     "`%` si può calcolare come `a - (a // b) * b`: infatti `-7 - (-4) * 2 = 1`.",
@@ -1676,7 +1676,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--operatori-ed-espressioni--b1-c4-stringhe-e-aritmetica",
-                  "label": "Stringhe e aritmeti…",
+                  "label": "Stringhe e aritmetica",
                   "title": "Stringhe e aritmetica",
                   "kind": "concept",
                   "summary": "Esempio di codice di riferimento.",
@@ -1698,7 +1698,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "seconde-1-introduzione-python--operatori-ed-espressioni--b2-c1-gli-operatori-di-confronto",
-                  "label": "Operatori di…",
+                  "label": "Gli operatori di confronto",
                   "title": "Gli operatori di confronto",
                   "kind": "concept",
                   "summary": "Il risultato di un confronto è sempre un valore booleano (`True` o `False`)."
@@ -1722,14 +1722,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--operatori-ed-espressioni--b2-c3-and-or-e-not",
-                  "label": "And, or e not",
+                  "label": "and, or e not",
                   "title": "and, or e not",
                   "kind": "concept",
                   "summary": "Approfondimento: and, or e not."
                 },
                 {
                   "id": "seconde-1-introduzione-python--operatori-ed-espressioni--b2-c4-valutazione-short-circuit",
-                  "label": "Valutazione…",
+                  "label": "Valutazione short-circuit",
                   "title": "Valutazione short-circuit",
                   "kind": "concept",
                   "summary": "N.B.: `and` e `or` non restituiscono per forza `True`/`False`: restituiscono uno degli operandi. È un errore comune scrivere `if x == 1 or 2:` (sempre vero); va scritto `if x == 1 or x == 2:`.",
@@ -1744,7 +1744,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "applicare-gli-operatori",
-              "label": "Applicare gli…",
+              "label": "Applicare gli operatori",
               "title": "Applicare gli operatori",
               "kind": "topic",
               "summary": "Esempio di codice di riferimento.",
@@ -1813,7 +1813,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Condizioni e rami if / else",
         "root": {
           "id": "seconde-1-introduzione-python--condizioni-e-rami-if-else--root",
-          "label": "Condizioni e rami if…",
+          "label": "Condizioni e rami if / else",
           "title": "Condizioni e rami if / else",
           "kind": "section",
           "summary": "Le istruzioni `if` / `elif` / `else` scelgono quale blocco di codice eseguire in base a una condizione booleana. Viene eseguito un solo blocco della catena: il primo la cui condizione è vera.",
@@ -1825,14 +1825,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "condizioni-e-sintassi-di-base",
-              "label": "Condizioni e…",
+              "label": "Condizioni e sintassi di base",
               "title": "Condizioni e sintassi di base",
               "kind": "topic",
               "summary": "Finora il programma esegue le istruzioni dall'alto verso il basso, una dopo l'altra, sempre tutte. Ma spesso vogliamo eseguire un pezzo di codice solo se succede qualcosa:",
               "children": [
                 {
                   "id": "seconde-1-introduzione-python--condizioni-e-rami-if-else--b1-c1-il-flusso-lineare-e-le-condizioni",
-                  "label": "Flusso lineare e…",
+                  "label": "Il flusso lineare e le condizioni",
                   "title": "Il flusso lineare e le condizioni",
                   "kind": "concept",
                   "summary": "Finora il programma esegue le istruzioni dall'alto verso il basso, una dopo l'altra, sempre tutte. Ma spesso vogliamo eseguire un pezzo di codice solo se succede qualcosa:",
@@ -1850,7 +1850,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--condizioni-e-rami-if-else--b1-c2-anatomia-di-un-blocco-if",
-                  "label": "Anatomia di un…",
+                  "label": "Anatomia di un blocco if",
                   "title": "Anatomia di un blocco if",
                   "kind": "concept",
                   "summary": "Analizziamo pezzo per pezzo — nulla è opzionale:",
@@ -1868,7 +1868,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--condizioni-e-rami-if-else--b1-c3-esempio-dentro-e-fuori-dal-blocco",
-                  "label": "Esempio: dentro e…",
+                  "label": "Esempio: dentro e fuori dal blocco",
                   "title": "Esempio: dentro e fuori dal blocco",
                   "kind": "concept",
                   "summary": "`print(\"Fine\")` non è indentato: sta fuori dal blocco, quindi viene eseguito sempre.",
@@ -1883,14 +1883,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "diramazioni-alternative",
-              "label": "Diramazioni alternati…",
+              "label": "Diramazioni alternative",
               "title": "Diramazioni alternative",
               "kind": "topic",
               "summary": "`else` introduce il blocco alternativo, eseguito quando la condizione è `False`.",
               "children": [
                 {
                   "id": "seconde-1-introduzione-python--condizioni-e-rami-if-else--b2-c1-la-clausola-else",
-                  "label": "Clausola else",
+                  "label": "La clausola else",
                   "title": "La clausola else",
                   "kind": "concept",
                   "summary": "`else` introduce il blocco alternativo, eseguito quando la condizione è `False`.",
@@ -1908,7 +1908,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--condizioni-e-rami-if-else--b2-c2-la-catena-elif",
-                  "label": "Catena elif",
+                  "label": "La catena elif",
                   "title": "La catena elif",
                   "kind": "concept",
                   "summary": "Per più di due alternative si usa `elif` (abbreviazione di else if ).",
@@ -1926,7 +1926,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--condizioni-e-rami-if-else--b2-c3-cosa-python-considera-vero-o-falso",
-                  "label": "Cosa Python…",
+                  "label": "Cosa Python considera vero o falso",
                   "title": "Cosa Python considera vero o falso",
                   "kind": "concept",
                   "summary": "La condizione non deve essere per forza un confronto. Alcuni valori contano come falsi ( falsy ); tutto il resto è considerato vero ( truthy ).",
@@ -1966,7 +1966,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--condizioni-e-rami-if-else--b3-c2-clausole-piu-complesse",
-                  "label": "Clausole più…",
+                  "label": "Clausole più complesse",
                   "title": "Clausole più complesse",
                   "kind": "concept",
                   "summary": "Una condizione può combinare più confronti con `and`, `or`, `not` e con i confronti concatenati.",
@@ -1984,7 +1984,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--condizioni-e-rami-if-else--b3-c3-esempio-if-annidato",
-                  "label": "Esempio — if…",
+                  "label": "Esempio — if annidato",
                   "title": "Esempio — if annidato",
                   "kind": "concept",
                   "summary": "Le due versioni producono lo stesso risultato: gli `and` e gli `elif` spesso sostituiscono un annidamento, rendendo il codice più piatto e leggibile.",
@@ -1997,7 +1997,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--condizioni-e-rami-if-else--b3-c4-esempio-clausola-complessa",
-                  "label": "Esempio — clausola…",
+                  "label": "Esempio — clausola complessa",
                   "title": "Esempio — clausola complessa",
                   "kind": "concept",
                   "summary": "Un programma che classifica un triangolo in base ai lati:",
@@ -2044,7 +2044,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "seconde-1-introduzione-python--cicli--b1-c1-ripetere-istruzioni-con-for",
-                  "label": "Ripetere istruzioni…",
+                  "label": "Ripetere istruzioni con for",
                   "title": "Ripetere istruzioni con for",
                   "kind": "concept",
                   "summary": "Spesso la stessa istruzione va ripetuta molte volte. Invece di copiarla, usiamo un ciclo che la ripete per noi.",
@@ -2092,7 +2092,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--cicli--b2-c2-attenzione-al-ciclo-infinito",
-                  "label": "Attenzione al…",
+                  "label": "Attenzione al ciclo infinito",
                   "title": "Attenzione al ciclo infinito",
                   "kind": "concept",
                   "summary": "N.B.: Se la condizione non diventa mai falsa il ciclo non termina: è il ciclo infinito. Nel blocco serve sempre qualcosa che faccia cambiare la condizione (qui `i += 1`)."
@@ -2101,21 +2101,21 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "scegliere-e-controllare-i-cicli",
-              "label": "Scegliere e controlla…",
+              "label": "Scegliere e controllare i cicli",
               "title": "Scegliere e controllare i cicli",
               "kind": "topic",
               "summary": "Spesso lo stesso problema si può risolvere con entrambi: scegli quello che rende più chiaro il codice.",
               "children": [
                 {
                   "id": "seconde-1-introduzione-python--cicli--b3-c1-scegliere-il-ciclo-giusto",
-                  "label": "Scegliere il ciclo…",
+                  "label": "Scegliere il ciclo giusto",
                   "title": "Scegliere il ciclo giusto",
                   "kind": "concept",
                   "summary": "Spesso lo stesso problema si può risolvere con entrambi: scegli quello che rende più chiaro il codice."
                 },
                 {
                   "id": "seconde-1-introduzione-python--cicli--b3-c2-uscire-o-saltare-un-giro",
-                  "label": "Uscire o saltare…",
+                  "label": "Uscire o saltare un giro",
                   "title": "Uscire o saltare un giro",
                   "kind": "concept",
                   "summary": "`break` interrompe il ciclo e continua con le istruzioni successive. `continue` salta il resto del blocco e passa al giro successivo.",
@@ -2132,7 +2132,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--cicli--b3-c3-quattro-esercizi-con-i-cicli",
-                  "label": "Quattro esercizi…",
+                  "label": "Quattro esercizi con i cicli",
                   "title": "Quattro esercizi con i cicli",
                   "kind": "concept",
                   "summary": "Somma dei primi `n` numeri",
@@ -2148,7 +2148,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                   "label": "Riepilogo",
                   "title": "Riepilogo",
                   "kind": "concept",
-                  "summary": "`for i in range(...)` → ripete un numero noto di volte. `range(stop)`, `range(start, stop)`, `range(start, stop, step)`: il limite finale è escluso. `while condizione:` → ripete finché la condizione resta vera. Nel `while` la condizione va…",
+                  "summary": "`for i in range(...)` → ripete un numero noto di volte. `range(stop)`, `range(start, stop)`, `range(start, stop, step)`: il limite finale è escluso. `while condizione:` → ripete finché la condizione resta vera. Nel `while` la condizione va aggiornata nel blocco, altrimenti ciclo infinito. `break` esce dal ciclo, `continue` salta al giro successivo.",
                   "points": [
                     "`for i in range(...)` → ripete un numero noto di volte.",
                     "`range(stop)`, `range(start, stop)`, `range(start, stop, step)`: il limite finale è escluso.",
@@ -2186,7 +2186,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "seconde-1-introduzione-python--stringhe--b1-c1-memoria-contigua-e-indici",
-                  "label": "Memoria contigua e…",
+                  "label": "Memoria contigua e indici",
                   "title": "Memoria contigua e indici",
                   "kind": "concept",
                   "summary": "In memoria i caratteri sono memorizzati in un blocco contiguo, uno dopo l'altro, e ognuno ha un indice.",
@@ -2204,7 +2204,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--stringhe--b1-c2-indici-negativi-e-slice",
-                  "label": "Indici negativi e…",
+                  "label": "Indici negativi e slice",
                   "title": "Indici negativi e slice",
                   "kind": "concept",
                   "summary": "N.B.: Gli indici partono da `0`; nello slice l'estremo finale è escluso.",
@@ -2226,7 +2226,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "seconde-1-introduzione-python--stringhe--b2-c1-i-metodi-piu-comuni",
-                  "label": "Metodi più comuni",
+                  "label": "I metodi più comuni",
                   "title": "I metodi più comuni",
                   "kind": "concept",
                   "summary": "N.B.: Le stringhe sono immutabili: i metodi non modificano l'originale, restituiscono una nuova stringa."
@@ -2240,7 +2240,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--stringhe--b2-c3-quattro-esercizi-con-le-stringhe",
-                  "label": "Quattro esercizi…",
+                  "label": "Quattro esercizi con le stringhe",
                   "title": "Quattro esercizi con le stringhe",
                   "kind": "concept",
                   "summary": "Pulire e normalizzare",
@@ -2256,7 +2256,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                   "label": "Riepilogo",
                   "title": "Riepilogo",
                   "kind": "concept",
-                  "summary": "Una stringa è una sequenza ordinata di caratteri, memorizzata in modo contiguo. È immutabile: i metodi restituiscono una nuova stringa. Indici da `0`; nello slice `[inizio:fine]` la fine è esclusa. Metodi utili: `.upper()`, `.lower()`,…",
+                  "summary": "Una stringa è una sequenza ordinata di caratteri, memorizzata in modo contiguo. È immutabile: i metodi restituiscono una nuova stringa. Indici da `0`; nello slice `[inizio:fine]` la fine è esclusa. Metodi utili: `.upper()`, `.lower()`, `.strip()`, `.replace()`, `.find()`, `.count()`, `.split()`, `.join()`. Operatori: `+` concatena, `*` ripete, `in` verifica l'appartenenza, `len()` conta.",
                   "points": [
                     "Una stringa è una sequenza ordinata di caratteri, memorizzata in modo contiguo.",
                     "È immutabile: i metodi restituiscono una nuova stringa.",
@@ -2294,7 +2294,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "seconde-1-introduzione-python--liste--b1-c1-memoria-contigua-e-indici",
-                  "label": "Memoria contigua e…",
+                  "label": "Memoria contigua e indici",
                   "title": "Memoria contigua e indici",
                   "kind": "concept",
                   "summary": "In memoria gli elementi sono memorizzati in un blocco contiguo, uno dopo l'altro, e ognuno ha un indice.",
@@ -2312,7 +2312,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-1-introduzione-python--liste--b1-c2-modifica-indici-negativi-e-slice",
-                  "label": "Modifica, indici…",
+                  "label": "Modifica, indici negativi e slice",
                   "title": "Modifica, indici negativi e slice",
                   "kind": "concept",
                   "summary": "N.B.: Gli indici partono da `0`; nello slice l'estremo finale è escluso.",
@@ -2334,21 +2334,21 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "seconde-1-introduzione-python--liste--b2-c1-i-metodi-piu-comuni",
-                  "label": "Metodi più comuni",
+                  "label": "I metodi più comuni",
                   "title": "I metodi più comuni",
                   "kind": "concept",
                   "summary": "N.B.: Questi metodi modificano la lista originale (la lista è mutabile)."
                 },
                 {
                   "id": "seconde-1-introduzione-python--liste--b2-c2-operazioni-e-modifica",
-                  "label": "Operazioni e…",
+                  "label": "Operazioni e modifica",
                   "title": "Operazioni e modifica",
                   "kind": "concept",
                   "summary": "Approfondimento: Operazioni e modifica."
                 },
                 {
                   "id": "seconde-1-introduzione-python--liste--b2-c3-quattro-esercizi-con-le-liste",
-                  "label": "Quattro esercizi…",
+                  "label": "Quattro esercizi con le liste",
                   "title": "Quattro esercizi con le liste",
                   "kind": "concept",
                   "summary": "Media dei voti",
@@ -2364,7 +2364,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                   "label": "Riepilogo",
                   "title": "Riepilogo",
                   "kind": "concept",
-                  "summary": "Una lista è una sequenza ordinata e mutabile, memorizzata in modo contiguo. Indici da `0`; nello slice `[inizio:fine]` la fine è esclusa. I metodi modificano la lista sul posto: `.append()`, `.insert()`, `.remove()`, `.pop()`, `.sort()`,…",
+                  "summary": "Una lista è una sequenza ordinata e mutabile, memorizzata in modo contiguo. Indici da `0`; nello slice `[inizio:fine]` la fine è esclusa. I metodi modificano la lista sul posto: `.append()`, `.insert()`, `.remove()`, `.pop()`, `.sort()`, `.reverse()`. Operatori: `+` concatena, `*` ripete, `in` verifica l'appartenenza, `len()` conta.",
                   "points": [
                     "Una lista è una sequenza ordinata e mutabile, memorizzata in modo contiguo.",
                     "Indici da `0`; nello slice `[inizio:fine]` la fine è esclusa.",
@@ -2542,7 +2542,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "label": "Categoria 3 · Difficile",
           "title": "Categoria 3 — Difficile",
           "kind": "section",
-          "summary": "Categoria 3 — Difficile: Esercizio 11 — Sostituzione · Esercizio 12 — Ricerca con stop anticipato · Esercizio 13 — Trova la posizione · Esercizio 14 — Verifica «tutti pari» · Esercizio 15 — Merge di due liste ordinate · Esercizio 16 — Ordinamento…",
+          "summary": "Categoria 3 — Difficile: Esercizio 11 — Sostituzione · Esercizio 12 — Ricerca con stop anticipato · Esercizio 13 — Trova la posizione · Esercizio 14 — Verifica «tutti pari» · Esercizio 15 — Merge di due liste ordinate · Esercizio 16 — Ordinamento crescente/decrescente · Esercizio 17 — La lista è crescente? · Esercizio 18 — Elementi in comune v1 · Esercizio 19 — Elementi in comune v2 · Esercizio 20 — Selection sort in una funzione.",
           "children": [
             {
               "id": "seconde-1-introduzione-python--esercizi--categoria-3-difficile--ex-1-esercizio-11-sostituzione",
@@ -2633,7 +2633,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "label": "Categoria 3 · Difficile",
           "title": "Categoria 3 — Difficile",
           "kind": "section",
-          "summary": "Categoria 3 — Difficile: Esercizio 11 — Sostituzione · Esercizio 12 — Ricerca con stop anticipato · Esercizio 13 — Trova la posizione · Esercizio 14 — Verifica «tutti pari» · Esercizio 15 — Merge di due liste ordinate · Esercizio 16 — Ordinamento…",
+          "summary": "Categoria 3 — Difficile: Esercizio 11 — Sostituzione · Esercizio 12 — Ricerca con stop anticipato · Esercizio 13 — Trova la posizione · Esercizio 14 — Verifica «tutti pari» · Esercizio 15 — Merge di due liste ordinate · Esercizio 16 — Ordinamento crescente/decrescente · Esercizio 17 — La lista è crescente? · Esercizio 18 — Elementi in comune v1 · Esercizio 19 — Elementi in comune v2 · Esercizio 20 — Selection sort in una funzione.",
           "children": [
             {
               "id": "seconde-1-introduzione-python--esercizi--categoria-3-difficile--ex-7-esercizio-17-la-lista-e-crescente",
@@ -2699,7 +2699,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Esercizi introduttivi · 1/3",
         "root": {
           "id": "seconde-2-esercizi-python--esercizi-introduttivi--1--root",
-          "label": "Esercizi introduttivi…",
+          "label": "Esercizi introduttivi · 1/3",
           "title": "Esercizi introduttivi · 1/3",
           "kind": "section",
           "summary": "Esercizi su liste e stringhe per allenare scansione, ricerca, conteggio, filtri e confronti. Le soluzioni usano solo cicli, indici, condizioni e liste: niente `in`, `.index()`, `.count()` o `set`.",
@@ -2764,7 +2764,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Esercizi introduttivi · 2/3",
         "root": {
           "id": "seconde-2-esercizi-python--esercizi-introduttivi--2--root",
-          "label": "Esercizi introduttivi…",
+          "label": "Esercizi introduttivi · 2/3",
           "title": "Esercizi introduttivi · 2/3",
           "kind": "section",
           "summary": "Esercizi su liste e stringhe per allenare scansione, ricerca, conteggio, filtri e confronti. Le soluzioni usano solo cicli, indici, condizioni e liste: niente `in`, `.index()`, `.count()` o `set`.",
@@ -2824,7 +2824,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Esercizi introduttivi · 3/3",
         "root": {
           "id": "seconde-2-esercizi-python--esercizi-introduttivi--3--root",
-          "label": "Esercizi introduttivi…",
+          "label": "Esercizi introduttivi · 3/3",
           "title": "Esercizi introduttivi · 3/3",
           "kind": "section",
           "summary": "Esercizi su liste e stringhe per allenare scansione, ricerca, conteggio, filtri e confronti. Le soluzioni usano solo cicli, indici, condizioni e liste: niente `in`, `.index()`, `.count()` o `set`.",
@@ -2872,7 +2872,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Raggruppamento anagrammi",
         "root": {
           "id": "seconde-2-esercizi-python--raggruppamento-anagrammi--root",
-          "label": "Raggruppamento…",
+          "label": "Raggruppamento anagrammi",
           "title": "Raggruppamento anagrammi",
           "kind": "section",
           "summary": "Un programma completo per raggruppare parole che sono anagrammi tra loro, senza usare dizionari né insiemi.",
@@ -2886,7 +2886,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "la-funzione-sono_anagrammi",
-              "label": "Funzione `sono_anagram`…",
+              "label": "La funzione `sono_anagrammi`",
               "title": "La funzione `sono_anagrammi`",
               "kind": "topic",
               "summary": "Confrontiamo il numero di occorrenze di ogni lettera: se per ogni lettera i conteggi sono uguali, le due parole sono anagrammi.",
@@ -2899,7 +2899,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "la-funzione-raggruppa_anagrammi",
-              "label": "Funzione `raggruppa_an`…",
+              "label": "La funzione `raggruppa_anagrammi`",
               "title": "La funzione `raggruppa_anagrammi`",
               "kind": "topic",
               "summary": "Ogni parola viene confrontata con il primo elemento di ogni gruppo: se è un anagramma entra nel gruppo, altrimenti (se nessun gruppo va bene) ne crea uno nuovo.",
@@ -2937,7 +2937,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "label": "Regole e comportamento",
               "title": "Regole e comportamento",
               "kind": "topic",
-              "summary": "All'inizio chiede un numero `n`: quante navi piazzare. Le `n` navi vengono messe in celle casuali della griglia. In un ciclo (finché l'utente non digita `q`) stampa la griglia: `?` celle non provate, `x` colpi a vuoto, `o` navi colpite.…",
+              "summary": "All'inizio chiede un numero `n`: quante navi piazzare. Le `n` navi vengono messe in celle casuali della griglia. In un ciclo (finché l'utente non digita `q`) stampa la griglia: `?` celle non provate, `x` colpi a vuoto, `o` navi colpite. Chiede poi una coordinata `(x, y)`. Se colpisce una nave la rivela con `o`; se non becca nulla mette una `x`; se la cella era già stata colpita lo avvisa senza contare il colpo. Quando tutte le navi sono abbattute stampa la griglia finale (spazi vuoti dove non ci sono navi, `o` dove ci sono), un messaggio di vittoria e il numero di spari effettuati.",
               "points": [
                 "All'inizio chiede un numero `n`: quante navi piazzare.",
                 "Le `n` navi vengono messe in celle casuali della griglia.",
@@ -2961,7 +2961,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "come-funziona-la-soluzione",
-              "label": "Come funziona la…",
+              "label": "Come funziona la soluzione",
               "title": "Come funziona la soluzione",
               "kind": "topic",
               "summary": "Due matrici. Servono `navi` (dove sono le navi) e `stato` (cosa è già successo in ogni cella: `0` non provata, `1` colpita a vuoto, `2` nave colpita). Ogni cella è una lista di liste: `navi[r][c]` è la cella alla riga `r`, colonna `c`.",
@@ -3005,7 +3005,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "il-formato-ppm-p3",
-              "label": "Formato PPM (P3)",
+              "label": "Il formato PPM (P3)",
               "title": "Il formato PPM (P3)",
               "kind": "topic",
               "summary": "Il formato P3 è un'immagine scritta in testo semplice. Il file inizia con un'intestazione:",
@@ -3024,7 +3024,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "leggere-e-scrivere-file",
-              "label": "Leggere e scrivere…",
+              "label": "Leggere e scrivere file",
               "title": "Leggere e scrivere file",
               "kind": "topic",
               "summary": "Si apre un file con `open(nome, modo)`:",
@@ -3041,7 +3041,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "la-luminanza",
-              "label": "Luminanza",
+              "label": "La luminanza",
               "title": "La luminanza",
               "kind": "topic",
               "summary": "La luminosità percepita di un colore non è la media di `R`, `G` e `B`: l'occhio è molto più sensibile al verde e poco al blu. La formula, da applicare ai canali normalizzati tra `0` e `1` (cioè `R / max`, ecc.), è:",
@@ -3075,10 +3075,10 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "come-funziona-la-soluzione-1",
-              "label": "Come funziona la…",
+              "label": "Come funziona la soluzione",
               "title": "Come funziona la soluzione",
               "kind": "topic",
-              "summary": "Leggere e analizzare il PPM. `parts[0]` è il numero magico `P3`, poi `width`, `height` e `max`. Da `parts[4:]` in poi ci sono tutti i valori dei canali, in ordine. `split()` senza argomenti divide su spazi e a capo: otteniamo una lista con…",
+              "summary": "Leggere e analizzare il PPM. `parts[0]` è il numero magico `P3`, poi `width`, `height` e `max`. Da `parts[4:]` in poi ci sono tutti i valori dei canali, in ordine. `split()` senza argomenti divide su spazi e a capo: otteniamo una lista con tutti i numeri del file.",
               "codes": [
                 {
                   "lang": "python",
@@ -3109,10 +3109,10 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Il for each e l'operatore in",
         "root": {
           "id": "seconde-3-python-idiomatico--il-for-each-e-loperatore-in--root",
-          "label": "For each e l'operator…",
+          "label": "Il for each e l'operatore in",
           "title": "Il for each e l'operatore in",
           "kind": "section",
-          "summary": "Python permette di scorrere direttamente i valori di una sequenza invece che i suoi indici, e di verificare la presenza di un elemento con `in`. A ogni problema affianchiamo la soluzione \"non idiomatica\" già conosciuta e la soluzione…",
+          "summary": "Python permette di scorrere direttamente i valori di una sequenza invece che i suoi indici, e di verificare la presenza di un elemento con `in`. A ogni problema affianchiamo la soluzione \"non idiomatica\" già conosciuta e la soluzione \"idiomatica\" con la sintassi nuova.",
           "points": [
             "`for valore in sequenza` scorre gli elementi senza `range()`, `len()` o `lista[i]`.",
             "`x in sequenza` e `x not in sequenza` controllano l'appartenenza.",
@@ -3122,14 +3122,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "scorrere-i-valori-di-una-sequenza",
-              "label": "Scorrere i valori di…",
+              "label": "Scorrere i valori di una sequenza",
               "title": "Scorrere i valori di una sequenza",
               "kind": "topic",
-              "summary": "Negli esercizi precedenti avevamo delle regole volutamente povere: niente `in`, `sum()`, `max()`, `min()`; niente metodi come `.sort()`, `.count()`, `.index()`; cicli solo con `for i in range(...)` o `while`; accesso agli elementi solo…",
+              "summary": "Negli esercizi precedenti avevamo delle regole volutamente povere: niente `in`, `sum()`, `max()`, `min()`; niente metodi come `.sort()`, `.count()`, `.index()`; cicli solo con `for i in range(...)` o `while`; accesso agli elementi solo tramite indice (`lista[i]`). Servivano per allenare la logica. Ora che la logica c'è, possiamo scrivere lo stesso programma in modo più corto, leggibile e meno soggetto a errori.",
               "children": [
                 {
                   "id": "seconde-3-python-idiomatico--il-for-each-e-loperatore-in--b1-c1-il-ciclo-con-indice",
-                  "label": "Ciclo con indice",
+                  "label": "Il ciclo con indice",
                   "title": "Il ciclo con indice",
                   "kind": "concept",
                   "summary": "Il ciclo produce gli indici `0, 1, 2`; dentro il blocco usiamo `lista[i]` per ottenere il valore. Funziona, ma stiamo usando un giro di informazione in più: a noi interessano i valori, non le posizioni.",
@@ -3142,7 +3142,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--il-for-each-e-loperatore-in--b1-c2-il-for-each",
-                  "label": "For each",
+                  "label": "Il for each",
                   "title": "Il for each",
                   "kind": "concept",
                   "summary": "Python permette di scorrere direttamente gli elementi di una sequenza:",
@@ -3175,7 +3175,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "appartenenza-somme-e-estremi",
-              "label": "Appartenenza, somme…",
+              "label": "Appartenenza, somme e estremi",
               "title": "Appartenenza, somme e estremi",
               "kind": "topic",
               "summary": "`True` se `x` compare almeno una volta nella sequenza; `False` altrimenti; funziona anche sulle stringhe: `\"a\" in \"casa\"` vale `True`.",
@@ -3210,7 +3210,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--il-for-each-e-loperatore-in--b2-c2-versione-con-il-for-each",
-                  "label": "Versione con il…",
+                  "label": "Versione con il for each",
                   "title": "Versione con il for each",
                   "kind": "concept",
                   "summary": "L'accumulatore `somma` resta, ma sparisce tutta la gestione dell'indice: il ciclo ora dice \"per ogni voto, aggiungilo alla somma\".",
@@ -3223,7 +3223,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--il-for-each-e-loperatore-in--b2-c3-la-scorciatoia-sum",
-                  "label": "Scorciatoia sum()",
+                  "label": "La scorciatoia sum()",
                   "title": "La scorciatoia sum()",
                   "kind": "concept",
                   "summary": "Quando serve sommare tutti gli elementi di una lista, Python ha già una funzione pronta:",
@@ -3240,7 +3240,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--il-for-each-e-loperatore-in--b2-c4-ricerca-del-massimo-con-indice",
-                  "label": "Ricerca del…",
+                  "label": "Ricerca del massimo con indice",
                   "title": "Ricerca del massimo con indice",
                   "kind": "concept",
                   "summary": "Non idiomatico",
@@ -3255,7 +3255,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "i-casi-in-cui-serve-lindice",
-              "label": "Casi in cui serve…",
+              "label": "I casi in cui serve l'indice",
               "title": "I casi in cui serve l'indice",
               "kind": "topic",
               "summary": "Il `for each` è comodo quando ci serve solo il valore di ogni elemento. Ma in alcuni problemi l'indice è parte della soluzione:",
@@ -3330,7 +3330,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Enumerare indice e valore con enumerate",
         "root": {
           "id": "seconde-3-python-idiomatico--enumerare-indice-e-valore-con-enumerate--root",
-          "label": "Enumerare indice e…",
+          "label": "Enumerare indice e valore con enumerate",
           "title": "Enumerare indice e valore con enumerate",
           "kind": "section",
           "summary": "Quando servono insieme posizione e valore, `enumerate` restituisce a ogni giro una coppia `(indice, valore)` che si può spacchettare in due variabili.",
@@ -3373,7 +3373,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--enumerare-indice-e-valore-con-enumerate--b1-c2-il-parametro-start-1",
-                  "label": "Parametro start=1",
+                  "label": "Il parametro start=1",
                   "title": "Il parametro start=1",
                   "kind": "concept",
                   "summary": "`enumerate` accetta il parametro opzionale `start`: dice da quale numero far partire il conteggio. Il valore predefinito è `0`.",
@@ -3408,7 +3408,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--enumerare-indice-e-valore-con-enumerate--b2-c2-posizione-del-massimo",
-                  "label": "Posizione del…",
+                  "label": "Posizione del massimo",
                   "title": "Posizione del massimo",
                   "kind": "concept",
                   "summary": "Con `enumerate` la condizione usa direttamente `voto`, mentre l'aggiornamento usa `i`: non dobbiamo più scrivere `voti[i]` per leggere il valore.",
@@ -3440,7 +3440,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "fermarsi-alla-prima-occorrenza",
-              "label": "Fermarsi alla prima…",
+              "label": "Fermarsi alla prima occorrenza",
               "title": "Fermarsi alla prima occorrenza",
               "kind": "topic",
               "summary": "`break` interrompe il ciclo appena troviamo il valore. `enumerate` fornisce l'indice senza doverlo gestire a mano. La variabile `trovato` distingue \"trovato\" da \"finito il ciclo senza trovarlo\".",
@@ -3465,7 +3465,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--enumerare-indice-e-valore-con-enumerate--b3-c2-enumerare-una-stringa",
-                  "label": "Enumerare una…",
+                  "label": "Enumerare una stringa",
                   "title": "Enumerare una stringa",
                   "kind": "concept",
                   "summary": "Anche una stringa è una sequenza: `enumerate` funziona allo stesso modo.",
@@ -3488,7 +3488,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Funzioni integrate: sorted, min, max e key",
         "root": {
           "id": "seconde-3-python-idiomatico--funzioni-integrate-sorted-min-max-e-key--root",
-          "label": "Funzioni integrate:…",
+          "label": "Funzioni integrate: sorted, min, max e key",
           "title": "Funzioni integrate: sorted, min, max e key",
           "kind": "section",
           "summary": "Python offre funzioni già pronte per minimo, massimo, somma e ordinamento: non sono scorciatoie da evitare, ma il modo normale di scrivere questi programmi in Python.",
@@ -3501,28 +3501,28 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "le-funzioni-integrate-e-i-casi-limite",
-              "label": "Funzioni integrate e…",
+              "label": "Le funzioni integrate e i casi limite",
               "title": "Le funzioni integrate e i casi limite",
               "kind": "topic",
               "summary": "Approfondimento: Le funzioni principali.",
               "children": [
                 {
                   "id": "seconde-3-python-idiomatico--funzioni-integrate-sorted-min-max-e-key--b1-c1-le-funzioni-principali",
-                  "label": "Funzioni principali",
+                  "label": "Le funzioni principali",
                   "title": "Le funzioni principali",
                   "kind": "concept",
                   "summary": "Approfondimento: Le funzioni principali."
                 },
                 {
                   "id": "seconde-3-python-idiomatico--funzioni-integrate-sorted-min-max-e-key--b1-c2-purezza-e-modifica-sul-posto",
-                  "label": "Purezza e modifica…",
+                  "label": "Purezza e modifica sul posto",
                   "title": "Purezza e modifica sul posto",
                   "kind": "concept",
                   "summary": "Sono funzioni pure: non modificano la sequenza originale e restituiscono un nuovo valore. `sort()` invece è un metodo e modifica la lista sul posto."
                 },
                 {
                   "id": "seconde-3-python-idiomatico--funzioni-integrate-sorted-min-max-e-key--b1-c3-versione-con-il-ciclo",
-                  "label": "Versione con il…",
+                  "label": "Versione con il ciclo",
                   "title": "Versione con il ciclo",
                   "kind": "concept",
                   "summary": "Non idiomatico",
@@ -3535,7 +3535,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--funzioni-integrate-sorted-min-max-e-key--b1-c4-versione-con-max-e-min",
-                  "label": "Versione con max()…",
+                  "label": "Versione con max() e min()",
                   "title": "Versione con max() e min()",
                   "kind": "concept",
                   "summary": "`max()` e `min()` accettano anche più argomenti separati: `max(3, 7, 2)` vale `7`.",
@@ -3557,7 +3557,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "seconde-3-python-idiomatico--funzioni-integrate-sorted-min-max-e-key--b2-c1-sorted-lista-una-nuova-lista",
-                  "label": "Sorted(lista): una…",
+                  "label": "sorted(lista): una nuova lista",
                   "title": "sorted(lista): una nuova lista",
                   "kind": "concept",
                   "summary": "Restituisce una nuova lista; l'originale resta com'è.",
@@ -3570,7 +3570,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--funzioni-integrate-sorted-min-max-e-key--b2-c2-lista-sort-modifica-sul-posto",
-                  "label": "Lista.sort():…",
+                  "label": "lista.sort(): modifica sul posto",
                   "title": "lista.sort(): modifica sul posto",
                   "kind": "concept",
                   "summary": "Modifica la lista sul posto e restituisce `None`.",
@@ -3583,7 +3583,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--funzioni-integrate-sorted-min-max-e-key--b2-c3-ordinamento-decrescente",
-                  "label": "Ordinamento…",
+                  "label": "Ordinamento decrescente",
                   "title": "Ordinamento decrescente",
                   "kind": "concept",
                   "summary": "Entrambe le versioni accettano `reverse=True`:",
@@ -3596,7 +3596,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--funzioni-integrate-sorted-min-max-e-key--b2-c4-scrittura-manuale-selection-sort",
-                  "label": "Scrittura manuale:…",
+                  "label": "Scrittura manuale: selection sort",
                   "title": "Scrittura manuale: selection sort",
                   "kind": "concept",
                   "summary": "Non idiomatico",
@@ -3611,7 +3611,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "ordinare-secondo-un-criterio",
-              "label": "Ordinare secondo un…",
+              "label": "Ordinare secondo un criterio",
               "title": "Ordinare secondo un criterio",
               "kind": "topic",
               "summary": "A volte non vogliamo l'ordine naturale, ma un ordine basato su qualcos'altro.",
@@ -3659,7 +3659,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "f-string: costruire testo leggibile",
         "root": {
           "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--root",
-          "label": "F-string: costruire…",
+          "label": "f-string: costruire testo leggibile",
           "title": "f-string: costruire testo leggibile",
           "kind": "section",
           "summary": "Una f-string è una stringa preceduta da `f` in cui le espressioni tra graffe vengono sostituite con il loro valore, senza concatenazioni né `str()`.",
@@ -3672,14 +3672,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "costruire-frasi-con-i-valori",
-              "label": "Costruire frasi con…",
+              "label": "Costruire frasi con i valori",
               "title": "Costruire frasi con i valori",
               "kind": "topic",
               "summary": "Vogliamo stampare una frase che contiene dei valori:",
               "children": [
                 {
                   "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--b1-c1-il-problema-della-concatenazione",
-                  "label": "Problema della…",
+                  "label": "Il problema della concatenazione",
                   "title": "Il problema della concatenazione",
                   "kind": "concept",
                   "summary": "Vogliamo stampare una frase che contiene dei valori:",
@@ -3692,7 +3692,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--b1-c2-soluzione-non-idiomatica",
-                  "label": "Soluzione non…",
+                  "label": "Soluzione non idiomatica",
                   "title": "Soluzione non idiomatica",
                   "kind": "concept",
                   "summary": "bisogna ricordarsi ogni `str()`; le virgolette e i `+` spezzano la frase; aggiungere un valore significa riscrivere l'intera riga; è facile dimenticare uno spazio.",
@@ -3710,7 +3710,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--b1-c3-soluzione-idiomatica-f-string",
-                  "label": "Soluzione idiomatic…",
+                  "label": "Soluzione idiomatica: f-string",
                   "title": "Soluzione idiomatica: f-string",
                   "kind": "concept",
                   "summary": "La `f` davanti alle virgolette attiva le sostituzioni. Dentro `{}` va un'espressione Python qualsiasi. Il resto della stringa è testo normale.",
@@ -3728,7 +3728,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--b1-c4-calcoli-dentro-le-graffe",
-                  "label": "Calcoli dentro le…",
+                  "label": "Calcoli dentro le graffe",
                   "title": "Calcoli dentro le graffe",
                   "kind": "concept",
                   "summary": "Dentro `{}` possiamo mettere una qualsiasi espressione, non solo una variabile.",
@@ -3743,7 +3743,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "formattazione-e-allineamento",
-              "label": "Formattazione e…",
+              "label": "Formattazione e allineamento",
               "title": "Formattazione e allineamento",
               "kind": "topic",
               "summary": "Dopo i due punti, dentro le graffe, si può specificare come formattare il valore:",
@@ -3781,7 +3781,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--b2-c3-larghezza-minima-e-allineamento",
-                  "label": "Larghezza minima e…",
+                  "label": "Larghezza minima e allineamento",
                   "title": "Larghezza minima e allineamento",
                   "kind": "concept",
                   "summary": "Nella specifica di formato si indicano larghezza e allineamento:",
@@ -3799,7 +3799,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--b2-c4-percentuali-e-riempimento-con-zeri",
-                  "label": "Percentuali e…",
+                  "label": "Percentuali e riempimento con zeri",
                   "title": "Percentuali e riempimento con zeri",
                   "kind": "concept",
                   "summary": "`%` moltiplica per 100 e aggiunge il simbolo. `02d` = intero con almeno 2 cifre, riempite con `0`.",
@@ -3818,7 +3818,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "caratteri-speciali-nel-testo",
-              "label": "Caratteri speciali…",
+              "label": "Caratteri speciali nel testo",
               "title": "Caratteri speciali nel testo",
               "kind": "topic",
               "summary": "Se nel testo servono davvero le graffe, si raddoppiano:",
@@ -3839,7 +3839,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Slicing e indici negativi",
         "root": {
           "id": "seconde-3-python-idiomatico--slicing-e-indici-negativi--root",
-          "label": "Slicing e indici…",
+          "label": "Slicing e indici negativi",
           "title": "Slicing e indici negativi",
           "kind": "section",
           "summary": "Gli indici negativi contano dalla fine della sequenza; lo slicing estrae una sottosequenza con la sintassi `sequenza[inizio:fine:passo]`, dove `inizio` è incluso e `fine` è escluso.",
@@ -3882,7 +3882,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--slicing-e-indici-negativi--b1-c2-da-len-v-k-agli-indici-negativi",
-                  "label": "Da len(v) - k agli…",
+                  "label": "Da len(v) - k agli indici negativi",
                   "title": "Da len(v) - k agli indici negativi",
                   "kind": "concept",
                   "summary": "`len(v) - 1` è la traduzione manuale di \"ultimo elemento\". L'indice negativo dice la stessa cosa senza calcoli.",
@@ -3937,7 +3937,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "operazioni-comuni-con-lo-slicing",
-              "label": "Operazioni comuni…",
+              "label": "Operazioni comuni con lo slicing",
               "title": "Operazioni comuni con lo slicing",
               "kind": "topic",
               "summary": "Lo slice descrive quale parte della lista vogliamo, non come copiarla passo passo.",
@@ -3957,7 +3957,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--slicing-e-indici-negativi--b3-c2-inversione-due-strumenti-diversi",
-                  "label": "Inversione: due…",
+                  "label": "Inversione: due strumenti diversi",
                   "title": "Inversione: due strumenti diversi",
                   "kind": "concept",
                   "summary": "`v[::-1]` crea una copia invertita e lascia l'originale intatto. `v.reverse()` modifica la lista originale e restituisce `None`. Sono due operazioni diverse: scegliete quella che serve.",
@@ -3983,7 +3983,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--slicing-e-indici-negativi--b3-c4-rotazione-con-lo-slicing",
-                  "label": "Rotazione con lo…",
+                  "label": "Rotazione con lo slicing",
                   "title": "Rotazione con lo slicing",
                   "kind": "concept",
                   "summary": "L'idea è sempre la stessa: taglia la lista in due pezzi con lo slicing e ricomponila con `+`.",
@@ -3998,14 +3998,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "palindromi-composizione-e-limiti",
-              "label": "Palindromi, composizi…",
+              "label": "Palindromi, composizione e limiti",
               "title": "Palindromi, composizione e limiti",
               "kind": "topic",
               "summary": "Non idiomatico",
               "children": [
                 {
                   "id": "seconde-3-python-idiomatico--slicing-e-indici-negativi--b4-c1-versione-con-il-ciclo",
-                  "label": "Versione con il…",
+                  "label": "Versione con il ciclo",
                   "title": "Versione con il ciclo",
                   "kind": "concept",
                   "summary": "Non idiomatico",
@@ -4018,7 +4018,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--slicing-e-indici-negativi--b4-c2-versione-con-lo-slicing",
-                  "label": "Versione con lo…",
+                  "label": "Versione con lo slicing",
                   "title": "Versione con lo slicing",
                   "kind": "concept",
                   "summary": "`s[::-1]` è la parola al contrario. Il confronto `s == s[::-1]` dice esattamente \"la parola è uguale alla sua inversa\".",
@@ -4031,7 +4031,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--slicing-e-indici-negativi--b4-c3-palindroma-vera-ignorare-maiuscole-e-spazi",
-                  "label": "Palindroma \"vera\":…",
+                  "label": "Palindroma \"vera\": ignorare maiuscole e spazi",
                   "title": "Palindroma \"vera\": ignorare maiuscole e spazi",
                   "kind": "concept",
                   "summary": "Una frase come `\"I topi non avevano nipoti\"` è palindroma a meno di spazi e maiuscole.",
@@ -4049,7 +4049,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-3-python-idiomatico--slicing-e-indici-negativi--b4-c4-classifica-i-primi-tre-voti",
-                  "label": "Classifica: i…",
+                  "label": "Classifica: i primi tre voti",
                   "title": "Classifica: i primi tre voti",
                   "kind": "concept",
                   "summary": "In una sola riga:",
@@ -4072,7 +4072,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Riepilogo e come scegliere",
         "root": {
           "id": "seconde-3-python-idiomatico--riepilogo-e-come-scegliere--root",
-          "label": "Riepilogo e come…",
+          "label": "Riepilogo e come scegliere",
           "title": "Riepilogo e come scegliere",
           "kind": "section",
           "summary": "Non esiste una sintassi migliore in assoluto: esiste la sintassi che descrive meglio quel problema. Più il codice assomiglia all'enunciato, meno errori contiene e più facile è rileggerlo.",
@@ -4098,7 +4098,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "lo-spirito-delle-soluzioni-idiomatiche",
-              "label": "Spirito delle…",
+              "label": "Lo spirito delle soluzioni idiomatiche",
               "title": "Lo spirito delle soluzioni idiomatiche",
               "kind": "topic",
               "summary": "Le soluzioni idiomatiche non sono \"trucchi\" per evitare la fatica: sono il vocabolario di Python.",
@@ -4114,7 +4114,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "label": "Esercizi proposti",
               "title": "Esercizi proposti",
               "kind": "topic",
-              "summary": "Data una lista di numeri, stampa solo quelli pari usando il `for each`. Data una lista di nomi, stampali numerati da `1` con `enumerate`. Trova la posizione del voto minimo con `enumerate`. Data una lista, crea una nuova lista con gli…",
+              "summary": "Data una lista di numeri, stampa solo quelli pari usando il `for each`. Data una lista di nomi, stampali numerati da `1` con `enumerate`. Trova la posizione del voto minimo con `enumerate`. Data una lista, crea una nuova lista con gli elementi in ordine decrescente usando `sorted`. Data una frase, stampa il numero di parole e la parola più lunga usando `split`, `len` e `max(key=len)`. Stampa una tabella con nome, voto e media formattata a due decimali con le f-string. Controlla se una stringa è palindroma usando `[::-1]`. Estrai da una lista gli elementi in posizione pari e quelli in posizione dispari con lo slicing.",
               "points": [
                 "Data una lista di numeri, stampa solo quelli pari usando il `for each`.",
                 "Data una lista di nomi, stampali numerati da `1` con `enumerate`.",
@@ -4135,7 +4135,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Perché servono le funzioni",
         "root": {
           "id": "seconde-4-funzioni-python--perche-servono-le-funzioni--root",
-          "label": "Perché servono le…",
+          "label": "Perché servono le funzioni",
           "title": "Perché servono le funzioni",
           "kind": "section",
           "summary": "Una funzione è un blocco di codice con un nome, che possiamo eseguire (chiamare) ogni volta che serve. Serve a scrivere un calcolo una volta sola e riusarlo tutte le volte che vogliamo.",
@@ -4148,14 +4148,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "il-problema-della-ripetizione",
-              "label": "Problema della…",
+              "label": "Il problema della ripetizione",
               "title": "Il problema della ripetizione",
               "kind": "topic",
               "summary": "Calcoliamo la media di tre liste di voti:",
               "children": [
                 {
                   "id": "seconde-4-funzioni-python--perche-servono-le-funzioni--b1-c1-il-codice-ripetuto",
-                  "label": "Codice ripetuto",
+                  "label": "Il codice ripetuto",
                   "title": "Il codice ripetuto",
                   "kind": "concept",
                   "summary": "Calcoliamo la media di tre liste di voti:"
@@ -4174,7 +4174,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-4-funzioni-python--perche-servono-le-funzioni--b1-c3-la-versione-con-una-funzione",
-                  "label": "Versione con una…",
+                  "label": "La versione con una funzione",
                   "title": "La versione con una funzione",
                   "kind": "concept",
                   "summary": "Con una funzione, un solo calcolo e tre utilizzi:",
@@ -4189,7 +4189,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "il-modello-input--funzione--output",
-              "label": "Modello input →…",
+              "label": "Il modello input → funzione → output",
               "title": "Il modello input → funzione → output",
               "kind": "topic",
               "summary": "Una funzione si comporta come una scatola:",
@@ -4212,14 +4212,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "label": "Perché conviene usarle",
               "title": "Perché conviene usarle",
               "kind": "topic",
-              "summary": "Evitano le ripetizioni: un solo posto da correggere. Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato. Isolano la complessità: per usarla basta conoscere input e output. Semplificano i test: si prova la funzione una…",
+              "summary": "Evitano le ripetizioni: un solo posto da correggere. Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato. Isolano la complessità: per usarla basta conoscere input e output. Semplificano i test: si prova la funzione una volta, non ogni copia. Permettono di riusarla: anche in un altro programma. Rendono il `main` leggibile: poche righe che raccontano la storia.",
               "children": [
                 {
                   "id": "seconde-4-funzioni-python--perche-servono-le-funzioni--b3-c1-i-vantaggi",
-                  "label": "Vantaggi",
+                  "label": "I vantaggi",
                   "title": "I vantaggi",
                   "kind": "concept",
-                  "summary": "Evitano le ripetizioni: un solo posto da correggere. Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato. Isolano la complessità: per usarla basta conoscere input e output. Semplificano i test: si prova la funzione una…",
+                  "summary": "Evitano le ripetizioni: un solo posto da correggere. Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato. Isolano la complessità: per usarla basta conoscere input e output. Semplificano i test: si prova la funzione una volta, non ogni copia. Permettono di riusarla: anche in un altro programma. Rendono il `main` leggibile: poche righe che raccontano la storia.",
                   "points": [
                     "Evitano le ripetizioni: un solo posto da correggere.",
                     "Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato.",
@@ -4228,7 +4228,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-4-funzioni-python--perche-servono-le-funzioni--b3-c2-un-esempio-concreto",
-                  "label": "Esempio concreto",
+                  "label": "Un esempio concreto",
                   "title": "Un esempio concreto",
                   "kind": "concept",
                   "summary": "Ogni funzione fa una cosa sola, con un nome che lo dice.",
@@ -4251,7 +4251,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Definire e chiamare una funzione",
         "root": {
           "id": "seconde-4-funzioni-python--definire-e-chiamare-una-funzione--root",
-          "label": "Definire e chiamare…",
+          "label": "Definire e chiamare una funzione",
           "title": "Definire e chiamare una funzione",
           "kind": "section",
           "summary": "Definire una funzione con `def` la prepara, ma il corpo viene eseguito solo quando la chiamiamo scrivendo il suo nome con le parentesi.",
@@ -4264,7 +4264,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "la-sintassi-di-base",
-              "label": "Sintassi di base",
+              "label": "La sintassi di base",
               "title": "La sintassi di base",
               "kind": "topic",
               "summary": "Il corpo della funzione è tutto ciò che è rientrato rispetto a `def`:",
@@ -4294,7 +4294,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "seconde-4-funzioni-python--definire-e-chiamare-una-funzione--b2-c1-cosa-succede-alla-chiamata",
-                  "label": "Cosa succede alla…",
+                  "label": "Cosa succede alla chiamata",
                   "title": "Cosa succede alla chiamata",
                   "kind": "concept",
                   "summary": "La definizione prepara la funzione, ma il suo corpo non viene eseguito finché non la chiamiamo.",
@@ -4338,7 +4338,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "seconde-4-funzioni-python--definire-e-chiamare-una-funzione--b3-c1-nomi-deboli-e-nomi-migliori",
-                  "label": "Nomi deboli e nomi…",
+                  "label": "Nomi deboli e nomi migliori",
                   "title": "Nomi deboli e nomi migliori",
                   "kind": "concept",
                   "summary": "Il nome deve descrivere cosa fa la funzione, non come lo fa."
@@ -4380,7 +4380,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Parametri: gli input della funzione",
         "root": {
           "id": "seconde-4-funzioni-python--parametri-gli-input-della-funzione--root",
-          "label": "Parametri: gli input…",
+          "label": "Parametri: gli input della funzione",
           "title": "Parametri: gli input della funzione",
           "kind": "section",
           "summary": "I parametri sono le variabili elencate nella definizione e sono gli input della funzione. Gli argomenti sono i valori concreti passati a ogni chiamata.",
@@ -4393,14 +4393,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "parametri-argomenti-e-ordine",
-              "label": "Parametri, argomenti…",
+              "label": "Parametri, argomenti e ordine",
               "title": "Parametri, argomenti e ordine",
               "kind": "topic",
               "summary": "Una funzione senza input fa sempre lo stesso lavoro: aggiungiamo i parametri:",
               "children": [
                 {
                   "id": "seconde-4-funzioni-python--parametri-gli-input-della-funzione--b1-c1-un-parametro-in-piu",
-                  "label": "Parametro in più",
+                  "label": "Un parametro in più",
                   "title": "Un parametro in più",
                   "kind": "concept",
                   "summary": "Una funzione senza input fa sempre lo stesso lavoro: aggiungiamo i parametri:",
@@ -4413,7 +4413,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-4-funzioni-python--parametri-gli-input-della-funzione--b1-c2-la-differenza-tra-parametro-e-argomento",
-                  "label": "Differenza tra…",
+                  "label": "La differenza tra parametro e argomento",
                   "title": "La differenza tra parametro e argomento",
                   "kind": "concept",
                   "summary": "Alla chiamata, Python associa ogni argomento al parametro corrispondente:",
@@ -4432,14 +4432,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "valori-di-default-e-chiamate-per-nome",
-              "label": "Valori di default e…",
+              "label": "Valori di default e chiamate per nome",
               "title": "Valori di default e chiamate per nome",
               "kind": "topic",
               "summary": "Possiamo rendere un parametro opzionale dandogli un valore di default:",
               "children": [
                 {
                   "id": "seconde-4-funzioni-python--parametri-gli-input-della-funzione--b2-c1-come-funziona-il-default",
-                  "label": "Come funziona il…",
+                  "label": "Come funziona il default",
                   "title": "Come funziona il default",
                   "kind": "concept",
                   "summary": "Possiamo rendere un parametro opzionale dandogli un valore di default:",
@@ -4475,7 +4475,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "scope-e-riepilogo-degli-input",
-              "label": "Scope e riepilogo…",
+              "label": "Scope e riepilogo degli input",
               "title": "Scope e riepilogo degli input",
               "kind": "topic",
               "summary": "Le variabili create dentro una funzione esistono solo dentro la funzione:",
@@ -4507,7 +4507,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Return: l'output della funzione",
         "root": {
           "id": "seconde-4-funzioni-python--return-loutput-della-funzione--root",
-          "label": "Return: l'output…",
+          "label": "Return: l'output della funzione",
           "title": "Return: l'output della funzione",
           "kind": "section",
           "summary": "`return` è il modo in cui una funzione restituisce un risultato a chi l'ha chiamata ed è l' output del modello input → funzione → output.",
@@ -4527,7 +4527,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "seconde-4-funzioni-python--return-loutput-della-funzione--b1-c1-il-valore-sostituisce-la-chiamata",
-                  "label": "Valore sostituisce…",
+                  "label": "Il valore sostituisce la chiamata",
                   "title": "Il valore sostituisce la chiamata",
                   "kind": "concept",
                   "summary": "Il valore prodotto da `somma(2, 3)` sostituisce la chiamata:",
@@ -4568,7 +4568,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "none-e-casi-senza-risultato",
-              "label": "None e casi senza…",
+              "label": "None e casi senza risultato",
               "title": "None e casi senza risultato",
               "kind": "topic",
               "summary": "In Python ogni funzione restituisce qualcosa. Se manca `return`, il risultato è `None`:",
@@ -4586,7 +4586,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "seconde-4-funzioni-python--return-loutput-della-funzione--b2-c1-la-ricerca-dell-indice",
-                  "label": "Ricerca dell'indice",
+                  "label": "La ricerca dell'indice",
                   "title": "La ricerca dell'indice",
                   "kind": "concept",
                   "summary": "Un uso frequente di `None` è indicare che il risultato non esiste:",
@@ -4599,7 +4599,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-4-funzioni-python--return-loutput-della-funzione--b2-c2-controllare-il-risultato",
-                  "label": "Controllare il…",
+                  "label": "Controllare il risultato",
                   "title": "Controllare il risultato",
                   "kind": "concept",
                   "summary": "Chi chiama la funzione deve controllare il risultato:",
@@ -4614,7 +4614,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "uscita-anticipata-e-valori-multipli",
-              "label": "Uscita anticipata e…",
+              "label": "Uscita anticipata e valori multipli",
               "title": "Uscita anticipata e valori multipli",
               "kind": "topic",
               "summary": "Quando Python incontra `return`, esce immediatamente dalla funzione:",
@@ -4681,7 +4681,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "seconde-4-funzioni-python--annotazioni-di-tipo--b1-c1-la-sintassi-delle-annotazioni",
-                  "label": "Sintassi delle…",
+                  "label": "La sintassi delle annotazioni",
                   "title": "La sintassi delle annotazioni",
                   "kind": "concept",
                   "summary": "Python permette di documentare che tipo di dati una funzione si aspetta e che tipo restituisce:",
@@ -4702,7 +4702,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                   "label": "Perché usarle",
                   "title": "Perché usarle",
                   "kind": "concept",
-                  "summary": "Documentano l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi. Aiutano l'editor: completamento automatico e suggerimenti migliori. Permettono controlli automatici con strumenti come `mypy`. Fanno emergere gli errori prima…",
+                  "summary": "Documentano l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi. Aiutano l'editor: completamento automatico e suggerimenti migliori. Permettono controlli automatici con strumenti come `mypy`. Fanno emergere gli errori prima di eseguire il programma. Non cambiano il codice: Python resta a tipizzazione dinamica.",
                   "points": [
                     "Documentano l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi.",
                     "Aiutano l'editor: completamento automatico e suggerimenti migliori.",
@@ -4719,7 +4719,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "tipi-comuni-e-tipi-opzionali",
-              "label": "Tipi comuni e tipi…",
+              "label": "Tipi comuni e tipi opzionali",
               "title": "Tipi comuni e tipi opzionali",
               "kind": "topic",
               "summary": "N.B.: `list[int]` richiede Python 3.9 o successivo. Nei corsi usiamo versioni recenti.",
@@ -4748,7 +4748,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "limiti-delle-annotazioni",
-              "label": "Limiti delle…",
+              "label": "Limiti delle annotazioni",
               "title": "Limiti delle annotazioni",
               "kind": "topic",
               "summary": "Python non controlla i tipi a runtime:",
@@ -4773,10 +4773,10 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Riepilogo e controllo qualità",
         "root": {
           "id": "seconde-4-funzioni-python--riepilogo-e-controllo-qualita--root",
-          "label": "Riepilogo e controllo…",
+          "label": "Riepilogo e controllo qualità",
           "title": "Riepilogo e controllo qualità",
           "kind": "section",
-          "summary": "La firma di una funzione racconta input, output e comportamento atteso. I parametri sono gli input; gli argomenti sono i valori concreti. `return` consegna il risultato e termina la funzione; `print` mostra soltanto. Leggere il messaggio…",
+          "summary": "La firma di una funzione racconta input, output e comportamento atteso. I parametri sono gli input; gli argomenti sono i valori concreti. `return` consegna il risultato e termina la funzione; `print` mostra soltanto. Leggere il messaggio d'errore è metà del lavoro: Python dice quasi sempre riga e motivo. Prima di consegnare, rileggi la checklist e prova ogni funzione con casi normali e limite.",
           "points": [
             "La firma di una funzione racconta input, output e comportamento atteso.",
             "I parametri sono gli input; gli argomenti sono i valori concreti.",
@@ -4806,10 +4806,10 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "seconde-4-funzioni-python--riepilogo-e-controllo-qualita--b1-c2-significato-degli-elementi",
-                  "label": "Significato degli…",
+                  "label": "Significato degli elementi",
                   "title": "Significato degli elementi",
                   "kind": "concept",
-                  "summary": "I parametri sono gli input; gli argomenti sono i valori concreti. Gli argomenti posizionali vengono associati in ordine. I parametri con default vanno dopo quelli obbligatori. Gli argomenti per nome rendono la chiamata più chiara. Le…",
+                  "summary": "I parametri sono gli input; gli argomenti sono i valori concreti. Gli argomenti posizionali vengono associati in ordine. I parametri con default vanno dopo quelli obbligatori. Gli argomenti per nome rendono la chiamata più chiara. Le variabili locali non escono dalla funzione: serve `return`. `return` termina subito la funzione. Senza `return`, il risultato è `None`. `print` mostra; `return` consegna.",
                   "points": [
                     "I parametri sono gli input; gli argomenti sono i valori concreti.",
                     "Gli argomenti posizionali vengono associati in ordine.",
@@ -4830,7 +4830,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "label": "Esercizi proposti",
               "title": "Esercizi proposti",
               "kind": "topic",
-              "summary": "Scrivi `e_pari(n)` che restituisce `True` se `n` è pari. Scrivi `massimo(a, b, c)` che restituisce il maggiore tra tre numeri. Scrivi `conta_vocali(testo)` che restituisce quante vocali contiene una stringa. Scrivi `calcola_media(voti)` e…",
+              "summary": "Scrivi `e_pari(n)` che restituisce `True` se `n` è pari. Scrivi `massimo(a, b, c)` che restituisce il maggiore tra tre numeri. Scrivi `conta_vocali(testo)` che restituisce quante vocali contiene una stringa. Scrivi `calcola_media(voti)` e usala su tre liste diverse. Scrivi `minimo_e_massimo(lista)` che restituisce due valori. Scrivi `saluta(nome, saluto=\"Ciao\")` e prova entrambe le forme di chiamata. Scrivi `trova_indice(lista, cercato)` che restituisce la posizione oppure `None`. Aggiungi le annotazioni di tipo a tutte le funzioni degli esercizi precedenti.",
               "points": [
                 "Scrivi `e_pari(n)` che restituisce `True` se `n` è pari.",
                 "Scrivi `massimo(a, b, c)` che restituisce il maggiore tra tre numeri.",
@@ -4844,7 +4844,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "label": "Checklist finale",
               "title": "Checklist finale",
               "kind": "topic",
-              "summary": "Ogni funzione ha un nome che descrive cosa fa? Ogni funzione fa una sola cosa? I parametri sono quelli che servono davvero? Il risultato esce con `return` e non solo con `print`? Ho evitato di copiare lo stesso codice più volte? Ho…",
+              "summary": "Ogni funzione ha un nome che descrive cosa fa? Ogni funzione fa una sola cosa? I parametri sono quelli che servono davvero? Il risultato esce con `return` e non solo con `print`? Ho evitato di copiare lo stesso codice più volte? Ho aggiunto le annotazioni di tipo? Ho provato la funzione con un caso normale e uno limite? `main()` costruisce il programma usando le funzioni?",
               "points": [
                 "Ogni funzione ha un nome che descrive cosa fa?",
                 "Ogni funzione fa una sola cosa?",
@@ -4865,17 +4865,17 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Panoramica e regole dello scontro",
         "root": {
           "id": "seconde-5-esercizi-avanzati--panoramica-e-regole-dello-scontro--root",
-          "label": "Panoramica e regole…",
+          "label": "Panoramica e regole dello scontro",
           "title": "Panoramica e regole dello scontro",
           "kind": "section",
           "summary": "Simula uno scontro tra Pokémon: generazione casuale, scelta del combattente, turni, danni, barre della vita e messaggio finale.",
           "children": [
             {
               "id": "cosa-deve-fare-il-programma",
-              "label": "Cosa deve fare il…",
+              "label": "Cosa deve fare il programma",
               "title": "Cosa deve fare il programma",
               "kind": "topic",
-              "summary": "Generare 3 Pokémon casuali con statistiche e 4 mosse. Far scegliere 1 Pokémon e assegnare al bot uno dei 2 rimanenti. Alternare i turni: il giocatore parte per primo. Chiedere una mossa, aggiornare barre HP e round in modo fancy, poi…",
+              "summary": "Generare 3 Pokémon casuali con statistiche e 4 mosse. Far scegliere 1 Pokémon e assegnare al bot uno dei 2 rimanenti. Alternare i turni: il giocatore parte per primo. Chiedere una mossa, aggiornare barre HP e round in modo fancy, poi proclamare il vincitore.",
               "points": [
                 "Generare 3 Pokémon casuali con statistiche e 4 mosse.",
                 "Far scegliere 1 Pokémon e assegnare al bot uno dei 2 rimanenti.",
@@ -4920,14 +4920,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Rappresentare i dati senza classi",
         "root": {
           "id": "seconde-5-esercizi-avanzati--rappresentare-i-dati-senza-classi--root",
-          "label": "Rappresentare i dati…",
+          "label": "Rappresentare i dati senza classi",
           "title": "Rappresentare i dati senza classi",
           "kind": "section",
           "summary": "Ogni Pokémon e ogni mossa sono liste. Le liste possono contenere altre liste: è così che teniamo insieme le 4 mosse di un Pokémon.",
           "children": [
             {
               "id": "pokémon-mosse-e-indici-con-nome",
-              "label": "Pokémon, mosse e…",
+              "label": "Pokémon, mosse e indici con nome",
               "title": "Pokémon, mosse e indici con nome",
               "kind": "topic",
               "summary": "Per non ricordare a memoria i numeri, diamo un nome agli indici:",
@@ -4944,7 +4944,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "la-pool-di-mosse-e-i-numeri-casuali",
-              "label": "Pool di mosse e i…",
+              "label": "La pool di mosse e i numeri casuali",
               "title": "La pool di mosse e i numeri casuali",
               "kind": "topic",
               "summary": "Le mosse sono predefinite: nome, tipo e danno non cambiano. A ogni Pokémon ne vengono estratte 4 a caso, senza ripetizioni.",
@@ -4965,17 +4965,17 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Generare e scegliere i Pokémon",
         "root": {
           "id": "seconde-5-esercizi-avanzati--generare-e-scegliere-i-pokemon--root",
-          "label": "Generare e scegliere…",
+          "label": "Generare e scegliere i Pokémon",
           "title": "Generare e scegliere i Pokémon",
           "kind": "section",
-          "summary": "`NOMI` contiene abbastanza nomi per estrarne 3 diversi. Il tipo viene scelto tra `acqua`, `fuoco` ed `erba`. Attacco, difesa e vita rispettano i range richiesti. Le mosse sono 4, pescate dalla pool senza duplicati. La vita parte piena:…",
+          "summary": "`NOMI` contiene abbastanza nomi per estrarne 3 diversi. Il tipo viene scelto tra `acqua`, `fuoco` ed `erba`. Attacco, difesa e vita rispettano i range richiesti. Le mosse sono 4, pescate dalla pool senza duplicati. La vita parte piena: `vita = vita_max`.",
           "children": [
             {
               "id": "generare-tre-candidati",
               "label": "Generare tre candidati",
               "title": "Generare tre candidati",
               "kind": "topic",
-              "summary": "`NOMI` contiene abbastanza nomi per estrarne 3 diversi. Il tipo viene scelto tra `acqua`, `fuoco` ed `erba`. Attacco, difesa e vita rispettano i range richiesti. Le mosse sono 4, pescate dalla pool senza duplicati. La vita parte piena:…",
+              "summary": "`NOMI` contiene abbastanza nomi per estrarne 3 diversi. Il tipo viene scelto tra `acqua`, `fuoco` ed `erba`. Attacco, difesa e vita rispettano i range richiesti. Le mosse sono 4, pescate dalla pool senza duplicati. La vita parte piena: `vita = vita_max`.",
               "points": [
                 "`NOMI` contiene abbastanza nomi per estrarne 3 diversi.",
                 "Il tipo viene scelto tra `acqua`, `fuoco` ed `erba`.",
@@ -4992,7 +4992,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "scegliere-il-proprio-pokémon",
-              "label": "Scegliere il proprio…",
+              "label": "Scegliere il proprio Pokémon",
               "title": "Scegliere il proprio Pokémon",
               "kind": "topic",
               "summary": "Il programma genera 3 candidati, li mostra e legge una scelta da 1 a 3. Poi sceglie il bot tra i due rimanenti.",
@@ -5017,14 +5017,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Danno, debolezze e barra della vita",
         "root": {
           "id": "seconde-5-esercizi-avanzati--danno-debolezze-e-barra-della-vita--root",
-          "label": "Danno, debolezze e…",
+          "label": "Danno, debolezze e barra della vita",
           "title": "Danno, debolezze e barra della vita",
           "kind": "section",
           "summary": "Il danno si costruisce in quattro passaggi, sempre nello stesso ordine. Il risultato finale viene troncato a intero con `int(...)`.",
           "children": [
             {
               "id": "le-formule-del-danno",
-              "label": "Formule del danno",
+              "label": "Le formule del danno",
               "title": "Le formule del danno",
               "kind": "topic",
               "summary": "Il danno si costruisce in quattro passaggi, sempre nello stesso ordine. Il risultato finale viene troncato a intero con `int(...)`.",
@@ -5041,7 +5041,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "debolezze-e-calcolo-del-danno",
-              "label": "Debolezze e calcolo…",
+              "label": "Debolezze e calcolo del danno",
               "title": "Debolezze e calcolo del danno",
               "kind": "topic",
               "summary": "Leggibilità: Ogni passaggio è una riga o un piccolo blocco: si vede subito l'ordine delle correzioni.",
@@ -5058,7 +5058,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "una-barra-della-vita-fancy",
-              "label": "Barra della vita…",
+              "label": "Una barra della vita “fancy”",
               "title": "Una barra della vita “fancy”",
               "kind": "topic",
               "summary": "La barra usa due caratteri: `█` per la parte piena e `░` per quella vuota. La lunghezza è proporzionale alla vita rimanente.",
@@ -5079,14 +5079,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Interfaccia, turni e ciclo di gioco · 1/2",
         "root": {
           "id": "seconde-5-esercizi-avanzati--interfaccia-turni-e-ciclo-di-gioco--1--root",
-          "label": "Interfaccia, turni e…",
+          "label": "Interfaccia, turni e ciclo di gioco · 1/2",
           "title": "Interfaccia, turni e ciclo di gioco · 1/2",
           "kind": "section",
           "summary": "Nota: Il riquadro è fatto con `+`, `-` e `|`: non serve nessuna libreria grafica. `ljust` e `rjust` allineano le colonne.",
           "children": [
             {
               "id": "mostrare-pokémon-e-mosse",
-              "label": "Mostrare Pokémon e…",
+              "label": "Mostrare Pokémon e mosse",
               "title": "Mostrare Pokémon e mosse",
               "kind": "topic",
               "summary": "Nota: Il riquadro è fatto con `+`, `-` e `|`: non serve nessuna libreria grafica. `ljust` e `rjust` allineano le colonne.",
@@ -5103,7 +5103,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "input-scelta-e-schermo",
-              "label": "Input, scelta e…",
+              "label": "Input, scelta e schermo",
               "title": "Input, scelta e schermo",
               "kind": "topic",
               "summary": "Esempio di codice di riferimento."
@@ -5134,14 +5134,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Interfaccia, turni e ciclo di gioco · 2/2",
         "root": {
           "id": "seconde-5-esercizi-avanzati--interfaccia-turni-e-ciclo-di-gioco--2--root",
-          "label": "Interfaccia, turni e…",
+          "label": "Interfaccia, turni e ciclo di gioco · 2/2",
           "title": "Interfaccia, turni e ciclo di gioco · 2/2",
           "kind": "section",
           "summary": "Il giocatore parte sempre per primo. Il bot risponde solo se è ancora vivo; il ciclo continua finché entrambi hanno vita positiva.",
           "children": [
             {
               "id": "il-ciclo-principale",
-              "label": "Ciclo principale",
+              "label": "Il ciclo principale",
               "title": "Il ciclo principale",
               "kind": "topic",
               "summary": "Il giocatore parte sempre per primo. Il bot risponde solo se è ancora vivo; il ciclo continua finché entrambi hanno vita positiva.",
@@ -5196,7 +5196,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Codice completo e consegna",
         "root": {
           "id": "seconde-5-esercizi-avanzati--codice-completo-e-consegna--root",
-          "label": "Codice completo e…",
+          "label": "Codice completo e consegna",
           "title": "Codice completo e consegna",
           "kind": "section",
           "summary": "Il codice completo di riferimento.",
@@ -5210,7 +5210,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "checklist-prima-di-consegnare",
-              "label": "Checklist prima di…",
+              "label": "Checklist prima di consegnare",
               "title": "Checklist prima di consegnare",
               "kind": "topic",
               "summary": "I 3 Pokémon hanno statistiche nei range richiesti. Ogni Pokémon ha esattamente 4 mosse diverse. La scelta 1–3 non manda il programma in errore. Il bot usa uno dei due Pokémon rimanenti. Il giocatore attacca per primo.",
@@ -5227,7 +5227,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "label": "Possibili estensioni",
               "title": "Possibili estensioni",
               "kind": "topic",
-              "summary": "Aggiungere pozioni che curano una volta per partita. Aggiungere mosse di stato (cura, difesa aumentata). Salvare i risultati su un file di testo. Fare un torneo tra 3 Pokémon. Mostrare la mossa del bot prima del messaggio di danno.…",
+              "summary": "Aggiungere pozioni che curano una volta per partita. Aggiungere mosse di stato (cura, difesa aumentata). Salvare i risultati su un file di testo. Fare un torneo tra 3 Pokémon. Mostrare la mossa del bot prima del messaggio di danno. Colorare la barra in base alla percentuale. Usare `time.sleep` per rallentare le stampe.",
               "points": [
                 "Aggiungere pozioni che curano una volta per partita.",
                 "Aggiungere mosse di stato (cura, difesa aumentata).",
@@ -5248,7 +5248,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Perché serve la programmazione dinamica",
         "root": {
           "id": "olimpiadi-1-programmazione-dinamica--perche-serve-la-programmazione-dinamica--root",
-          "label": "Perché serve la…",
+          "label": "Perché serve la programmazione dinamica",
           "title": "Perché serve la programmazione dinamica",
           "kind": "section",
           "summary": "La programmazione dinamica (dp) risolve problemi scomponendoli in sottoproblemi più piccoli e riutilizzandone i risultati, evitando di ripetere calcoli già fatti.",
@@ -5268,14 +5268,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "olimpiadi-1-programmazione-dinamica--perche-serve-la-programmazione-dinamica--b1-c1-il-problema-delle-troppe-possibilita",
-                  "label": "Problema delle…",
+                  "label": "Il problema delle troppe possibilità",
                   "title": "Il problema delle troppe possibilità",
                   "kind": "concept",
                   "summary": "Molti problemi si possono risolvere provando tutte le possibilità. Il guaio è che il numero di possibilità cresce molto in fretta: la programmazione dinamica (dp) serve a non ripetere lo stesso lavoro."
                 },
                 {
                   "id": "olimpiadi-1-programmazione-dinamica--perche-serve-la-programmazione-dinamica--b1-c2-le-tre-mosse-della-dp",
-                  "label": "Tre mosse della dp",
+                  "label": "Le tre mosse della dp",
                   "title": "Le tre mosse della dp",
                   "kind": "concept",
                   "summary": "scompone il problema in sottoproblemi più piccoli; riusa la soluzione di ogni sottoproblema invece di ricalcolarla; combina i risultati per ottenere la risposta finale.",
@@ -5287,7 +5287,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "olimpiadi-1-programmazione-dinamica--perche-serve-la-programmazione-dinamica--b1-c3-non-un-algoritmo-ma-uno-schema",
-                  "label": "Non un algoritmo,…",
+                  "label": "Non un algoritmo, ma uno schema",
                   "title": "Non un algoritmo, ma uno schema",
                   "kind": "concept",
                   "summary": "Non è un algoritmo: — è un modo di organizzare la soluzione. Lo stesso schema risolve problemi di conteggio, di ottimizzazione (minimo o massimo) e di decisione."
@@ -5296,21 +5296,21 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "la-ricorsione-ingenua-di-fibonacci",
-              "label": "Ricorsione ingenua…",
+              "label": "La ricorsione ingenua di Fibonacci",
               "title": "La ricorsione ingenua di Fibonacci",
               "kind": "topic",
               "summary": "La ricorsione ingenua di Fibonacci ricalcola gli stessi valori un numero enorme di volte.",
               "children": [
                 {
                   "id": "olimpiadi-1-programmazione-dinamica--perche-serve-la-programmazione-dinamica--b2-c1-chiamate-ripetute-e-valori-distinti",
-                  "label": "Chiamate ripetute…",
+                  "label": "Chiamate ripetute e valori distinti",
                   "title": "Chiamate ripetute e valori distinti",
                   "kind": "concept",
                   "summary": "La ricorsione ingenua di Fibonacci ricalcola gli stessi valori un numero enorme di volte."
                 },
                 {
                   "id": "olimpiadi-1-programmazione-dinamica--perche-serve-la-programmazione-dinamica--b2-c2-la-domanda-da-farsi",
-                  "label": "Domanda da farsi",
+                  "label": "La domanda da farsi",
                   "title": "La domanda da farsi",
                   "kind": "concept",
                   "summary": "La domanda da fare: — «Sto ricalcolando qualcosa che ho già calcolato?» Se la risposta è sì, c'è spazio per la programmazione dinamica."
@@ -5327,7 +5327,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "I tre ingredienti della dp",
         "root": {
           "id": "olimpiadi-1-programmazione-dinamica--i-tre-ingredienti-della-dp--root",
-          "label": "Tre ingredienti…",
+          "label": "I tre ingredienti della dp",
           "title": "I tre ingredienti della dp",
           "kind": "section",
           "summary": "La dp funziona quando il problema ha tutte e tre queste proprietà. Ognuna risponde a una domanda diversa.",
@@ -5339,21 +5339,21 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "sottoproblemi-sovrapponibili",
-              "label": "Sottoproblemi…",
+              "label": "Sottoproblemi sovrapponibili",
               "title": "Sottoproblemi sovrapponibili",
               "kind": "topic",
               "summary": "Un problema ha sottoproblemi sovrapponibili quando la ricorsione ingenua calcola più volte lo stesso sottoproblema.",
               "children": [
                 {
                   "id": "olimpiadi-1-programmazione-dinamica--i-tre-ingredienti-della-dp--b1-c1-che-cosa-significa-sovrapposizione",
-                  "label": "Che cosa significa…",
+                  "label": "Che cosa significa sovrapposizione",
                   "title": "Che cosa significa sovrapposizione",
                   "kind": "concept",
                   "summary": "Un problema ha sottoproblemi sovrapponibili quando la ricorsione ingenua calcola più volte lo stesso sottoproblema."
                 },
                 {
                   "id": "olimpiadi-1-programmazione-dinamica--i-tre-ingredienti-della-dp--b1-c2-sovrapposizione-non-divide-et-impera",
-                  "label": "Sovrapposizione,…",
+                  "label": "Sovrapposizione, non divide et impera",
                   "title": "Sovrapposizione, non divide et impera",
                   "kind": "concept",
                   "summary": "Sovrapposizione, non divide et impera: — in merge sort i sottoproblemi sono disgiunti: ogni elemento finisce in un solo ramo. Senza sovrapposizione la dp non porta vantaggi."
@@ -5362,21 +5362,21 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "sottostruttura-ottimale",
-              "label": "Sottostruttura…",
+              "label": "Sottostruttura ottimale",
               "title": "Sottostruttura ottimale",
               "kind": "topic",
-              "summary": "Un problema ha sottostruttura ottimale quando la soluzione ottima si ottiene combinando soluzioni ottime dei suoi sottoproblemi. Ad esempio, in una griglia di costi vogliamo il costo minimo per raggiungere una cella partendo dall'angolo in…",
+              "summary": "Un problema ha sottostruttura ottimale quando la soluzione ottima si ottiene combinando soluzioni ottime dei suoi sottoproblemi. Ad esempio, in una griglia di costi vogliamo il costo minimo per raggiungere una cella partendo dall'angolo in alto a sinistra:",
               "children": [
                 {
                   "id": "olimpiadi-1-programmazione-dinamica--i-tre-ingredienti-della-dp--b2-c1-come-comporre-le-soluzioni-ottime",
-                  "label": "Come comporre le…",
+                  "label": "Come comporre le soluzioni ottime",
                   "title": "Come comporre le soluzioni ottime",
                   "kind": "concept",
-                  "summary": "Un problema ha sottostruttura ottimale quando la soluzione ottima si ottiene combinando soluzioni ottime dei suoi sottoproblemi. Ad esempio, in una griglia di costi vogliamo il costo minimo per raggiungere una cella partendo dall'angolo in…"
+                  "summary": "Un problema ha sottostruttura ottimale quando la soluzione ottima si ottiene combinando soluzioni ottime dei suoi sottoproblemi. Ad esempio, in una griglia di costi vogliamo il costo minimo per raggiungere una cella partendo dall'angolo in alto a sinistra:"
                 },
                 {
                   "id": "olimpiadi-1-programmazione-dinamica--i-tre-ingredienti-della-dp--b2-c2-il-punto-delicato",
-                  "label": "Punto delicato",
+                  "label": "Il punto delicato",
                   "title": "Il punto delicato",
                   "kind": "concept",
                   "summary": "Attenzione: — la difficoltà sta nel capire come combinare le soluzioni che abbiamo già calcolato per sintetizzare quella corrente."
@@ -5385,7 +5385,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "i-tre-ingredienti-in-sintesi",
-              "label": "Tre ingredienti in…",
+              "label": "I tre ingredienti in sintesi",
               "title": "I tre ingredienti in sintesi",
               "kind": "topic",
               "summary": "In sintesi: — un problema di DP può essere scomposto in sottoproblemi più piccoli, i cui risultati possono essere salvati e riutilizzati per costruire la soluzione globale."
@@ -5400,7 +5400,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Memoizzazione e approcci",
         "root": {
           "id": "olimpiadi-1-programmazione-dinamica--memoizzazione-e-approcci--root",
-          "label": "Memoizzazione e…",
+          "label": "Memoizzazione e approcci",
           "title": "Memoizzazione e approcci",
           "kind": "section",
           "summary": "La memoizzazione è una cache: quando un sottoproblema viene risolto il risultato si salva in una tabella e, incontrandolo di nuovo, si legge invece di ricalcolarlo.",
@@ -5412,7 +5412,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "la-cache-dei-risultati",
-              "label": "Cache dei risultati",
+              "label": "La cache dei risultati",
               "title": "La cache dei risultati",
               "kind": "topic",
               "summary": "La memoizzazione è una cache: quando risolvo un sottoproblema scrivo il risultato in una tabella; quando lo incontro di nuovo lo leggo, invece di ricalcolarlo. Non cambia la ricorrenza: cambia quante volte la esegui."
@@ -5444,14 +5444,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "olimpiadi-1-programmazione-dinamica--memoizzazione-e-approcci--b3-c1-top-down-memoizzazione",
-                  "label": "Top-down (memoizzaz…",
+                  "label": "Top-down (memoizzazione)",
                   "title": "Top-down (memoizzazione)",
                   "kind": "concept",
                   "summary": "Top-down (memoizzazione) — ricorsione + cache: calcolo solo gli stati che servono."
                 },
                 {
                   "id": "olimpiadi-1-programmazione-dinamica--memoizzazione-e-approcci--b3-c2-bottom-up-tabulazione",
-                  "label": "Bottom-up (tabulazi…",
+                  "label": "Bottom-up (tabulazione)",
                   "title": "Bottom-up (tabulazione)",
                   "kind": "concept",
                   "summary": "Bottom-up (tabulazione) — tabella dai casi base, niente ricorsione; per Fibonacci bastano due variabili ( `O(1)` di memoria)."
@@ -5468,7 +5468,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Come affrontare un problema",
         "root": {
           "id": "olimpiadi-1-programmazione-dinamica--come-affrontare-un-problema--root",
-          "label": "Come affrontare un…",
+          "label": "Come affrontare un problema",
           "title": "Come affrontare un problema",
           "kind": "section",
           "summary": "Se sai rispondere a queste tre domande, la ricorrenza è già scritta.",
@@ -5480,14 +5480,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "stato-caso-base-e-scelte",
-              "label": "Stato, caso base e…",
+              "label": "Stato, caso base e scelte",
               "title": "Stato, caso base e scelte",
               "kind": "topic",
               "summary": "Individua subito il sottoproblema. Chiarisci che cosa rappresenta `dp[...]`, definisci anche il caso base e verifica che sia davvero immediato da calcolare."
             },
             {
               "id": "sfruttare-la-sovrapposizione",
-              "label": "Sfruttare la…",
+              "label": "Sfruttare la sovrapposizione",
               "title": "Sfruttare la sovrapposizione",
               "kind": "topic",
               "summary": "Concentrati sulla sovrapposizione. Dedica la maggior parte delle energie a capire dove sta e come sfruttarla: quali sottoproblemi ho già risolto e mi servono per calcolare il prossimo?"
@@ -5517,7 +5517,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "il-catalogo-dei-problemi",
-              "label": "Catalogo dei problemi",
+              "label": "Il catalogo dei problemi",
               "title": "Il catalogo dei problemi",
               "kind": "topic",
               "summary": "Approfondisci «Il catalogo dei problemi»."
@@ -5532,7 +5532,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Ricorrenze e DP lineare",
         "root": {
           "id": "olimpiadi-2-soluzioni-problemi-oii--ricorrenze-e-dp-lineare--root",
-          "label": "Ricorrenze e DP…",
+          "label": "Ricorrenze e DP lineare",
           "title": "Ricorrenze e DP lineare",
           "kind": "section",
           "summary": "Problemi in cui la soluzione nasce da una ricorrenza o da pochi stati adiacenti, con complessità lineare.",
@@ -5550,7 +5550,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--ricorrenze-e-dp-lineare--b1-c1-il-problema",
-                  "label": "Problema",
+                  "label": "Il problema",
                   "title": "Il problema",
                   "kind": "concept",
                   "summary": "La successione `G` è definita dai valori iniziali `G_0 = -1`, `G_1 = 0` e, per ogni `n \\ge 2`, dalla relazione",
@@ -5563,7 +5563,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--ricorrenze-e-dp-lineare--b1-c2-il-girotolo",
-                  "label": "Girotolo",
+                  "label": "Il girotolo",
                   "title": "Il girotolo",
                   "kind": "concept",
                   "summary": "La definizione di `G_i` è una sommatoria; srotoliamola per vedere cosa contiene:"
@@ -5599,7 +5599,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--ricorrenze-e-dp-lineare--b2-c1-il-problema",
-                  "label": "Problema",
+                  "label": "Il problema",
                   "title": "Il problema",
                   "kind": "concept",
                   "summary": "Un veicolo della polizia deve attraversare `N` semafori in sequenza. Al semaforo `i` ha due possibilità:",
@@ -5616,7 +5616,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--ricorrenze-e-dp-lineare--b2-c2-la-dp-a-due-stati",
-                  "label": "DP a due stati",
+                  "label": "La DP a due stati",
                   "title": "La DP a due stati",
                   "kind": "concept",
                   "summary": "Spiegazione. Uso due vettori di DP, uno per ciascuna scelta fatta all'ultimo semaforo considerato.",
@@ -5669,7 +5669,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--griglie-e-intervalli--b1-c1-il-problema",
-                  "label": "Problema",
+                  "label": "Il problema",
                   "title": "Il problema",
                   "kind": "concept",
                   "summary": "Abbiamo un triangolo di numeri con `n` righe:",
@@ -5682,7 +5682,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--griglie-e-intervalli--b1-c2-la-dp-sul-triangolo",
-                  "label": "DP sul triangolo",
+                  "label": "La DP sul triangolo",
                   "title": "La DP sul triangolo",
                   "kind": "concept",
                   "summary": "Spiegazione. Salvo in `dp[i][j]` il peso massimo di una discesa che termina nella cella `(i, j)`."
@@ -5718,7 +5718,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--griglie-e-intervalli--b2-c1-il-problema",
-                  "label": "Problema",
+                  "label": "Il problema",
                   "title": "Il problema",
                   "kind": "concept",
                   "summary": "Uno studente deve comporre il proprio piano di studi scegliendo alcuni dei corsi disponibili. Ci sono `N` corsi: il corso `i` si tiene nell'intervallo di tempo `[da_i, a_i]` e, se scelto, frutta `crediti_i` crediti.",
@@ -5731,7 +5731,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--griglie-e-intervalli--b2-c2-la-dp-sugli-intervalli",
-                  "label": "DP sugli intervalli",
+                  "label": "La DP sugli intervalli",
                   "title": "La DP sugli intervalli",
                   "kind": "concept",
                   "summary": "Spiegazione. Ordino i corsi per istante di fine `a_i` e uso `dp[i]` = massimo credito ottenibile usando i primi `i` corsi ordinati.",
@@ -5742,7 +5742,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--griglie-e-intervalli--b2-c3-ricerca-binaria-e-complessita",
-                  "label": "Ricerca binaria e…",
+                  "label": "Ricerca binaria e complessità",
                   "title": "Ricerca binaria e complessità",
                   "kind": "concept",
                   "summary": "Trovare `pred(i)`. Poiché i corsi sono ordinati per fine, gli istanti `a_j` sono crescenti: una ricerca binaria (`lower_bound` su `da_i` ) conta quanti corsi terminano strettamente prima dell'inizio di `i`."
@@ -5772,7 +5772,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Salti, budget e finestre",
         "root": {
           "id": "olimpiadi-2-soluzioni-problemi-oii--salti-budget-e-finestre--root",
-          "label": "Salti, budget e…",
+          "label": "Salti, budget e finestre",
           "title": "Salti, budget e finestre",
           "kind": "section",
           "summary": "Vincoli globali sul numero di salti o sul dispiacere totale: lo stato tiene conto del budget, oppure si riduce a una finestra contigua.",
@@ -5786,14 +5786,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "label": "Police 4",
               "title": "Police 4",
               "kind": "topic",
-              "summary": "Come in Police 3, un veicolo della polizia deve percorrere una strada rettilinea su cui sono posti `N` semafori, alle posizioni crescenti `X_0 < X_1 < \\dots < X_{N-1}`. Il veicolo parte dalla posizione `0` e deve raggiungere la…",
+              "summary": "Come in Police 3, un veicolo della polizia deve percorrere una strada rettilinea su cui sono posti `N` semafori, alle posizioni crescenti `X_0 < X_1 < \\dots < X_{N-1}`. Il veicolo parte dalla posizione `0` e deve raggiungere la destinazione `L`.",
               "children": [
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--salti-budget-e-finestre--b1-c1-il-problema",
-                  "label": "Problema",
+                  "label": "Il problema",
                   "title": "Il problema",
                   "kind": "concept",
-                  "summary": "Come in Police 3, un veicolo della polizia deve percorrere una strada rettilinea su cui sono posti `N` semafori, alle posizioni crescenti `X_0 < X_1 < \\dots < X_{N-1}`. Il veicolo parte dalla posizione `0` e deve raggiungere la…",
+                  "summary": "Come in Police 3, un veicolo della polizia deve percorrere una strada rettilinea su cui sono posti `N` semafori, alle posizioni crescenti `X_0 < X_1 < \\dots < X_{N-1}`. Il veicolo parte dalla posizione `0` e deve raggiungere la destinazione `L`.",
                   "codes": [
                     {
                       "lang": "text",
@@ -5803,7 +5803,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--salti-budget-e-finestre--b1-c2-i-semafori-e-le-attese",
-                  "label": "Semafori e le attese",
+                  "label": "I semafori e le attese",
                   "title": "I semafori e le attese",
                   "kind": "concept",
                   "summary": "I semafori. Ogni semaforo è caratterizzato da un periodo `T`: è verde per `T` unità di tempo e rosso per le `T` successive, in modo ciclico.",
@@ -5814,7 +5814,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--salti-budget-e-finestre--b1-c3-la-dp-con-budget-di-salti",
-                  "label": "DP con budget di…",
+                  "label": "La DP con budget di salti",
                   "title": "La DP con budget di salti",
                   "kind": "concept",
                   "summary": "Spiegazione. `dp[i][j]` = tempo minimo per raggiungere il semaforo `i` avendo saltato al più `j` semafori.",
@@ -5841,7 +5841,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--salti-budget-e-finestre--b2-c1-il-problema",
-                  "label": "Problema",
+                  "label": "Il problema",
                   "title": "Il problema",
                   "kind": "concept",
                   "summary": "Uno spiedino è una sequenza di `N` bocconi. Ogni boccone può essere:",
@@ -5858,10 +5858,10 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--salti-budget-e-finestre--b2-c2-l-intervallo-centrale-e-i-due-puntatori",
-                  "label": "L'intervallo…",
+                  "label": "L'intervallo centrale e i due puntatori",
                   "title": "L'intervallo centrale e i due puntatori",
                   "kind": "concept",
-                  "summary": "Spiegazione. Poiché si mangia solo dalle estremità, la parte non mangiata è sempre un intervallo contiguo centrale. Uso due puntatori `l` e `r` che delimitano i bocconi ancora da mangiare, tenendo traccia di fragole e dispiacere già…",
+                  "summary": "Spiegazione. Poiché si mangia solo dalle estremità, la parte non mangiata è sempre un intervallo contiguo centrale. Uso due puntatori `l` e `r` che delimitano i bocconi ancora da mangiare, tenendo traccia di fragole e dispiacere già mangiati (prefisso `[0, l)` + suffisso `(r, N-1]`).",
                   "points": [
                     "Mangio da sinistra finché il dispiacere resta `\\le K`.",
                     "Torno indietro fino all'ultima fragola: mangiare una verdura in più riduce le fragole possibili.",
@@ -5912,7 +5912,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--alberi-e-conteggi--b1-c1-il-problema",
-                  "label": "Problema",
+                  "label": "Il problema",
                   "title": "Il problema",
                   "kind": "concept",
                   "summary": "Viene dato un albero con `N` nodi, numerati da `0` a `N-1`, radicato nel nodo `0`.",
@@ -5942,7 +5942,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--alberi-e-conteggi--b1-c3-la-pila-path",
-                  "label": "Pila path",
+                  "label": "La pila path",
                   "title": "La pila path",
                   "kind": "concept",
                   "summary": "`path` funziona come una pila implicita: aggiorno `path[depth] = node` scendendo e non serve \"pulire\" risalendo, perché i livelli vengono sovrascritti quando si esplorano altri rami.",
@@ -5964,7 +5964,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--alberi-e-conteggi--b2-c1-il-problema",
-                  "label": "Problema",
+                  "label": "Il problema",
                   "title": "Il problema",
                   "kind": "concept",
                   "summary": "Gaetano sbatte una sequenza di porte. Parte sbattendo la porta `0` e deve terminare sbattendo la porta `N-1`.",
@@ -5977,14 +5977,14 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                 },
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--alberi-e-conteggi--b2-c2-la-dp-sulle-potenze-di-2",
-                  "label": "DP sulle potenze…",
+                  "label": "La DP sulle potenze di 2",
                   "title": "La DP sulle potenze di 2",
                   "kind": "concept",
                   "summary": "Spiegazione. `dp[i]` = numero di sequenze armoniche che usano le prime `i` porte e terminano sulla porta `i`."
                 },
                 {
                   "id": "olimpiadi-2-soluzioni-problemi-oii--alberi-e-conteggi--b2-c3-dettagli-e-complessita",
-                  "label": "Dettagli e compless…",
+                  "label": "Dettagli e complessità",
                   "title": "Dettagli e complessità",
                   "kind": "concept",
                   "summary": "Dettagli. Caso base: `dp[0] = 1` (una sola sequenza con la sola porta 0). Risposta: `dp[N-1] mod 1e9+7`."
@@ -6014,7 +6014,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "perché-serve-google-chrome",
-              "label": "Perché serve Google…",
+              "label": "Perché serve Google Chrome",
               "title": "Perché serve Google Chrome",
               "kind": "topic",
               "summary": "Il percorso è pensato per Google Chrome: con altri browser alcune funzionalità, in particolare l'accesso ai file locali, potrebbero non funzionare correttamente."
@@ -6029,7 +6029,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Installare le estensioni Python",
         "root": {
           "id": "extra-vscode-web--installare-le-estensioni-python--root",
-          "label": "Installare le…",
+          "label": "Installare le estensioni Python",
           "title": "Installare le estensioni Python",
           "kind": "section",
           "summary": "Per scrivere ed eseguire Python nel browser servono due estensioni: Pylance e Pyodide Runner.",
@@ -6049,7 +6049,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "children": [
                 {
                   "id": "extra-vscode-web--installare-le-estensioni-python--b1-c1-passaggi-nel-marketplace",
-                  "label": "Passaggi nel…",
+                  "label": "Passaggi nel Marketplace",
                   "title": "Passaggi nel Marketplace",
                   "kind": "concept",
                   "summary": "Nella barra delle attività a sinistra clicca l'icona delle estensioni (il simbolo del pacco). Nel Marketplace cerca pylance e clicca Installa."
@@ -6065,21 +6065,21 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "installare-pyodide-runner",
-              "label": "Installare Pyodide…",
+              "label": "Installare Pyodide Runner",
               "title": "Installare Pyodide Runner",
               "kind": "topic",
               "summary": "Ora cerca pyodide runner e clicca Installa.",
               "children": [
                 {
                   "id": "extra-vscode-web--installare-le-estensioni-python--b2-c1-ricerca-e-installazione",
-                  "label": "Ricerca e installaz…",
+                  "label": "Ricerca e installazione",
                   "title": "Ricerca e installazione",
                   "kind": "concept",
                   "summary": "Ora cerca pyodide runner e clicca Installa."
                 },
                 {
                   "id": "extra-vscode-web--installare-le-estensioni-python--b2-c2-esecuzione-nel-browser",
-                  "label": "Esecuzione nel…",
+                  "label": "Esecuzione nel browser",
                   "title": "Esecuzione nel browser",
                   "kind": "concept",
                   "summary": "Questa estensione permette di eseguire Python direttamente nel browser, senza installare nulla sul computer."
@@ -6096,7 +6096,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Aprire una cartella di lavoro",
         "root": {
           "id": "extra-vscode-web--aprire-una-cartella-di-lavoro--root",
-          "label": "Aprire una cartella…",
+          "label": "Aprire una cartella di lavoro",
           "title": "Aprire una cartella di lavoro",
           "kind": "section",
           "summary": "Una cartella diventerà il vostro workspace, cioè lo spazio di lavoro in cui salverete i programmi.",
@@ -6109,21 +6109,21 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "scegliere-la-cartella-nellexplorer",
-              "label": "Scegliere la…",
+              "label": "Scegliere la cartella nell'Explorer",
               "title": "Scegliere la cartella nell'Explorer",
               "kind": "topic",
               "summary": "Clicca l'icona dell' Explorer (le pagine) nella barra laterale a sinistra.",
               "children": [
                 {
                   "id": "extra-vscode-web--aprire-una-cartella-di-lavoro--b1-c1-icona-explorer-nella-barra-laterale",
-                  "label": "Icona Explorer…",
+                  "label": "Icona Explorer nella barra laterale",
                   "title": "Icona Explorer nella barra laterale",
                   "kind": "concept",
                   "summary": "Clicca l'icona dell' Explorer (le pagine) nella barra laterale a sinistra."
                 },
                 {
                   "id": "extra-vscode-web--aprire-una-cartella-di-lavoro--b1-c2-pulsante-apri-cartella",
-                  "label": "Pulsante Apri…",
+                  "label": "Pulsante Apri cartella",
                   "title": "Pulsante Apri cartella",
                   "kind": "concept",
                   "summary": "Nella vista dell'Explorer clicca Apri cartella. Scegli una cartella sul tuo computer: il browser chiederà il permesso di accedervi."
@@ -6132,7 +6132,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
             },
             {
               "id": "concedere-i-permessi-del-browser",
-              "label": "Concedere i permessi…",
+              "label": "Concedere i permessi del browser",
               "title": "Concedere i permessi del browser",
               "kind": "topic",
               "summary": "Aprendo una cartella locale, il browser chiede il permesso di leggere i file. Clicca Allow per permettere a vscode.dev di visualizzare e copiare i file della cartella."
@@ -6147,10 +6147,10 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
         "title": "Creare il primo programma",
         "root": {
           "id": "extra-vscode-web--creare-il-primo-programma--root",
-          "label": "Creare il primo…",
+          "label": "Creare il primo programma",
           "title": "Creare il primo programma",
           "kind": "section",
-          "summary": "Clicca con il tasto destro sulla cartella e scegli Nuovo file, chiamandolo ad esempio `primo.py`. Se il browser chiede l'accesso agli appunti, clicca Allow. Scrivi `print(\"Hello world\")` e premi il bottone ▶ Run in alto a destra. L'output…",
+          "summary": "Clicca con il tasto destro sulla cartella e scegli Nuovo file, chiamandolo ad esempio `primo.py`. Se il browser chiede l'accesso agli appunti, clicca Allow. Scrivi `print(\"Hello world\")` e premi il bottone ▶ Run in alto a destra. L'output `Hello world` comparirà nella console in basso.",
           "points": [
             "Clicca con il tasto destro sulla cartella e scegli Nuovo file, chiamandolo ad esempio `primo.py`.",
             "Se il browser chiede l'accesso agli appunti, clicca Allow.",
@@ -6160,21 +6160,21 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "children": [
             {
               "id": "creare-il-file-di-lavoro",
-              "label": "Creare il file di…",
+              "label": "Creare il file di lavoro",
               "title": "Creare il file di lavoro",
               "kind": "topic",
               "summary": "Con il tasto destro sulla cartella scegli Nuovo file e chiamalo, ad esempio, `primo.py`.",
               "children": [
                 {
                   "id": "extra-vscode-web--creare-il-primo-programma--b1-c1-nuovo-file-dalla-cartella",
-                  "label": "Nuovo file dalla…",
+                  "label": "Nuovo file dalla cartella",
                   "title": "Nuovo file dalla cartella",
                   "kind": "concept",
                   "summary": "Con il tasto destro sulla cartella scegli Nuovo file e chiamalo, ad esempio, `primo.py`."
                 },
                 {
                   "id": "extra-vscode-web--creare-il-primo-programma--b1-c2-permesso-per-gli-appunti",
-                  "label": "Permesso per gli…",
+                  "label": "Permesso per gli appunti",
                   "title": "Permesso per gli appunti",
                   "kind": "concept",
                   "summary": "Se compare la richiesta di accesso agli appunti, clicca Allow."

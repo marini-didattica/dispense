@@ -170,13 +170,9 @@ function walkGroup(blocks) {
   return { branchBucket, concepts };
 }
 
-function cleanSummary(text, maxLength = 240) {
+function cleanSummary(text) {
   if (!text) return '';
-  let clean = String(text).replace(/\s+/g, ' ').trim();
-  if (clean.length <= maxLength) return clean;
-  const cut = clean.slice(0, maxLength);
-  const lastSpace = cut.lastIndexOf(' ');
-  return `${cut.slice(0, lastSpace > 120 ? lastSpace : maxLength).trim()}…`;
+  return String(text).replace(/\s+/g, ' ').trim();
 }
 
 function isGenericLine(text) {
@@ -216,7 +212,7 @@ function cleanPoints(bucket, maxPoints = 5) {
   const seen = new Set();
   const points = [];
   for (const item of bucket.lists) {
-    const clean = cleanSummary(item, 170);
+    const clean = cleanSummary(item);
     if (!clean || seen.has(clean)) continue;
     seen.add(clean);
     points.push(clean);
@@ -246,7 +242,7 @@ function visibleLength(text) {
   return text.replace(/`/g, '').length;
 }
 
-function shortenLabel(text, max = 26) {
+function shortenLabel(text) {
   let clean = String(text ?? '').replace(/\s+/g, ' ').trim();
   if (!clean) return 'Nodo';
 
@@ -260,34 +256,7 @@ function shortenLabel(text, max = 26) {
     return rest ? `Categoria ${categoryMatch[1]} · ${rest}` : `Categoria ${categoryMatch[1]}`;
   }
 
-  // The curated maps drop leading articles from node labels.
-  clean = clean.replace(/^(?:Il|Lo|La|I|Gli|Le|L'|Un|Uno|Una|Un')\s+/i, '');
-  clean = clean.replace(/^La funzione\s+/i, '');
-  if (clean) clean = clean[0].toUpperCase() + clean.slice(1);
-
-  if (visibleLength(clean) <= max) return clean;
-
-  // Truncate at word boundary while counting backticked code as visible text.
-  let out = '';
-  let visible = 0;
-  let inCode = false;
-  for (const char of clean) {
-    if (char === '`') {
-      inCode = !inCode;
-      out += char;
-      continue;
-    }
-    if (visible >= max - 1) break;
-    out += char;
-    visible += 1;
-    if (!inCode && char === ' ' && visible > max * 0.55) {
-      // allow finishing current word only if not too long
-    }
-  }
-  const lastSpace = out.lastIndexOf(' ');
-  if (lastSpace > max * 0.5) out = out.slice(0, lastSpace);
-  if ((out.match(/`/g)?.length ?? 0) % 2 === 1) out += '`';
-  return `${out.trim()}…`;
+  return clean;
 }
 
 function slugify(value) {
@@ -321,7 +290,7 @@ function buildMap(module, section, groups, partIndex, totalParts) {
       const title = htmlToText(concept.title) || concept.title;
       return {
         id: `${mapId}--b${groupIndex + 1}-c${conceptIndex + 1}-${slugify(title)}`,
-        label: shortenLabel(title, 20),
+        label: shortenLabel(title),
         title,
         kind: 'concept',
         summary: pickSummary(concept.bucket, title) ?? `Approfondimento: ${title}.`,
@@ -350,7 +319,7 @@ function buildMap(module, section, groups, partIndex, totalParts) {
 
     return {
       id: group.id,
-      label: shortenLabel(groupTitle, 22),
+      label: shortenLabel(groupTitle),
       title: groupTitle,
       kind: 'topic',
       summary: branchSummary,
@@ -365,7 +334,7 @@ function buildMap(module, section, groups, partIndex, totalParts) {
     title: mapTitle,
     root: {
       id: `${mapId}--root`,
-      label: shortenLabel(mapTitle, 22),
+      label: shortenLabel(mapTitle),
       title: mapTitle,
       kind: 'section',
       summary: rootSummary ?? branches[0]?.summary ?? `Mappa di «${mapTitle}».`,
@@ -435,7 +404,7 @@ function buildExerciseCollectionMaps(module, section, group) {
       title: mapTitle,
       root: {
         id: part === 0 ? group.id : `${mapId}--root`,
-        label: shortenLabel(title, 22),
+        label: shortenLabel(title),
         title,
         kind: 'section',
         summary: rootSummary,

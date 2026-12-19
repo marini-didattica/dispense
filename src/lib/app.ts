@@ -657,7 +657,7 @@ function renderModule(module: ModuleEntry): string {
 function renderMapUnavailable(module: ModuleEntry): string {
   const trackLabel = TRACK_LABELS[module.track] ?? module.track;
   const trackHue = TRACK_HUES[module.track] ?? 200;
-  return `<main id="contenuto" class="o-module">
+  return `<main id="contenuto" class="o-module o-module--map">
     <header class="o-module-head" style="--hue:${trackHue}">
       <a class="o-back" data-link href="/${module.id}/">← Torna al testo completo</a>
       <p class="o-kicker">${escapeHtml(trackLabel)} · MODULO ${String(module.order).padStart(2, '0')} · MAPPA CONCETTUALE</p>
@@ -782,7 +782,7 @@ function renderMapPage(module: ModuleEntry): string {
 
   const firstSection = module.sections[0];
 
-  return `<main id="contenuto" class="o-module">
+  return `<main id="contenuto" class="o-module o-module--map">
     <header class="o-module-head" style="--hue:${trackHue}">
       <a class="o-back" data-link href="/${module.id}/">← Torna al testo completo</a>
       <p class="o-kicker">${escapeHtml(trackLabel)} · MODULO ${String(module.order).padStart(2, '0')} · MAPPA CONCETTUALE</p>

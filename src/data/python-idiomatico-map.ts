@@ -99,7 +99,7 @@ export const PYTHON_IDIOMATICO_MAPS: Record<string, SectionMap[]> = {
                 codes: [
                   {
                     lang: 'python',
-                    code: "list(range(5))  # [0, 1, 2, 3, 4]",
+                    code: "for i in range(5):\n    print(i)  # 0 1 2 3 4",
                   },
                 ],
               },
