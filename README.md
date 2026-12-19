@@ -94,3 +94,10 @@ Pushing to `main` runs `.github/workflows/deploy.yml`, builds the site and
 uploads `dist/` to the `marini-didattica-dispense` Cloudflare Pages project.
 It needs `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and the Pages project
 `marini-didattica-dispense`. `public/_redirects` provides the SPA fallback.
+
+After deploy, the workflow purges the dispense HTML routes from the Cloudflare
+cache of the `mattia-marini.com` zone. This needs a repository secret
+`CLOUDFLARE_CACHE_PURGE_TOKEN` containing a Cloudflare API token with
+`Zone → Cache Purge → Purge` permission on `mattia-marini.com`. If the secret
+is missing the step logs a warning and skips the purge; if present and rejected,
+the workflow fails.
