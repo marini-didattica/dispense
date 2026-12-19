@@ -304,6 +304,16 @@ function syncSettingsUI(): void {
   syncLayoutButton();
 }
 
+const LEGACY_SLIDES_URL = 'https://slides.didattica.mattia-marini.com/';
+
+function legacyModuleUrl(moduleId: string): string {
+  return `${LEGACY_SLIDES_URL}${moduleId}/`;
+}
+
+function legacyLinkMarkup(module: ModuleEntry): string {
+  return `<p class="o-module-legacy"><a href="${escapeHtml(legacyModuleUrl(module.id))}" target="_blank" rel="noopener noreferrer">Versione legacy ↗</a></p>`;
+}
+
 function moduleHasMap(moduleId: string): boolean {
   return moduleId === PYTHON_IDIOMATICO_ID;
 }
@@ -511,6 +521,7 @@ function renderModule(module: ModuleEntry): string {
         <p class="o-kicker">${escapeHtml(trackLabel)} · MODULO ${String(module.order).padStart(2, '0')}</p>
         <h1>${escapeHtml(module.title)}</h1>
         <p class="o-module-summary">${escapeHtml(module.summary)}</p>
+        ${legacyLinkMarkup(module)}
       </header>
       <div class="o-empty">
         <span class="o-empty-tag">[ IN PREPARAZIONE ]</span>
@@ -607,6 +618,7 @@ function renderModule(module: ModuleEntry): string {
       <p class="o-kicker">${escapeHtml(trackLabel)} · MODULO ${String(module.order).padStart(2, '0')}</p>
       <h1>${escapeHtml(module.title)}</h1>
       <p class="o-module-summary">${escapeHtml(module.summary)}</p>
+      ${legacyLinkMarkup(module)}
       <dl class="o-stats">
         <div><dt>SEZIONI</dt><dd>${module.stats.sections}</dd></div>
         <div><dt>SCHEDE</dt><dd>${module.stats.details}</dd></div>
@@ -659,6 +671,7 @@ function renderMapUnavailable(module: ModuleEntry, mappedId: string): string {
       <p class="o-kicker">${escapeHtml(trackLabel)} · MODULO ${String(module.order).padStart(2, '0')} · MAPPA CONCETTUALE</p>
       <h1>${escapeHtml(module.title)}</h1>
       <p class="o-module-summary">${escapeHtml(module.summary)}</p>
+      ${legacyLinkMarkup(module)}
       <dl class="o-stats">
         <div><dt>SEZIONI</dt><dd>${module.stats.sections}</dd></div>
         <div><dt>MAPPA</dt><dd>in arrivo</dd></div>
@@ -693,6 +706,7 @@ function renderMapPage(module: ModuleEntry): string {
         <p class="o-kicker">${escapeHtml(trackLabel)} · MODULO ${String(module.order).padStart(2, '0')} · MAPPA CONCETTUALE</p>
         <h1>${escapeHtml(module.title)}</h1>
         <p class="o-module-summary">${escapeHtml(module.summary)}</p>
+        ${legacyLinkMarkup(module)}
       </header>
       <div class="o-empty o-empty--map">
         <span class="o-empty-tag">[ MAPPA NON DISPONIBILE ]</span>
@@ -784,6 +798,7 @@ function renderMapPage(module: ModuleEntry): string {
       <p class="o-kicker">${escapeHtml(trackLabel)} · MODULO ${String(module.order).padStart(2, '0')} · MAPPA CONCETTUALE</p>
       <h1>${escapeHtml(module.title)}</h1>
       <p class="o-module-summary">${escapeHtml(module.summary)}</p>
+      ${legacyLinkMarkup(module)}
       <dl class="o-stats">
         <div><dt>SEZIONI</dt><dd>${module.stats.sections}</dd></div>
         <div><dt>NODI</dt><dd>${moduleNodeCount(module.id)}</dd></div>

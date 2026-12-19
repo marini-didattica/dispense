@@ -1141,21 +1141,568 @@
       "track": "prime",
       "title": "Esercizi Python",
       "order": 2,
-      "summary": "Raccolta di esercizi introduttivi su variabili, cicli, stringhe e liste.",
-      "hasSections": false,
-      "sections": [],
-      "preamble": [
+      "summary": "Una raccolta di esercizi introduttivi su condizioni, cicli, liste e ricerca, con testo e soluzione.",
+      "hasSections": true,
+      "sections": [
         {
-          "type": "prose",
-          "html": "<p>Gli esercizi di questo modulo saranno pubblicati in questa pagina in un secondo momento.</p>"
+          "id": "primi-esercizi-con-condizioni-e-cicli",
+          "number": "01",
+          "index": 1,
+          "title": "Primi esercizi con condizioni e cicli",
+          "titleHtml": "Primi esercizi con condizioni e cicli",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Esercizi per prendere confidenza con <code>if</code>/<code>elif</code>/<code>else</code>, variabili, <code>while</code> e l'accesso agli elementi tramite indice.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "esercizio-1--voto-sufficiente-o-insufficiente",
+              "number": "1.1",
+              "title": "Esercizio 1 — Voto sufficiente o insufficiente",
+              "titleHtml": "Esercizio 1 — Voto sufficiente o insufficiente",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Inizializza una variabile intera <code>voto</code> e stampa:</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<ul>\n<li><code>Sufficiente</code> se il voto è maggiore o uguale a <code>6</code>;</li>\n<li><code>Insufficiente</code> se il voto è minore di <code>6</code>;</li>\n<li><code>Errore</code> se il voto <strong>non</strong> è nel range consentito <code>0</code>–<code>10</code>.</li>\n</ul>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>7</code></td>\n<td><code>Sufficiente</code></td>\n</tr>\n<tr>\n<td><code>4</code></td>\n<td><code>Insufficiente</code></td>\n</tr>\n<tr>\n<td><code>12</code></td>\n<td><code>Errore</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Controlla prima il caso di errore usando <code>or</code>: <code>voto &#x3C; 0 or voto > 10</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Controlla prima che il voto sia nel range, poi stampa sufficiente o insufficiente.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "voto = 7\n\nif voto < 0 or voto > 10:\n    print(\"Errore\")\nelif voto >= 6:\n    print(\"Sufficiente\")\nelse:\n    print(\"Insufficiente\")"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>L'<code>elif</code> viene controllato solo se il primo <code>if</code> è falso: l'ordine dei controlli conta.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-2--primo-ultimo-e-centrale",
+              "number": "1.2",
+              "title": "Esercizio 2 — Primo, ultimo e centrale",
+              "titleHtml": "Esercizio 2 — Primo, ultimo e centrale",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista, crea una <strong>nuova lista</strong> che contenga il primo elemento, l'ultimo elemento e l'elemento centrale della lista di partenza. Stampa la nuova lista.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[10, 20, 30, 40, 50]</code></td>\n<td><code>[10, 50, 30]</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>L'ultimo indice è <code>len(lista) - 1</code>, l'indice centrale è <code>len(lista) // 2</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Calcola l'indice centrale e costruisce la nuova lista con primo, ultimo e centrale.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [10, 20, 30, 40, 50]\n\ncentrale = len(lista) // 2\n\nnuova_lista = []\nnuova_lista.append(lista[0])\nnuova_lista.append(lista[len(lista) - 1])\nnuova_lista.append(lista[centrale])\n\nprint(nuova_lista)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-3--conta-da-0-a-n---1",
+              "number": "1.3",
+              "title": "Esercizio 3 — Conta da 0 a n - 1",
+              "titleHtml": "Esercizio 3 — Conta da <code>0</code> a <code>n - 1</code>",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Dato un intero <code>n</code>, stampa i numeri da <code>0</code> a <code>n - 1</code>, uno per riga. Usa <strong>solo</strong> un ciclo <code>while</code>.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>5</code></td>\n<td><code>0</code>, <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code> (uno per riga)</td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Non dimenticare <code>i = i + 1</code>, altrimenti il ciclo non termina mai.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Un contatore parte da 0 e stampa finché non raggiunge <code>n</code>.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "n = 5\n\ni = 0\nwhile i < n:\n    print(i)\n    i = i + 1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-4--conta-da-n---1-a-0",
+              "number": "1.4",
+              "title": "Esercizio 4 — Conta da n - 1 a 0",
+              "titleHtml": "Esercizio 4 — Conta da <code>n - 1</code> a <code>0</code>",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Dato un intero <code>n</code>, stampa i numeri da <code>n - 1</code> a <code>0</code>, uno per riga. Usa <strong>solo</strong> un ciclo <code>while</code>.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>5</code></td>\n<td><code>4</code>, <code>3</code>, <code>2</code>, <code>1</code>, <code>0</code> (uno per riga)</td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Parti da <code>n - 1</code> e continua finché <code>i >= 0</code>, decrementando <code>i</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Un contatore parte da <code>n - 1</code> e decrementa finché non arriva a 0.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "n = 5\n\ni = n - 1\nwhile i >= 0:\n    print(i)\n    i = i - 1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scorrere-e-cercare-in-una-lista",
+          "number": "02",
+          "index": 2,
+          "title": "Scorrere e cercare in una lista",
+          "titleHtml": "Scorrere e cercare in una lista",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Esercizi su scansione con indice, ciclo <code>while</code>, ricerca con flag e conteggio delle occorrenze.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "esercizio-5--una-lista-un-elemento-per-riga",
+              "number": "2.1",
+              "title": "Esercizio 5 — Una lista, un elemento per riga",
+              "titleHtml": "Esercizio 5 — Una lista, un elemento per riga",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista con un numero arbitrario di elementi, stampala mettendo ogni elemento su una riga diversa.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[2, 4, 6, 8, 10]</code></td>\n<td><code>2</code>, <code>4</code>, <code>6</code>, <code>8</code>, <code>10</code> (uno per riga)</td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Usa <code>len(lista)</code> e accedi con l'indice <code>lista[i]</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Scorre la lista con l'indice <code>i</code> e stampa un elemento per riga.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [2, 4, 6, 8, 10]\n\ni = 0\nwhile i < len(lista):\n    print(lista[i])\n    i = i + 1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-6--lista-al-contrario",
+              "number": "2.2",
+              "title": "Esercizio 6 — Lista al contrario",
+              "titleHtml": "Esercizio 6 — Lista al contrario",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista di interi, stampala in ordine invertito, dall'ultimo elemento al primo.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[1, 2, 3, 4, 5]</code></td>\n<td><code>5</code>, <code>4</code>, <code>3</code>, <code>2</code>, <code>1</code> (uno per riga)</td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Parti dall'ultimo indice <code>len(lista) - 1</code> e vai a ritroso fino a <code>0</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Parte dall'ultimo indice e scorre la lista a ritroso fino al primo elemento.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [1, 2, 3, 4, 5]\n\ni = len(lista) - 1\nwhile i >= 0:\n    print(lista[i])\n    i = i - 1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-7--cerca-un-numero",
+              "number": "2.3",
+              "title": "Esercizio 7 — Cerca un numero",
+              "titleHtml": "Esercizio 7 — Cerca un numero",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista di interi e un numero <code>x</code>, cerca <code>x</code> nella lista. Se è presente almeno una volta stampa <code>{x} è contenuto nella lista</code>, altrimenti stampa <code>{x} non è contenuto nella lista</code>.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[4, 8, 15, 16]</code> e <code>x = 15</code></td>\n<td><code>15 è contenuto nella lista</code></td>\n</tr>\n<tr>\n<td><code>[1, 2, 3]</code> e <code>x = 7</code></td>\n<td><code>7 non è contenuto nella lista</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Senza usare l'operatore <code>in</code>. Usa una variabile booleana <code>trovato</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Scorre la lista e imposta <code>trovato</code> a <code>True</code> se incontra <code>x</code>.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [4, 8, 15, 16]\nx = 15\n\ntrovato = False\ni = 0\nwhile i < len(lista):\n    if lista[i] == x:\n        trovato = True\n    i = i + 1\n\nif trovato == True:\n    print(x, \"è contenuto nella lista\")\nelse:\n    print(x, \"non è contenuto nella lista\")"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-8--conta-le-occorrenze",
+              "number": "2.4",
+              "title": "Esercizio 8 — Conta le occorrenze",
+              "titleHtml": "Esercizio 8 — Conta le occorrenze",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista di interi e un numero <code>x</code>, conta quante volte <code>x</code> compare nella lista e stampa il risultato.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[5, 10, 15, 10, 20, 10]</code> e <code>x = 10</code></td>\n<td><code>3</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Senza usare <code>.count()</code>. Incrementa un contatore quando l'elemento è uguale a <code>x</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Scorre la lista e incrementa <code>conta</code> ogni volta che trova <code>x</code>.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [5, 10, 15, 10, 20, 10]\nx = 10\n\nconta = 0\ni = 0\nwhile i < len(lista):\n    if lista[i] == x:\n        conta = conta + 1\n    i = i + 1\nprint(conta)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "massimi-crescenza-e-conteggi",
+          "number": "03",
+          "index": 3,
+          "title": "Massimi, crescenza e conteggi",
+          "titleHtml": "Massimi, crescenza e conteggi",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Esercizi su valore massimo, verifica di una lista crescente e conteggio condizionale.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "esercizio-9--il-valore-massimo",
+              "number": "3.1",
+              "title": "Esercizio 9 — Il valore massimo",
+              "titleHtml": "Esercizio 9 — Il valore massimo",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista di interi, calcola e stampa il valore massimo presente nella lista.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[3, 7, 2, 9, 5]</code></td>\n<td><code>9</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Senza usare <code>max()</code>. Parti dal primo elemento e aggiorna il massimo quando ne trovi uno più grande.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Parte dal primo elemento e aggiorna <code>massimo</code> quando ne trova uno più grande.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [3, 7, 2, 9, 5]\n\nmassimo = lista[0]\ni = 0\nwhile i < len(lista):\n    if lista[i] > massimo:\n        massimo = lista[i]\n    i = i + 1\nprint(massimo)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-10--la-lista-è-crescente",
+              "number": "3.2",
+              "title": "Esercizio 10 — La lista è crescente?",
+              "titleHtml": "Esercizio 10 — La lista è crescente?",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista di interi, stampa <code>la lista è crescente</code> se ogni elemento è <strong>maggiore o uguale</strong> al precedente, altrimenti stampa <code>la lista non è crescente</code>.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[1, 3, 5, 7]</code></td>\n<td><code>la lista è crescente</code></td>\n</tr>\n<tr>\n<td><code>[1, 3, 2, 7]</code></td>\n<td><code>la lista non è crescente</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Confronta ogni elemento <code>lista[i]</code> con il precedente <code>lista[i - 1]</code>: parti da <code>i = 1</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Confronta ogni elemento col precedente: <code>crescente</code> diventa <code>False</code> al primo calo.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [1, 3, 5, 7]\n\ncrescente = True\ni = 1\nwhile i < len(lista):\n    if lista[i] < lista[i - 1]:\n        crescente = False\n    i = i + 1\n\nif crescente == True:\n    print(\"la lista è crescente\")\nelse:\n    print(\"la lista non è crescente\")"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-11--conta-i-numeri-pari",
+              "number": "3.3",
+              "title": "Esercizio 11 — Conta i numeri pari",
+              "titleHtml": "Esercizio 11 — Conta i numeri pari",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista di interi, conta quanti valori pari contiene e stampa il risultato.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[1, 2, 3, 4, 5, 6]</code></td>\n<td><code>3</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Un numero è pari quando <code>lista[i] % 2 == 0</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Scorre la lista e incrementa <code>conta</code> per ogni elemento pari.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [1, 2, 3, 4, 5, 6]\n\nconta = 0\ni = 0\nwhile i < len(lista):\n    if lista[i] % 2 == 0:\n        conta = conta + 1\n    i = i + 1\nprint(conta)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
+      "preamble": [],
       "stats": {
-        "sections": 0,
-        "subsections": 0,
-        "details": 0,
-        "words": 14,
-        "readTime": 1
+        "sections": 3,
+        "subsections": 11,
+        "details": 11,
+        "words": 873,
+        "readTime": 5
       }
     },
     {
@@ -2891,6 +3438,34 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "esercizi-proposti",
+              "number": "6.4",
+              "title": "Esercizi proposti",
+              "titleHtml": "Esercizi proposti",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Otto esercizi di riepilogo",
+                  "titleHtml": "Otto esercizi di riepilogo",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<ol>\n<li>Data una lista di numeri, stampa solo quelli <strong>pari</strong> usando il <code>for each</code>.</li>\n<li>Data una lista di nomi, stampali numerati da <code>1</code> con <code>enumerate</code>.</li>\n<li>Trova la <strong>posizione</strong> del voto minimo con <code>enumerate</code>.</li>\n<li>Data una lista, crea una nuova lista con gli elementi in ordine <strong>decrescente</strong> usando <code>sorted</code>.</li>\n<li>Data una frase, stampa il numero di parole e la parola più lunga usando <code>split</code>, <code>len</code> e <code>max(key=len)</code>.</li>\n<li>Stampa una tabella con nome, voto e media formattata a due decimali con le f-string.</li>\n<li>Controlla se una stringa è palindroma usando <code>[::-1]</code>.</li>\n<li>Estrai da una lista gli elementi in posizione pari e quelli in posizione dispari con lo slicing.</li>\n</ol>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Consiglio",
+                      "labelHtml": "Consiglio",
+                      "tone": "quote",
+                      "html": "<p>Per ogni esercizio confronta la versione con gli strumenti di base e quella idiomatica: è il modo migliore per capire perché la seconda è preferibile.</p>"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -2898,10 +3473,10 @@
       "preamble": [],
       "stats": {
         "sections": 6,
-        "subsections": 19,
-        "details": 27,
-        "words": 3186,
-        "readTime": 18
+        "subsections": 20,
+        "details": 28,
+        "words": 3336,
+        "readTime": 19
       }
     },
     {
@@ -4259,8 +4834,36 @@
               ]
             },
             {
-              "id": "checklist-finale",
+              "id": "esercizi-proposti",
               "number": "6.3",
+              "title": "Esercizi proposti",
+              "titleHtml": "Esercizi proposti",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Otto esercizi di riepilogo",
+                  "titleHtml": "Otto esercizi di riepilogo",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<ol>\n<li>Scrivi <code>e_pari(n)</code> che restituisce <code>True</code> se <code>n</code> è pari.</li>\n<li>Scrivi <code>massimo(a, b, c)</code> che restituisce il maggiore tra tre numeri.</li>\n<li>Scrivi <code>conta_vocali(testo)</code> che restituisce quante vocali contiene una stringa.</li>\n<li>Scrivi <code>calcola_media(voti)</code> e usala su tre liste diverse.</li>\n<li>Scrivi <code>minimo_e_massimo(lista)</code> che restituisce <strong>due</strong> valori.</li>\n<li>Scrivi <code>saluta(nome, saluto=\"Ciao\")</code> e prova entrambe le forme di chiamata.</li>\n<li>Scrivi <code>trova_indice(lista, cercato)</code> che restituisce la posizione oppure <code>None</code>.</li>\n<li>Aggiungi le annotazioni di tipo a tutte le funzioni degli esercizi precedenti.</li>\n</ol>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Consiglio",
+                      "labelHtml": "Consiglio",
+                      "tone": "quote",
+                      "html": "<p>Per ogni funzione scrivete prima <strong>input</strong>, <strong>output</strong> e <strong>nome</strong>, poi il corpo. Se non sapete scrivere l'output, il problema non è ancora chiaro.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "checklist-finale",
+              "number": "6.4",
               "title": "Checklist finale",
               "titleHtml": "Checklist finale",
               "blocks": [
@@ -4292,9 +4895,9 @@
       "preamble": [],
       "stats": {
         "sections": 6,
-        "subsections": 20,
-        "details": 31,
-        "words": 2306,
+        "subsections": 21,
+        "details": 32,
+        "words": 2423,
         "readTime": 13
       }
     },
@@ -5771,15 +6374,729 @@
               ]
             }
           ]
+        },
+        {
+          "id": "esercizi",
+          "number": "07",
+          "index": 7,
+          "title": "Esercizi",
+          "titleHtml": "Esercizi",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Una raccolta di esercizi per consolidare liste, cicli, condizioni e accumuli. Le consegne evitano apposta scorciatoie come <code>sum()</code>, <code>max()</code>, <code>.count()</code>, <code>.index()</code> e l'operatore <code>in</code>: l'obiettivo è costruire la logica passo dopo passo.</p>"
+            },
+            {
+              "type": "callout",
+              "label": "Regole di sintassi",
+              "labelHtml": "Regole di sintassi",
+              "tone": "quote",
+              "html": "<p>Scrivi <code>i = i + 1</code> invece di <code>i += 1</code>; usa solo cicli <code>for i in range(...)</code> o <code>while</code>; accedi agli elementi della lista tramite indice <code>lista[i]</code>.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "categoria-1--facile",
+              "number": "7.1",
+              "title": "Categoria 1 — Facile",
+              "titleHtml": "Categoria 1 — Facile",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 1 — Stampa base con il for",
+                  "titleHtml": "Esercizio 1 — Stampa base con il for",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista, stampa ogni numero su una riga diversa usando un ciclo <code>for</code> con <code>range</code>.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[2, 4, 6, 8, 10]</code></td>\n<td><code>2</code>, <code>4</code>, <code>6</code>, <code>8</code>, <code>10</code> (uno per riga)</td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Usa <code>range(len(lista))</code> e accedi con l'indice <code>lista[i]</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [2, 4, 6, 8, 10]\n\nfor i in range(len(lista)):\n    print(lista[i])"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 2 — Stampa base con il while",
+                  "titleHtml": "Esercizio 2 — Stampa base con il while",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Fai la stessa cosa dell'esercizio 1, ma usa un ciclo <code>while</code>.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[2, 4, 6, 8, 10]</code></td>\n<td><code>2</code>, <code>4</code>, <code>6</code>, <code>8</code>, <code>10</code> (uno per riga)</td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Non dimenticare <code>i = i + 1</code>, altrimenti il ciclo non termina mai.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [2, 4, 6, 8, 10]\n\ni = 0\nwhile i < len(lista):\n    print(lista[i])\n    i = i + 1"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 3 — Solo i numeri positivi",
+                  "titleHtml": "Esercizio 3 — Solo i numeri positivi",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista con numeri positivi e negativi, stampa solo i numeri maggiori di zero.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[5, -2, 8, -1, 3]</code></td>\n<td><code>5</code>, <code>8</code>, <code>3</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Un numero è positivo quando <code>lista[i] > 0</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [5, -2, 8, -1, 3]\n\nfor i in range(len(lista)):\n    if lista[i] > 0:\n        print(lista[i])"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 4 — Posizioni pari",
+                  "titleHtml": "Esercizio 4 — Posizioni pari",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Stampa solo gli elementi che si trovano in una posizione (indice) pari: 0, 2, 4, ...</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[10, 20, 30, 40, 50]</code></td>\n<td><code>10</code>, <code>30</code>, <code>50</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>L'indice è pari quando <code>i % 2 == 0</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [10, 20, 30, 40, 50]\n\nfor i in range(len(lista)):\n    if i % 2 == 0:\n        print(lista[i])"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 5 — Conto alla rovescia",
+                  "titleHtml": "Esercizio 5 — Conto alla rovescia",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Stampa gli elementi al contrario, dall'ultimo al primo, usando un <code>while</code>.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[1, 2, 3, 4, 5]</code></td>\n<td><code>5</code>, <code>4</code>, <code>3</code>, <code>2</code>, <code>1</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>L'ultimo indice è <code>len(lista) - 1</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [1, 2, 3, 4, 5]\n\ni = len(lista) - 1\nwhile i >= 0:\n    print(lista[i])\n    i = i - 1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "categoria-2--media",
+              "number": "7.2",
+              "title": "Categoria 2 — Media",
+              "titleHtml": "Categoria 2 — Media",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 6 — La somma",
+                  "titleHtml": "Esercizio 6 — La somma",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista di numeri, calcola e stampa la somma di tutti gli elementi.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[10, 20, 30]</code></td>\n<td><code>60</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Senza usare <code>sum()</code>. Accumula in una variabile creata prima del ciclo.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [10, 20, 30]\n\nsomma = 0\nfor i in range(len(lista)):\n    somma = somma + lista[i]\nprint(somma)"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 7 — Il contatore",
+                  "titleHtml": "Esercizio 7 — Il contatore",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Conta quante volte compare il numero <code>10</code> nella lista e stampa il risultato.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[5, 10, 15, 10, 20, 10]</code></td>\n<td><code>3</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Senza usare <code>.count()</code>. Incrementa un contatore quando l'elemento è <code>10</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [5, 10, 15, 10, 20, 10]\n\nconta = 0\nfor i in range(len(lista)):\n    if lista[i] == 10:\n        conta = conta + 1\nprint(conta)"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 8 — Il numero più grande",
+                  "titleHtml": "Esercizio 8 — Il numero più grande",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Trova e stampa il numero più grande presente nella lista.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[3, 7, 2, 9, 5]</code></td>\n<td><code>9</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Senza usare <code>max()</code>. Parti dal primo elemento e aggiorna il massimo quando ne trovi uno più grande.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [3, 7, 2, 9, 5]\n\nmassimo = lista[0]\nfor i in range(len(lista)):\n    if lista[i] > massimo:\n        massimo = lista[i]\nprint(massimo)"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 9 — Il doppio (nuova lista)",
+                  "titleHtml": "Esercizio 9 — Il doppio (nuova lista)",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Crea una nuova lista vuota e inserisci il doppio di ogni elemento della lista di partenza.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[1, 2, 3, 4]</code></td>\n<td><code>[2, 4, 6, 8]</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Usa <code>.append()</code> per aggiungere i valori alla nuova lista.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [1, 2, 3, 4]\nnuova_lista = []\n\nfor i in range(len(lista)):\n    nuova_lista.append(lista[i] * 2)\nprint(nuova_lista)"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 10 — Somma tra due liste",
+                  "titleHtml": "Esercizio 10 — Somma tra due liste",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Date due liste della stessa lunghezza, crea una terza lista con la somma, posizione per posizione.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[1, 2, 3]</code> e <code>[10, 20, 30]</code></td>\n<td><code>[11, 22, 33]</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Usa lo stesso indice <code>i</code> per leggere entrambe le liste.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista_A = [1, 2, 3]\nlista_B = [10, 20, 30]\nlista_somma = []\n\nfor i in range(len(lista_A)):\n    lista_somma.append(lista_A[i] + lista_B[i])\nprint(lista_somma)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "categoria-3--difficile",
+              "number": "7.3",
+              "title": "Categoria 3 — Difficile",
+              "titleHtml": "Categoria 3 — Difficile",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 11 — Sostituzione",
+                  "titleHtml": "Esercizio 11 — Sostituzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Se un elemento è negativo, trasformalo in <code>0</code>. Alla fine stampa la lista modificata.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[5, -2, 8, -1, 3]</code></td>\n<td><code>[5, 0, 8, 0, 3]</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Puoi modificare direttamente l'elemento: <code>lista[i] = 0</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [5, -2, 8, -1, 3]\n\nfor i in range(len(lista)):\n    if lista[i] < 0:\n        lista[i] = 0\nprint(lista)"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 12 — Ricerca con stop anticipato",
+                  "titleHtml": "Esercizio 12 — Ricerca con stop anticipato",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Controlla se il numero <code>15</code> è presente nella lista. Usa un <code>while</code> con una variabile booleana <code>trovato</code>: appena trovi il numero, il ciclo deve fermarsi.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[4, 8, 15, 16, 23, 42]</code></td>\n<td><code>Trovato: True</code></td>\n</tr>\n<tr>\n<td><code>[1, 2, 3]</code></td>\n<td><code>Trovato: False</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Senza usare <code>in</code>. Nella condizione del <code>while</code> combina due controlli con <code>and</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [4, 8, 15, 16, 23, 42]\ncercato = 15\n\ntrovato = False\ni = 0\nwhile i < len(lista) and trovato == False:\n    if lista[i] == cercato:\n        trovato = True\n    i = i + 1\n\nprint(\"Trovato:\", trovato)"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Appena <code>trovato</code> diventa <code>True</code>, la condizione <code>trovato == False</code> è falsa e il <code>while</code> si ferma: gli elementi successivi non vengono più controllati. È più efficiente di un <code>for</code>, che scorrerebbe tutta la lista anche dopo aver trovato il numero.</p>"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 13 — Trova la posizione",
+                  "titleHtml": "Esercizio 13 — Trova la posizione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Trova l'indice della prima occorrenza del numero <code>20</code>. Se non c'è, stampa <code>-1</code>.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[10, 30, 20, 50, 20]</code></td>\n<td><code>2</code></td>\n</tr>\n<tr>\n<td><code>[1, 2, 3]</code></td>\n<td><code>-1</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Senza usare <code>.index()</code>. Parti da <code>-1</code> e aggiornalo solo alla prima occorrenza.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [10, 30, 20, 50, 20]\ncercato = 20\n\nindice_trovato = -1\ni = 0\nwhile i < len(lista) and indice_trovato == -1:\n    if lista[i] == cercato:\n        indice_trovato = i\n    i = i + 1\n\nprint(indice_trovato)"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 14 — Verifica «tutti pari»",
+                  "titleHtml": "Esercizio 14 — Verifica «tutti pari»",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Verifica se tutti i numeri della lista sono pari. Se almeno uno è dispari, il risultato è falso.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[2, 4, 6, 8, 10]</code></td>\n<td><code>La lista contiene solo numeri pari</code></td>\n</tr>\n<tr>\n<td><code>[2, 4, 5]</code></td>\n<td><code>C'è almeno un numero dispari</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Parti da <code>tutti_pari = True</code> e portalo a <code>False</code> quando trovi un dispari.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [2, 4, 6, 8, 10]\n\ntutti_pari = True\nfor i in range(len(lista)):\n    if lista[i] % 2 != 0:  # se trovo un dispari...\n        tutti_pari = False\n\nif tutti_pari == True:\n    print(\"La lista contiene solo numeri pari\")\nelse:\n    print(\"C'è almeno un numero dispari\")"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 15 — Merge di due liste ordinate",
+                  "titleHtml": "Esercizio 15 — Merge di due liste ordinate",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Date due liste ordinate in modo crescente, crea una terza lista che le unisca mantenendo l'ordine. Ogni elemento può essere letto una sola volta.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[1, 3, 5]</code> e <code>[2, 4, 6]</code></td>\n<td><code>[1, 2, 3, 4, 5, 6]</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Usa due indici, uno per lista: a ogni passo copia il minore e avanza solo quell'indice.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista_A = [1, 3, 5]\nlista_B = [2, 4, 6]\nunita = []\n\ni = 0\nj = 0\nwhile i < len(lista_A) and j < len(lista_B):\n    if lista_A[i] <= lista_B[j]:\n        unita.append(lista_A[i])\n        i = i + 1\n    else:\n        unita.append(lista_B[j])\n        j = j + 1\nwhile i < len(lista_A):\n    unita.append(lista_A[i])\n    i = i + 1\nwhile j < len(lista_B):\n    unita.append(lista_B[j])\n    j = j + 1\nprint(unita)"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 16 — Ordinamento crescente/decrescente",
+                  "titleHtml": "Esercizio 16 — Ordinamento crescente/decrescente",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista, ordinala in modo crescente senza usare <code>.sort()</code>. Poi adatta il codice per l'ordine decrescente.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[5, 3, 8, 1, 9]</code></td>\n<td><code>[1, 3, 5, 8, 9]</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Confronta le coppie di elementi vicini e scambiali quando sono fuori ordine.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [5, 3, 8, 1, 9]\n\nfor i in range(len(lista)):\n    for j in range(len(lista) - 1):\n        if lista[j] > lista[j + 1]:\n            temp = lista[j]\n            lista[j] = lista[j + 1]\n            lista[j + 1] = temp\n\nprint(lista)   # [1, 3, 5, 8, 9]"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Per l'ordine decrescente basta invertire il confronto: <code>if lista[j] &#x3C; lista[j + 1]:</code>.</p>"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 17 — La lista è crescente?",
+                  "titleHtml": "Esercizio 17 — La lista è crescente?",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista, stampa se è interamente crescente oppure no. Consideriamo crescente una lista in cui ogni elemento è maggiore o uguale al precedente.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[1, 3, 5, 7]</code></td>\n<td><code>Crescente</code></td>\n</tr>\n<tr>\n<td><code>[1, 3, 2, 7]</code></td>\n<td><code>Non crescente</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Confronta ogni elemento con il precedente: se ne trovi uno più piccolo, la lista non è crescente.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [1, 3, 5, 7]\n\ncrescente = True\nfor i in range(1, len(lista)):\n    if lista[i] < lista[i - 1]:\n        crescente = False\n\nif crescente == True:\n    print(\"Crescente\")\nelse:\n    print(\"Non crescente\")"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 18 — Elementi in comune v1",
+                  "titleHtml": "Esercizio 18 — Elementi in comune v1",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Date due liste non ordinate, crea una terza lista con solo gli elementi presenti in entrambe.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[1, 2, 3, 4]</code> e <code>[3, 4, 5]</code></td>\n<td><code>[3, 4]</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Scorri la prima lista e, per ogni elemento, cerca se compare nella seconda con un secondo ciclo.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista_A = [1, 2, 3, 4]\nlista_B = [3, 4, 5]\ncomuni = []\n\nfor i in range(len(lista_A)):\n    for j in range(len(lista_B)):\n        if lista_A[i] == lista_B[j]:\n            comuni.append(lista_A[i])\n\nprint(comuni)"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 19 — Elementi in comune v2",
+                  "titleHtml": "Esercizio 19 — Elementi in comune v2",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Come l'esercizio 18, ma le due liste sono ordinate: ogni elemento può essere letto una sola volta. Come mai questo algoritmo è molto meglio del precedente?</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[1, 2, 3, 4]</code> e <code>[3, 4, 5, 6]</code></td>\n<td><code>[3, 4]</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Usa due indici: se gli elementi sono uguali li salvi e avanzi entrambi; se uno è più piccolo avanzi solo quello.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista_A = [1, 2, 3, 4]\nlista_B = [3, 4, 5, 6]\ncomuni = []\n\ni = 0\nj = 0\nwhile i < len(lista_A) and j < len(lista_B):\n    if lista_A[i] == lista_B[j]:\n        comuni.append(lista_A[i])\n        i = i + 1\n        j = j + 1\n    elif lista_A[i] < lista_B[j]:\n        i = i + 1\n    else:\n        j = j + 1\n\nprint(comuni)"
+                    }
+                  ]
+                },
+                {
+                  "type": "collapse",
+                  "title": "Esercizio 20 — Selection sort in una funzione",
+                  "titleHtml": "Esercizio 20 — Selection sort in una funzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Scrivi una funzione <code>ordina(lista)</code> che ordini una lista di interi in ordine crescente con il noto algoritmo <a href=\"https://it.wikipedia.org/wiki/Selection_sort\">selection sort</a>; a ogni passo cerca il minimo della parte non ordinata e lo scambia con il primo elemento di quella parte.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[5, 3, 8, 1, 9]</code></td>\n<td><code>[1, 3, 5, 8, 9]</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Consiglio",
+                      "labelHtml": "Consiglio",
+                      "tone": "quote",
+                      "html": "<p>Usa due cicli annidati: quello esterno fissa la posizione <code>i</code>, quello interno cerca l'indice del minimo tra <code>i</code> e la fine della lista.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "def ordina(lista):\n    for i in range(len(lista)):\n        indice_minimo = i\n        for j in range(i + 1, len(lista)):\n            if lista[j] < lista[indice_minimo]:\n                indice_minimo = j\n        temp = lista[i]\n        lista[i] = lista[indice_minimo]\n        lista[indice_minimo] = temp\n\nnumeri = [5, 3, 8, 1, 9]\nordina(numeri)\nprint(numeri)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "preamble": [],
       "stats": {
-        "sections": 6,
-        "subsections": 15,
-        "details": 22,
-        "words": 2599,
-        "readTime": 14
+        "sections": 7,
+        "subsections": 18,
+        "details": 42,
+        "words": 3659,
+        "readTime": 20
       }
     },
     {
@@ -5788,21 +7105,1048 @@
       "track": "seconde",
       "title": "Esercizi Python",
       "order": 2,
-      "summary": "Esercizi su liste e stringhe: scansione, ricerca e costruzione.",
-      "hasSections": false,
-      "sections": [],
-      "preamble": [
+      "summary": "Esercizi introduttivi e completi su liste e stringhe: scansione, ricerca e costruzione, con testo e soluzione.",
+      "hasSections": true,
+      "sections": [
         {
-          "type": "prose",
-          "html": "<p>Gli esercizi di questo modulo saranno pubblicati in questa pagina in un secondo momento.</p>"
+          "id": "esercizi-introduttivi",
+          "number": "01",
+          "index": 1,
+          "title": "Esercizi introduttivi",
+          "titleHtml": "Esercizi introduttivi",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Esercizi su liste e stringhe per allenare scansione, ricerca, conteggio, filtri e confronti. Le soluzioni usano solo cicli, indici, condizioni e liste: niente <code>in</code>, <code>.index()</code>, <code>.count()</code> o <code>set</code>.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "esercizio-1--massimo-e-minimo",
+              "number": "1.1",
+              "title": "Esercizio 1 — Massimo e minimo",
+              "titleHtml": "Esercizio 1 — Massimo e minimo",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista di interi, trova e stampa il valore <strong>massimo</strong> e il valore <strong>minimo</strong>.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[4, 2, 9, 1, 7]</code></td>\n<td><code>massimo = 9</code>, <code>minimo = 1</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Pattern",
+                      "labelHtml": "Pattern",
+                      "tone": "quote",
+                      "html": "<p>Scansione con un miglior candidato: parti dal primo elemento e aggiorna massimo e minimo a ogni passo.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Si parte dal primo elemento come candidato e si scorre la lista una sola volta.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [4, 2, 9, 1, 7]\n\nmassimo = lista[0]\nminimo = lista[0]\nfor i in range(len(lista)):\n    if lista[i] > massimo:\n        massimo = lista[i]\n    if lista[i] < minimo:\n        minimo = lista[i]\n\nprint(\"massimo =\", massimo)\nprint(\"minimo =\", minimo)"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Inizializzare con <code>lista[0]</code> (e non con <code>0</code>) è essenziale: così funziona anche con liste di soli numeri negativi.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-2--ricerca-lineare",
+              "number": "1.2",
+              "title": "Esercizio 2 — Ricerca lineare",
+              "titleHtml": "Esercizio 2 — Ricerca lineare",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista di interi e un valore <code>cercato</code>, trova l'indice della <strong>prima occorrenza</strong>. Se non c'è, l'indice vale <code>-1</code>.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[4, 2, 9, 1]</code>, <code>9</code></td>\n<td><code>indice = 2</code></td>\n</tr>\n<tr>\n<td><code>[4, 2, 9, 1]</code>, <code>7</code></td>\n<td><code>indice = -1</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Pattern",
+                      "labelHtml": "Pattern",
+                      "tone": "quote",
+                      "html": "<p>Scansione + condizione + terminazione anticipata: appena trovato, il ciclo si ferma.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Appena trovato l'elemento, <code>break</code> ferma il ciclo.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [4, 2, 9, 1]\ncercato = 9\n\nindice = -1\nfor i in range(len(lista)):\n    if lista[i] == cercato:\n        indice = i\n        break\n\nprint(\"indice =\", indice)"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Senza usare <code>.index()</code> né l'operatore <code>in</code>. Il <code>break</code> esce dal ciclo alla prima occorrenza trovata.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-3--somma-e-media",
+              "number": "1.3",
+              "title": "Esercizio 3 — Somma e media",
+              "titleHtml": "Esercizio 3 — Somma e media",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista di numeri, calcola e stampa la <strong>somma</strong> e la <strong>media</strong> degli elementi.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[2, 4, 6]</code></td>\n<td><code>somma = 12</code>, <code>media = 4.0</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Pattern",
+                      "labelHtml": "Pattern",
+                      "tone": "quote",
+                      "html": "<p>Accumulatore + conteggio: crea le variabili <strong>prima</strong> del ciclo e aggiornale dentro.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><code>somma</code> accumula i valori, la media si calcola alla fine dividendo per <code>len(lista)</code>.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [2, 4, 6]\n\nsomma = 0\nfor i in range(len(lista)):\n    somma = somma + lista[i]\n\nmedia = somma / len(lista)\nprint(\"somma =\", somma)\nprint(\"media =\", media)"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>L'operatore <code>/</code> restituisce sempre un numero con la virgola: <code>12 / 3</code> vale <code>4.0</code>. Per la media intera si usa <code>//</code>.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-4--contare-con-una-condizione",
+              "number": "1.4",
+              "title": "Esercizio 4 — Contare con una condizione",
+              "titleHtml": "Esercizio 4 — Contare con una condizione",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista di interi, conta quanti valori <strong>pari</strong> contiene e stampa il risultato.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[1, 4, 7, 8, 10]</code></td>\n<td><code>pari = 3</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Pattern",
+                      "labelHtml": "Pattern",
+                      "tone": "quote",
+                      "html": "<p>Conteggio condizionale: incrementa il contatore <strong>solo</strong> quando la condizione è vera.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Si scorre la lista e si incrementa <code>conta</code> per ogni elemento pari.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [1, 4, 7, 8, 10]\n\nconta = 0\nfor i in range(len(lista)):\n    if lista[i] % 2 == 0:\n        conta = conta + 1\n\nprint(\"pari =\", conta)"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Un numero è pari quando <code>lista[i] % 2 == 0</code>. La condizione può diventare <code>> 0</code>, <code>> soglia</code>, ecc.: cambia solo l'<code>if</code>.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-5--invertire-una-lista",
+              "number": "1.5",
+              "title": "Esercizio 5 — Invertire una lista",
+              "titleHtml": "Esercizio 5 — Invertire una lista",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista, costruisci una <strong>nuova lista</strong> con gli elementi in ordine inverso. Poi, in una variante, inverti la lista <strong>sul posto</strong> con due puntatori.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[1, 2, 3, 4]</code></td>\n<td><code>[4, 3, 2, 1]</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Pattern",
+                      "labelHtml": "Pattern",
+                      "tone": "quote",
+                      "html": "<p>Aritmetica sugli indici: parti dall'ultimo e scendi fino a <code>0</code>. La variante usa due puntatori e lo scambio.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione 1/2 — nuova lista</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Si scorre la lista a ritroso e si aggiunge ogni elemento alla nuova lista.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [1, 2, 3, 4]\n\ninvertita = []\nfor i in range(len(lista) - 1, -1, -1):\n    invertita.append(lista[i])\n\nprint(invertita)"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>L'ultimo indice è <code>len(lista) - 1</code>. La condizione <code>i >= 0</code> (non <code>i > 0</code>) serve a includere anche il primo elemento.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione 2/2 — sul posto</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Due puntatori partono dagli estremi, si scambiano gli elementi e si avvicinano.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [1, 2, 3, 4]\n\nfor sinistra in range(len(lista) // 2):\n    destra = len(lista) - 1 - sinistra\n    temp = lista[sinistra]\n    lista[sinistra] = lista[destra]\n    lista[destra] = temp\n\nprint(lista)"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Lo scambio usa una variabile temporanea <code>temp</code>. Il ciclo si ferma quando i due puntatori si incontrano (<code>sinistra &#x3C; destra</code>).</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-6--una-stringa-è-palindroma",
+              "number": "1.6",
+              "title": "Esercizio 6 — Una stringa è palindroma?",
+              "titleHtml": "Esercizio 6 — Una stringa è palindroma?",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una stringa, stabilisci se si legge uguale nei due versi (palindroma).</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>\"radar\"</code></td>\n<td><code>palindromo</code></td>\n</tr>\n<tr>\n<td><code>\"hello\"</code></td>\n<td><code>non palindromo</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Pattern",
+                      "labelHtml": "Pattern",
+                      "tone": "quote",
+                      "html": "<p>Confronti simmetrici con due puntatori: <code>parola[sinistra]</code> e <code>parola[destra]</code> si avvicinano.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Si confrontano i caratteri simmetrici finché i due puntatori non si incontrano.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "parola = \"radar\"\n\npalindromo = True\nfor sinistra in range(len(parola) // 2):\n    destra = len(parola) - 1 - sinistra\n    if parola[sinistra] != parola[destra]:\n        palindromo = False\n\nif palindromo == True:\n    print(\"palindromo\")\nelse:\n    print(\"non palindromo\")"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Su una stringa l'accesso è <code>parola[i]</code>, esattamente come per una lista. Basta un confronto diverso per dire che <strong>non</strong> è palindroma.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-7--filtrare-una-lista-e-una-stringa",
+              "number": "1.7",
+              "title": "Esercizio 7 — Filtrare una lista (e una stringa)",
+              "titleHtml": "Esercizio 7 — Filtrare una lista (e una stringa)",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista, costruisci una <strong>nuova lista</strong> con i soli elementi che soddisfano una condizione (qui: i pari). In una variante, la stessa idea su una stringa: togli gli spazi.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[1, 4, 7, 8, 10]</code></td>\n<td><code>[4, 8, 10]</code></td>\n</tr>\n<tr>\n<td><code>\"ab c\"</code></td>\n<td><code>\"abc\"</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Pattern",
+                      "labelHtml": "Pattern",
+                      "tone": "quote",
+                      "html": "<p>Copia condizionale: si scorre l'ingresso e si fa <code>append</code> <strong>solo</strong> quando la condizione vale.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione 1/2 — lista</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Si aggiungono i pari a una nuova lista, scartando tutti gli altri.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [1, 4, 7, 8, 10]\n\nfiltrata = []\nfor i in range(len(lista)):\n    if lista[i] % 2 == 0:\n        filtrata.append(lista[i])\n\nprint(filtrata)"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p><code>append</code> aggiunge in fondo alla nuova lista: l'ordine degli elementi non cambia, si saltano solo quelli che non ci interessano.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione 2/2 — stringa</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Si tiene un carattere solo se <strong>non</strong> è uno spazio.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "frase = \"ab c\"\n\nsenza_spazi = \"\"\nfor i in range(len(frase)):\n    if frase[i] != \" \":\n        senza_spazi = senza_spazi + frase[i]\n\nprint(senza_spazi)"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>La stringa di output parte vuota (<code>\"\"</code>) e cresce con <code>+</code>. L'<code>if</code> tiene i caratteri utili e scarta gli spazi.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-8--due-stringhe-sono-anagrammi",
+              "number": "1.8",
+              "title": "Esercizio 8 — Due stringhe sono anagrammi?",
+              "titleHtml": "Esercizio 8 — Due stringhe sono anagrammi?",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Date due stringhe, stabilisci se contengono gli <strong>stessi caratteri</strong> con le <strong>stesse quantità</strong>.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>\"roma\"</code>, <code>\"amor\"</code></td>\n<td><code>anagrammi</code></td>\n</tr>\n<tr>\n<td><code>\"ciao\"</code>, <code>\"cane\"</code></td>\n<td><code>non anagrammi</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Pattern",
+                      "labelHtml": "Pattern",
+                      "tone": "quote",
+                      "html": "<p>Conteggio delle frequenze con cicli annidati: per ogni lettera si contano le occorrenze in <strong>entrambe</strong> le stringhe.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Per ogni lettera della prima stringa si conta quante volte compare in ciascuna delle due.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "parola_A = \"roma\"\nparola_B = \"amor\"\n\nanagrammi = True\nif len(parola_A) != len(parola_B):\n    anagrammi = False\n\nfor i in range(len(parola_A)):\n    conta_A = 0\n    conta_B = 0\n    for j in range(len(parola_A)):\n        if parola_A[j] == parola_A[i]:\n            conta_A = conta_A + 1\n    for j in range(len(parola_B)):\n        if parola_B[j] == parola_A[i]:\n            conta_B = conta_B + 1\n    if conta_A != conta_B:\n        anagrammi = False\n\nif anagrammi == True:\n    print(\"anagrammi\")\nelse:\n    print(\"non anagrammi\")"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Suggerimento",
+                      "labelHtml": "Suggerimento",
+                      "tone": "quote",
+                      "html": "<p>Se sono anagrammi, ogni lettera deve comparire lo stesso numero di volte nelle due stringhe; il controllo di lunghezza esclude subito i casi impossibili.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-9--la-lista-è-ordinata",
+              "number": "1.9",
+              "title": "Esercizio 9 — La lista è ordinata?",
+              "titleHtml": "Esercizio 9 — La lista è ordinata?",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista, stabilisci se è <strong>ordinata</strong> in modo crescente (ogni elemento maggiore o uguale al precedente).</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[1, 3, 5, 7]</code></td>\n<td><code>ordinata</code></td>\n</tr>\n<tr>\n<td><code>[1, 3, 2, 7]</code></td>\n<td><code>non ordinata</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Pattern",
+                      "labelHtml": "Pattern",
+                      "tone": "quote",
+                      "html": "<p>Confronti adiacenti: si guarda la coppia <code>lista[i]</code> / <code>lista[i - 1]</code> e si segnala la prima violazione.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Si parte da <code>i = 1</code> e si confronta ogni elemento con quello precedente.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [1, 3, 5, 7]\n\nordinata = True\nfor i in range(1, len(lista)):\n    if lista[i] < lista[i - 1]:\n        ordinata = False\n\nif ordinata == True:\n    print(\"ordinata\")\nelse:\n    print(\"non ordinata\")"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Si parte da <code>i = 1</code> perché il primo elemento non ha un precedente. <code>lista[i - 1]</code> è l'elemento appena prima di <code>lista[i]</code>.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esercizio-10--rimuovere-i-duplicati",
+              "number": "1.10",
+              "title": "Esercizio 10 — Rimuovere i duplicati",
+              "titleHtml": "Esercizio 10 — Rimuovere i duplicati",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Testo e soluzione",
+                  "titleHtml": "Testo e soluzione",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Data una lista, costruisci una <strong>nuova lista senza duplicati</strong>, mantenendo l'ordine di prima comparsa. Più avanti lo stesso problema si potrà risolvere con gli <strong>insiemi</strong> (<code>set</code>).</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[3, 1, 3, 2]</code></td>\n<td><code>[3, 1, 2]</code></td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Pattern",
+                      "labelHtml": "Pattern",
+                      "tone": "quote",
+                      "html": "<p>Controllo di appartenenza + costruzione del risultato: prima di aggiungere, verifica che l'elemento <strong>non</strong> ci sia già.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Soluzione</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Per ogni elemento si cerca se è già nella lista risultato; se non c'è, lo si aggiunge.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "lista = [3, 1, 3, 2]\n\nsenza_duplicati = []\nfor i in range(len(lista)):\n    trovato = False\n    for j in range(len(senza_duplicati)):\n        if senza_duplicati[j] == lista[i]:\n            trovato = True\n    if trovato == False:\n        senza_duplicati.append(lista[i])\n\nprint(senza_duplicati)"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Senza usare <code>in</code> né <code>set</code>. Il ciclo interno è una ricerca lineare nella lista che stiamo costruendo; <code>trovato</code> ci dice se l'elemento è già presente.</p>"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "raggruppamento-anagrammi",
+          "number": "02",
+          "index": 2,
+          "title": "Raggruppamento anagrammi",
+          "titleHtml": "Raggruppamento anagrammi",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Un programma completo per raggruppare parole che sono anagrammi tra loro, senza usare dizionari né insiemi.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "testo-e-vincoli",
+              "number": "2.1",
+              "title": "Testo e vincoli",
+              "titleHtml": "Testo e vincoli",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<p>Data una lista di parole, scrivi una funzione <code>raggruppa_anagrammi(parole)</code> che raggruppa in sotto-liste le parole che sono anagrammi tra loro.</p>"
+                },
+                {
+                  "type": "callout",
+                  "label": "Vincolo",
+                  "labelHtml": "Vincolo",
+                  "tone": "quote",
+                  "html": "<p>Non puoi usare <code>dict</code> né <code>set</code>: risolvi con liste parallele o sotto-liste.</p>"
+                },
+                {
+                  "type": "table",
+                  "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Input</th>\n<th>Output</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>[\"roma\", \"amor\", \"casa\", \"saca\", \"ramo\", \"pino\"]</code></td>\n<td><code>[[\"roma\", \"amor\", \"ramo\"], [\"casa\", \"saca\"], [\"pino\"]]</code></td>\n</tr>\n</tbody>\n</table></div>"
+                },
+                {
+                  "type": "callout",
+                  "label": "Nota",
+                  "labelHtml": "Nota",
+                  "tone": "quote",
+                  "html": "<p>Due parole sono anagrammi se contengono le stesse lettere con le stesse quantità. Confronta ogni parola con il primo elemento di ogni gruppo già creato.</p>"
+                }
+              ]
+            },
+            {
+              "id": "la-funzione-sono_anagrammi",
+              "number": "2.2",
+              "title": "La funzione sono_anagrammi",
+              "titleHtml": "La funzione <code>sono_anagrammi</code>",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Confrontare le frequenze delle lettere",
+                  "titleHtml": "Confrontare le frequenze delle lettere",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Confrontiamo il numero di occorrenze di ogni lettera: se per ogni lettera i conteggi sono uguali, le due parole sono anagrammi.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Il primo controllo sulle lunghezze scarta subito le coppie che non possono esserlo. Poi, per ogni lettera di <code>parola_A</code>, contiamo quante volte compare in <code>parola_A</code> e in <code>parola_B</code>.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "def sono_anagrammi(parola_A, parola_B):\n    if len(parola_A) != len(parola_B):\n        return False\n    for i in range(len(parola_A)):\n        conta_A = 0\n        conta_B = 0\n        for j in range(len(parola_A)):\n            if parola_A[j] == parola_A[i]:\n                conta_A = conta_A + 1\n        for j in range(len(parola_B)):\n            if parola_B[j] == parola_A[i]:\n                conta_B = conta_B + 1\n        if conta_A != conta_B:\n            return False\n    return True"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "la-funzione-raggruppa_anagrammi",
+              "number": "2.3",
+              "title": "La funzione raggruppa_anagrammi",
+              "titleHtml": "La funzione <code>raggruppa_anagrammi</code>",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Costruire i gruppi con una ricerca",
+                  "titleHtml": "Costruire i gruppi con una ricerca",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Ogni parola viene confrontata con il <strong>primo</strong> elemento di ogni gruppo: se è un anagramma entra nel gruppo, altrimenti (se nessun gruppo va bene) ne crea uno nuovo.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><code>gruppi</code> è una lista di sotto-liste. Il flag <code>trovato</code> evita di creare un nuovo gruppo quando la parola è già stata sistemata.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "def raggruppa_anagrammi(parole):\n    gruppi = []                       # lista di sotto-liste\n    for i in range(len(parole)):\n        trovato = False\n        j = 0\n        while j < len(gruppi) and trovato == False:\n            if sono_anagrammi(parole[i], gruppi[j][0]):\n                gruppi[j].append(parole[i])\n                trovato = True\n            j = j + 1\n        if trovato == False:\n            gruppi.append([parole[i]])\n    return gruppi"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "codice-completo",
+              "number": "2.4",
+              "title": "Codice completo",
+              "titleHtml": "Codice completo",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Programma completo",
+                  "titleHtml": "Programma completo",
+                  "variant": "boxed",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "def sono_anagrammi(parola_A, parola_B):\n    if len(parola_A) != len(parola_B):\n        return False\n    for i in range(len(parola_A)):\n        conta_A = 0\n        conta_B = 0\n        for j in range(len(parola_A)):\n            if parola_A[j] == parola_A[i]:\n                conta_A = conta_A + 1\n        for j in range(len(parola_B)):\n            if parola_B[j] == parola_A[i]:\n                conta_B = conta_B + 1\n        if conta_A != conta_B:\n            return False\n    return True\n\n\ndef raggruppa_anagrammi(parole):\n    gruppi = []                       # lista di sotto-liste\n    for i in range(len(parole)):\n        trovato = False\n        j = 0\n        while j < len(gruppi) and trovato == False:\n            if sono_anagrammi(parole[i], gruppi[j][0]):\n                gruppi[j].append(parole[i])\n                trovato = True\n            j = j + 1\n        if trovato == False:\n            gruppi.append([parole[i]])\n    return gruppi\n\n\nlista_parole = [\"roma\", \"amor\", \"casa\", \"saca\", \"ramo\", \"pino\"]\nprint(raggruppa_anagrammi(lista_parole))\n# [['roma', 'amor', 'ramo'], ['casa', 'saca'], ['pino']]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "battaglia-navale",
+          "number": "03",
+          "index": 3,
+          "title": "Battaglia navale",
+          "titleHtml": "Battaglia navale",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Crea un programma che simuli una semplice battaglia navale su una griglia 5×5.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "regole-e-comportamento",
+              "number": "3.1",
+              "title": "Regole e comportamento",
+              "titleHtml": "Regole e comportamento",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>All'inizio chiede un numero <code>n</code>: quante navi piazzare.</li>\n<li>Le <code>n</code> navi vengono messe in celle <strong>casuali</strong> della griglia.</li>\n<li>In un ciclo (finché l'utente non digita <code>q</code>) stampa la griglia: <code>?</code> celle non provate, <code>x</code> colpi a vuoto, <code>o</code> navi colpite.</li>\n<li>Chiede poi una coordinata <code>(x, y)</code>.</li>\n<li>Se colpisce una nave la rivela con <code>o</code>; se non becca nulla mette una <code>x</code>; se la cella era già stata colpita lo avvisa senza contare il colpo.</li>\n<li>Quando tutte le navi sono abbattute stampa la griglia finale (spazi vuoti dove non ci sono navi, <code>o</code> dove ci sono), un messaggio di vittoria e il numero di spari effettuati.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "numeri-casuali",
+              "number": "3.2",
+              "title": "Numeri casuali",
+              "titleHtml": "Numeri casuali",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Estrarre riga e colonna",
+                  "titleHtml": "Estrarre riga e colonna",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Per piazzare le navi in celle sempre diverse ci servono numeri casuali.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "import random\n\nr = random.randint(0, 4)   # riga casuale: 0, 1, 2, 3 o 4\nc = random.randint(0, 4)   # colonna casuale"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Consiglio",
+                      "labelHtml": "Consiglio",
+                      "tone": "quote",
+                      "html": "<p><code>random.randint(a, b)</code> restituisce un intero casuale tra <code>a</code> e <code>b</code>, <strong>estremi inclusi</strong>. Per una griglia 5×5 gli indici validi vanno da <code>0</code> a <code>4</code>.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "come-funziona-la-soluzione",
+              "number": "3.3",
+              "title": "Come funziona la soluzione",
+              "titleHtml": "Come funziona la soluzione",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Griglia, piazzamento, stampa e ciclo di gioco",
+                  "titleHtml": "Griglia, piazzamento, stampa e ciclo di gioco",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Due matrici.</strong> Servono <code>navi</code> (dove sono le navi) e <code>stato</code> (cosa è già successo in ogni cella: <code>0</code> non provata, <code>1</code> colpita a vuoto, <code>2</code> nave colpita). Ogni cella è una lista di liste: <code>navi[r][c]</code> è la cella alla riga <code>r</code>, colonna <code>c</code>.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "navi = []\nstato = []\nfor i in range(DIMENSIONE):\n    riga_navi = []\n    riga_stato = []\n    for j in range(DIMENSIONE):\n        riga_navi.append(0)\n        riga_stato.append(0)\n    navi.append(riga_navi)\n    stato.append(riga_stato)"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Piazzamento.</strong> Teniamo in <code>posizioni</code> le celle già occupate: se la cella estratta è già lì, la scartiamo e ne estraiamo un'altra. Il ciclo continua finché non abbiamo piazzato esattamente <code>n</code> navi.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "posizioni = []\npiazzate = 0\nwhile piazzate < n:\n    r = random.randint(0, DIMENSIONE - 1)\n    c = random.randint(0, DIMENSIONE - 1)\n    occupata = False\n    k = 0\n    while k < len(posizioni) and occupata == False:\n        if posizioni[k][0] == r and posizioni[k][1] == c:\n            occupata = True\n        k = k + 1\n    if occupata == False:\n        navi[r][c] = 1\n        posizioni.append([r, c])\n        piazzate = piazzate + 1"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Stampa.</strong> <code>stampa_griglia</code> mostra <code>?</code>, <code>x</code> o <code>o</code> in base a <code>stato</code>; <code>stampa_finale</code> mostra solo le navi rimaste.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "def stampa_griglia():\n    for i in range(DIMENSIONE):\n        riga = \"\"\n        for j in range(DIMENSIONE):\n            if stato[i][j] == 0:\n                riga = riga + \"? \"\n            elif stato[i][j] == 1:\n                riga = riga + \"x \"\n            else:\n                riga = riga + \"o \"\n        print(riga)\n    print()\n\n\ndef stampa_finale():\n    for i in range(DIMENSIONE):\n        riga = \"\"\n        for j in range(DIMENSIONE):\n            if navi[i][j] == 1:\n                riga = riga + \"o \"\n            else:\n                riga = riga + \"  \"\n        print(riga)"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Ciclo di gioco e vittoria.</strong> Il ciclo <code>while in_corso == True</code> va avanti finché non si vince oppure l'utente digita <code>q</code>. Coordinate fuori dalla griglia e celle già provate vengono rifiutate senza contare lo sparo. Il numero di spari aumenta solo quando la cella non era ancora stata provata. Quando <code>navi_rimaste</code> arriva a <code>0</code> si stampa la griglia finale e si mette <code>in_corso = False</code>.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "navi_rimaste = n\nspari = 0\nin_corso = True\n\nprint(\"Battaglia navale! Digita 'q' per uscire.\")\nwhile in_corso == True:\n    stampa_griglia()\n    riga_input = input(\"Riga (0-4) o 'q': \")\n    if riga_input == \"q\":\n        in_corso = False\n    else:\n        colonna_input = input(\"Colonna (0-4): \")\n        r = int(riga_input)\n        c = int(colonna_input)\n        if r < 0 or r > 4 or c < 0 or c > 4:\n            print(\"Coordinate fuori dalla griglia!\")\n        elif stato[r][c] != 0:\n            print(\"Hai già colpito questa cella!\")\n        else:\n            spari = spari + 1\n            if navi[r][c] == 1:\n                stato[r][c] = 2\n                navi_rimaste = navi_rimaste - 1\n                print(\"Colpito! Nave abbattuta.\")\n            else:\n                stato[r][c] = 1\n                print(\"Mancato!\")\n            if navi_rimaste == 0:\n                print(\"VITTORIA! Spari effettuati:\", spari)\n                stampa_finale()\n                in_corso = False"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "codice-completo-1",
+              "number": "3.4",
+              "title": "Codice completo",
+              "titleHtml": "Codice completo",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Programma completo",
+                  "titleHtml": "Programma completo",
+                  "variant": "boxed",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "import random\n\nDIMENSIONE = 5\n\nn = int(input(\"Quante navi vuoi piazzare (1-25)? \"))\nwhile n < 1 or n > 25:\n    n = int(input(\"Numero non valido, riprova (1-25): \"))\n\n# navi[i][j] = 1 se c'è una nave\n# stato[i][j]: 0 = non provata, 1 = colpita a vuoto, 2 = nave colpita\nnavi = []\nstato = []\nfor i in range(DIMENSIONE):\n    riga_navi = []\n    riga_stato = []\n    for j in range(DIMENSIONE):\n        riga_navi.append(0)\n        riga_stato.append(0)\n    navi.append(riga_navi)\n    stato.append(riga_stato)\n\n# piazzamento casuale delle navi, senza sovrapposizioni\nposizioni = []\npiazzate = 0\nwhile piazzate < n:\n    r = random.randint(0, DIMENSIONE - 1)\n    c = random.randint(0, DIMENSIONE - 1)\n    occupata = False\n    k = 0\n    while k < len(posizioni) and occupata == False:\n        if posizioni[k][0] == r and posizioni[k][1] == c:\n            occupata = True\n        k = k + 1\n    if occupata == False:\n        navi[r][c] = 1\n        posizioni.append([r, c])\n        piazzate = piazzate + 1\n\n\ndef stampa_griglia():\n    for i in range(DIMENSIONE):\n        riga = \"\"\n        for j in range(DIMENSIONE):\n            if stato[i][j] == 0:\n                riga = riga + \"? \"\n            elif stato[i][j] == 1:\n                riga = riga + \"x \"\n            else:\n                riga = riga + \"o \"\n        print(riga)\n    print()\n\n\ndef stampa_finale():\n    for i in range(DIMENSIONE):\n        riga = \"\"\n        for j in range(DIMENSIONE):\n            if navi[i][j] == 1:\n                riga = riga + \"o \"\n            else:\n                riga = riga + \"  \"\n        print(riga)\n\n\nnavi_rimaste = n\nspari = 0\nin_corso = True\n\nprint(\"Battaglia navale! Digita 'q' per uscire.\")\nwhile in_corso == True:\n    stampa_griglia()\n    riga_input = input(\"Riga (0-4) o 'q': \")\n    if riga_input == \"q\":\n        in_corso = False\n    else:\n        colonna_input = input(\"Colonna (0-4): \")\n        r = int(riga_input)\n        c = int(colonna_input)\n        if r < 0 or r > 4 or c < 0 or c > 4:\n            print(\"Coordinate fuori dalla griglia!\")\n        elif stato[r][c] != 0:\n            print(\"Hai già colpito questa cella!\")\n        else:\n            spari = spari + 1\n            if navi[r][c] == 1:\n                stato[r][c] = 2\n                navi_rimaste = navi_rimaste - 1\n                print(\"Colpito! Nave abbattuta.\")\n            else:\n                stato[r][c] = 1\n                print(\"Mancato!\")\n            if navi_rimaste == 0:\n                print(\"VITTORIA! Spari effettuati:\", spari)\n                stampa_finale()\n                in_corso = False"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ascii-art",
+          "number": "04",
+          "index": 4,
+          "title": "ASCII art",
+          "titleHtml": "ASCII art",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Crea un'applicazione Python che, partendo da un file <code>image.ppm</code>, generi un'<strong>ASCII art</strong> e la salvi in un file <code>image.txt</code>.</p>"
+            },
+            {
+              "type": "prose",
+              "html": "<ul>\n<li>Il file <code>image.ppm</code> si trova nella <strong>stessa cartella</strong> del file <code>.py</code>: basta indicarne il nome, senza percorso.</li>\n<li>Ogni pixel dell'immagine diventa un carattere, scelto in base a quanto è chiaro.</li>\n<li>Il risultato si scrive su un file di testo, una riga per ogni riga dell'immagine.</li>\n</ul>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "il-formato-ppm-p3",
+              "number": "4.1",
+              "title": "Il formato PPM (P3)",
+              "titleHtml": "Il formato PPM (P3)",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Intestazione e pixel in testo",
+                  "titleHtml": "Intestazione e pixel in testo",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Il formato <strong>P3</strong> è un'immagine scritta in <strong>testo semplice</strong>. Il file inizia con un'intestazione:</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<ul>\n<li><code>P3</code> — numero magico che identifica il formato</li>\n<li><code>larghezza altezza</code> — dimensioni in pixel</li>\n<li><code>max</code> — valore massimo di un canale (di solito <code>255</code>)</li>\n<li>poi <strong>tutti i pixel</strong> in fila, <code>R G B</code> per ciascuno, con valori da <code>0</code> a <code>max</code></li>\n</ul>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "text",
+                      "code": "P3\n2 2\n255\n255 0 0   0 255 0\n0 0 255   255 255 255"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>I numeri possono essere separati da spazi o da a capo: leggendo tutto il file e facendo <code>.split()</code> si ottiene direttamente la lista di tutti i valori.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "leggere-e-scrivere-file",
+              "number": "4.2",
+              "title": "Leggere e scrivere file",
+              "titleHtml": "Leggere e scrivere file",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Aprire un file in lettura e scrittura",
+                  "titleHtml": "Aprire un file in lettura e scrittura",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Si apre un file con <code>open(nome, modo)</code>:</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<ul>\n<li><code>\"r\"</code> = lettura (<em>read</em>)</li>\n<li><code>\"w\"</code> = scrittura (<em>write</em>), che <strong>cancella</strong> il contenuto precedente</li>\n</ul>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "# leggere tutto il file come un'unica stringa\ncontenuto = \"\"\nwith open(\"image.ppm\", \"r\") as f:\n    contenuto = f.read()\n\n# scrivere una stringa su un file\nstringa_da_scrivere = \"hello!\"\nwith open(\"image.txt\", \"w\") as f:\n    f.write(stringa_da_scrivere)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "la-luminanza",
+              "number": "4.3",
+              "title": "La luminanza",
+              "titleHtml": "La luminanza",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Dai tre canali a un solo valore",
+                  "titleHtml": "Dai tre canali a un solo valore",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>La luminosità percepita di un colore non è la media di <code>R</code>, <code>G</code> e <code>B</code>: l'occhio è molto più sensibile al <strong>verde</strong> e poco al <strong>blu</strong>. La formula, da applicare ai canali <strong>normalizzati</strong> tra <code>0</code> e <code>1</code> (cioè <code>R / max</code>, ecc.), è:</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "text",
+                      "code": "Y = 0.2126 * R + 0.7152 * G + 0.0722 * B"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<ul>\n<li><code>Y</code> è un numero tra <code>0</code> (nero) e <code>1</code> (bianco).</li>\n</ul>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "# luminanza: 0 = nero, 1 = bianco\nluminanza = 0.2126 * r + 0.7152 * g + 0.0722 * b"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Hint",
+                      "labelHtml": "Hint",
+                      "tone": "quote",
+                      "html": "<p>Non servono librerie: calcola i tre prodotti e sommali, poi usa <code>int(...)</code> per ottenere l'indice del carattere.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "come-funziona-la-soluzione-1",
+              "number": "4.4",
+              "title": "Come funziona la soluzione",
+              "titleHtml": "Come funziona la soluzione",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Analizzare il file, la scala e costruire l'output",
+                  "titleHtml": "Analizzare il file, la scala e costruire l'output",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Leggere e analizzare il PPM.</strong> <code>parts[0]</code> è il numero magico <code>P3</code>, poi <code>width</code>, <code>height</code> e <code>max</code>. Da <code>parts[4:]</code> in poi ci sono tutti i valori dei canali, in ordine. <code>split()</code> senza argomenti divide su spazi e a capo: otteniamo una lista con tutti i numeri del file.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "file_str = \"\"\nwith open(\"image.ppm\", \"r\") as f:\n    file_str = f.read()\n\nparts = file_str.split()\n\nwidth = int(parts[1])\nheight = int(parts[2])\nmax_pval = int(parts[3])\npixels = parts[4:]"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>La scala di caratteri e la luminanza.</strong> La scala ha 10 caratteri: più il pixel è chiaro, più l'indice scelto sarà alto.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "ascii_shade = [\n    \"#\",\n    \"@\",\n    \"%\",\n    \"*\",\n    \"+\",\n    \"=\",\n    \"-\",\n    \":\",\n    \".\",\n    \" \",\n]\n\n\ndef lum(r, g, b):\n    return 0.2126 * r + 0.7152 * g + 0.0722 * b"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Costruire l'output.</strong> Per ogni pixel leggiamo <code>R</code>, <code>G</code> e <code>B</code> da <code>pixels</code>, calcoliamo la luminanza e scegliamo il carattere. L'indice di partenza del pixel <code>(x, y)</code> nella lista <code>pixels</code> si calcola con <code>(y * width + x) * 3</code>, perché ogni pixel occupa <strong>tre</strong> valori consecutivi.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "output_str = \"\"\nfor y in range(height):\n    line = \"\"\n    for x in range(width):\n        r = int(pixels[(y * width + x) * 3])\n        g = int(pixels[(y * width + x) * 3 + 1])\n        b = int(pixels[(y * width + x) * 3 + 2])\n\n        luminanza = lum(r / max_pval, g / max_pval, b / max_pval)\n        line += ascii_shade[int(luminanza * (len(ascii_shade) - 1))]\n\n    output_str += f\"{line}\\n\"\n\n\nwith open(\"image.txt\", \"w\") as f:\n    f.write(output_str)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "codice-completo-2",
+              "number": "4.5",
+              "title": "Codice completo",
+              "titleHtml": "Codice completo",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Programma completo",
+                  "titleHtml": "Programma completo",
+                  "variant": "boxed",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "file_str = \"\"\nwith open(\"image.ppm\", \"r\") as f:\n    file_str = f.read()\n\nparts = file_str.split()\n\nwidth = int(parts[1])\nheight = int(parts[2])\nmax_pval = int(parts[3])\npixels = parts[4:]\n\nascii_shade = [\n    \"#\",\n    \"@\",\n    \"%\",\n    \"*\",\n    \"+\",\n    \"=\",\n    \"-\",\n    \":\",\n    \".\",\n    \" \",\n]\n\n\ndef lum(r, g, b):\n    return 0.2126 * r + 0.7152 * g + 0.0722 * b\n\n\noutput_str = \"\"\nfor y in range(height):\n    line = \"\"\n    for x in range(width):\n        r = int(pixels[(y * width + x) * 3])\n        g = int(pixels[(y * width + x) * 3 + 1])\n        b = int(pixels[(y * width + x) * 3 + 2])\n\n        luminanza = lum(r / max_pval, g / max_pval, b / max_pval)\n        line += ascii_shade[int(luminanza * (len(ascii_shade) - 1))]\n\n    output_str += f\"{line}\\n\"\n\n\nwith open(\"image.txt\", \"w\") as f:\n    f.write(output_str)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
+      "preamble": [],
       "stats": {
-        "sections": 0,
-        "subsections": 0,
-        "details": 0,
-        "words": 14,
-        "readTime": 1
+        "sections": 4,
+        "subsections": 23,
+        "details": 21,
+        "words": 1970,
+        "readTime": 11
       }
     },
     {
@@ -7679,6 +10023,34 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "esercizi-proposti",
+              "number": "6.3",
+              "title": "Esercizi proposti",
+              "titleHtml": "Esercizi proposti",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Otto esercizi di riepilogo",
+                  "titleHtml": "Otto esercizi di riepilogo",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<ol>\n<li>Data una lista di numeri, stampa solo quelli <strong>pari</strong> usando il <code>for each</code>.</li>\n<li>Data una lista di nomi, stampali numerati da <code>1</code> con <code>enumerate</code>.</li>\n<li>Trova la <strong>posizione</strong> del voto minimo con <code>enumerate</code>.</li>\n<li>Data una lista, crea una nuova lista con gli elementi in ordine <strong>decrescente</strong> usando <code>sorted</code>.</li>\n<li>Data una frase, stampa il numero di parole e la parola più lunga usando <code>split</code>, <code>len</code> e <code>max(key=len)</code>.</li>\n<li>Stampa una tabella con nome, voto e media formattata a due decimali con le f-string.</li>\n<li>Controlla se una stringa è palindroma usando <code>[::-1]</code>.</li>\n<li>Estrai da una lista gli elementi in posizione pari e quelli in posizione dispari con lo slicing.</li>\n</ol>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Consiglio",
+                      "labelHtml": "Consiglio",
+                      "tone": "quote",
+                      "html": "<p>Per ogni esercizio confronta la versione con gli strumenti di base e quella idiomatica: è il modo migliore per capire perché la seconda è preferibile.</p>"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -7686,10 +10058,10 @@
       "preamble": [],
       "stats": {
         "sections": 6,
-        "subsections": 18,
-        "details": 27,
-        "words": 2935,
-        "readTime": 16
+        "subsections": 19,
+        "details": 28,
+        "words": 3085,
+        "readTime": 17
       }
     },
     {
@@ -9047,8 +11419,36 @@
               ]
             },
             {
-              "id": "checklist-finale",
+              "id": "esercizi-proposti",
               "number": "6.3",
+              "title": "Esercizi proposti",
+              "titleHtml": "Esercizi proposti",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Otto esercizi di riepilogo",
+                  "titleHtml": "Otto esercizi di riepilogo",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<ol>\n<li>Scrivi <code>e_pari(n)</code> che restituisce <code>True</code> se <code>n</code> è pari.</li>\n<li>Scrivi <code>massimo(a, b, c)</code> che restituisce il maggiore tra tre numeri.</li>\n<li>Scrivi <code>conta_vocali(testo)</code> che restituisce quante vocali contiene una stringa.</li>\n<li>Scrivi <code>calcola_media(voti)</code> e usala su tre liste diverse.</li>\n<li>Scrivi <code>minimo_e_massimo(lista)</code> che restituisce <strong>due</strong> valori.</li>\n<li>Scrivi <code>saluta(nome, saluto=\"Ciao\")</code> e prova entrambe le forme di chiamata.</li>\n<li>Scrivi <code>trova_indice(lista, cercato)</code> che restituisce la posizione oppure <code>None</code>.</li>\n<li>Aggiungi le annotazioni di tipo a tutte le funzioni degli esercizi precedenti.</li>\n</ol>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Consiglio",
+                      "labelHtml": "Consiglio",
+                      "tone": "quote",
+                      "html": "<p>Per ogni funzione scrivete prima <strong>input</strong>, <strong>output</strong> e <strong>nome</strong>, poi il corpo. Se non sapete scrivere l'output, il problema non è ancora chiaro.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "checklist-finale",
+              "number": "6.4",
               "title": "Checklist finale",
               "titleHtml": "Checklist finale",
               "blocks": [
@@ -9080,9 +11480,9 @@
       "preamble": [],
       "stats": {
         "sections": 6,
-        "subsections": 20,
-        "details": 31,
-        "words": 2306,
+        "subsections": 21,
+        "details": 32,
+        "words": 2423,
         "readTime": 13
       }
     },
@@ -9092,21 +11492,738 @@
       "track": "seconde",
       "title": "Esercizi avanzati",
       "order": 5,
-      "summary": "Un programma completo: simulazione di una battaglia Pokémon.",
-      "hasSections": false,
-      "sections": [],
-      "preamble": [
+      "summary": "Un programma completo: simula una battaglia Pokémon con generazione casuale, turni, danni e barre della vita in ASCII.",
+      "hasSections": true,
+      "sections": [
         {
-          "type": "prose",
-          "html": "<p>Gli esercizi di questo modulo saranno pubblicati in questa pagina in un secondo momento.</p>"
+          "id": "panoramica-e-regole-dello-scontro",
+          "number": "01",
+          "index": 1,
+          "title": "Panoramica e regole dello scontro",
+          "titleHtml": "Panoramica e regole dello scontro",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Simula uno scontro tra Pokémon: generazione casuale, scelta del combattente, turni, danni, barre della vita e messaggio finale.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "cosa-deve-fare-il-programma",
+              "number": "1.1",
+              "title": "Cosa deve fare il programma",
+              "titleHtml": "Cosa deve fare il programma",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Generare <strong>3 Pokémon</strong> casuali con statistiche e 4 mosse.</li>\n<li>Far scegliere <strong>1</strong> Pokémon e assegnare al bot uno dei <strong>2 rimanenti</strong>.</li>\n<li>Alternare i turni: il giocatore parte per primo.</li>\n<li>Chiedere una mossa, aggiornare barre HP e round in modo <strong>fancy</strong>, poi proclamare il vincitore.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "vincoli",
+              "number": "1.2",
+              "title": "Vincoli",
+              "titleHtml": "Vincoli",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Niente <code>class</code>, <code>dict</code> o <code>tuple</code>.</li>\n<li>Solo <strong>liste</strong>, <strong>stringhe</strong> e <strong>funzioni</strong>.</li>\n<li>Il codice va organizzato in funzioni piccole e leggibili.</li>\n<li>Le formule del danno vanno applicate <strong>nell'ordine indicato</strong>.</li>\n</ul>"
+                },
+                {
+                  "type": "callout",
+                  "label": "Obiettivo",
+                  "labelHtml": "Obiettivo",
+                  "tone": "quote",
+                  "html": "<p>Dividere il problema in funzioni con una responsabilità chiara.</p>"
+                }
+              ]
+            },
+            {
+              "id": "regole-dello-scontro",
+              "number": "1.3",
+              "title": "Regole dello scontro",
+              "titleHtml": "Regole dello scontro",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Valori, tipi e ciclo di un turno",
+                  "titleHtml": "Valori, tipi e ciclo di un turno",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Elemento</th>\n<th>Valore</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Tipi</td>\n<td><code>acqua</code>, <code>fuoco</code>, <code>erba</code></td>\n</tr>\n<tr>\n<td>Attacco</td>\n<td>numero casuale 50–100</td>\n</tr>\n<tr>\n<td>Difesa</td>\n<td>numero casuale 50–100</td>\n</tr>\n<tr>\n<td>Punti vita</td>\n<td>numero casuale 500–1000</td>\n</tr>\n<tr>\n<td>Mosse</td>\n<td>esattamente 4 per Pokémon</td>\n</tr>\n<tr>\n<td>Danno mossa</td>\n<td>numero fisso 50–200</td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Ciclo delle debolezze</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><code>acqua</code> batte <code>fuoco</code>, <code>fuoco</code> batte <code>erba</code>, <code>erba</code> batte <code>acqua</code>.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Un turno</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<ol>\n<li>Il giocatore sceglie una mossa.</li>\n<li>Si applica il danno al bot.</li>\n<li>Se il bot è vivo, risponde con una mossa casuale.</li>\n<li>Si applica il danno al giocatore.</li>\n<li>Si passa al round successivo.</li>\n</ol>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Fine</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Vince chi resta con almeno 1 HP. Il programma stampa un messaggio di congratulazioni per il vincitore.</p>"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rappresentare-i-dati-senza-classi",
+          "number": "02",
+          "index": 2,
+          "title": "Rappresentare i dati senza classi",
+          "titleHtml": "Rappresentare i dati senza classi",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Ogni Pokémon e ogni mossa sono <strong>liste</strong>. Le liste possono contenere altre liste: è così che teniamo insieme le 4 mosse di un Pokémon.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "pokémon-mosse-e-indici-con-nome",
+              "number": "2.1",
+              "title": "Pokémon, mosse e indici con nome",
+              "titleHtml": "Pokémon, mosse e indici con nome",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Liste annidate e costanti per gli indici",
+                  "titleHtml": "Liste annidate e costanti per gli indici",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "# mossa = [nome, tipo, danno]\nmossa = [\"Lanciafiamme\", \"fuoco\", 140]\n\n# pokemon = [nome, tipo, attacco, difesa,\n#            vita, vita_max, mosse]\npokemon = [\n    \"Fiammetto\",\n    \"fuoco\",\n    72,\n    61,\n    840,\n    840,\n    [\n        [\"Braciere\", \"fuoco\", 50],\n        [\"Bolla\", \"acqua\", 80],\n        [\"Frustata\", \"erba\", 85],\n        [\"Eruzione\", \"fuoco\", 200],\n    ],\n]"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Per non ricordare a memoria i numeri, diamo un <strong>nome</strong> agli indici:</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "NOME = 0\nTIPO = 1\nATTACCO = 2\nDIFESA = 3\nVITA = 4\nVITA_MAX = 5\nMOSSE_POKEMON = 6\n\nMOSSA_NOME = 0\nMOSSA_TIPO = 1\nMOSSA_DANNO = 2"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>Così scriviamo <code>pokemon[VITA]</code> invece di <code>pokemon[4]</code>: il codice si legge molto meglio.</p>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p><code>vita</code> e <code>vita_max</code> sono due indici distinti: la prima cambia durante lo scontro, la seconda serve per disegnare la barra in proporzione.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "la-pool-di-mosse-e-i-numeri-casuali",
+              "number": "2.2",
+              "title": "La pool di mosse e i numeri casuali",
+              "titleHtml": "La pool di mosse e i numeri casuali",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Dodici mosse predefinite e random.sample",
+                  "titleHtml": "Dodici mosse predefinite e random.sample",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Le mosse sono <strong>predefinite</strong>: nome, tipo e danno non cambiano. A ogni Pokémon ne vengono estratte 4 a caso, senza ripetizioni.</p>"
+                    },
+                    {
+                      "type": "table",
+                      "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Mossa</th>\n<th>Tipo</th>\n<th align=\"right\">Danno</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Pistolacqua</td>\n<td>acqua</td>\n<td align=\"right\">50</td>\n</tr>\n<tr>\n<td>Bolla</td>\n<td>acqua</td>\n<td align=\"right\">80</td>\n</tr>\n<tr>\n<td>Idropulsar</td>\n<td>acqua</td>\n<td align=\"right\">130</td>\n</tr>\n<tr>\n<td>Maremoto</td>\n<td>acqua</td>\n<td align=\"right\">190</td>\n</tr>\n<tr>\n<td>Braciere</td>\n<td>fuoco</td>\n<td align=\"right\">50</td>\n</tr>\n<tr>\n<td>Ruotafuoco</td>\n<td>fuoco</td>\n<td align=\"right\">90</td>\n</tr>\n<tr>\n<td>Lanciafiamme</td>\n<td>fuoco</td>\n<td align=\"right\">140</td>\n</tr>\n<tr>\n<td>Eruzione</td>\n<td>fuoco</td>\n<td align=\"right\">200</td>\n</tr>\n<tr>\n<td>Fogliolina</td>\n<td>erba</td>\n<td align=\"right\">50</td>\n</tr>\n<tr>\n<td>Frustata</td>\n<td>erba</td>\n<td align=\"right\">85</td>\n</tr>\n<tr>\n<td>Raggio Solare</td>\n<td>erba</td>\n<td align=\"right\">135</td>\n</tr>\n<tr>\n<td>Tempesta Verde</td>\n<td>erba</td>\n<td align=\"right\">195</td>\n</tr>\n</tbody>\n</table></div>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "import random\n\nmosse_scelte = random.sample(MOSSE, 4)"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Perché 12 mosse?",
+                      "labelHtml": "Perché 12 mosse?",
+                      "tone": "quote",
+                      "html": "<p>Quattro mosse per tipo: così ogni Pokémon ha buone probabilità di pescarne una del proprio tipo.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><code>random.sample(lista, n)</code> restituisce <code>n</code> elementi <strong>diversi</strong>. Lo usiamo per i nomi e per le mosse; <code>random.randint(a, b)</code> per le statistiche.</p>"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "generare-e-scegliere-i-pokémon",
+          "number": "03",
+          "index": 3,
+          "title": "Generare e scegliere i Pokémon",
+          "titleHtml": "Generare e scegliere i Pokémon",
+          "lead": [],
+          "groups": [
+            {
+              "id": "generare-tre-candidati",
+              "number": "3.1",
+              "title": "Generare tre candidati",
+              "titleHtml": "Generare tre candidati",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "genera_pokemon",
+                  "titleHtml": "genera_pokemon",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "def genera_pokemon(quanti):\n    nomi_scelti = random.sample(NOMI, quanti)\n    pokemon_generati = []\n    for i in range(quanti):\n        tipo = random.choice(TIPI)\n        attacco = random.randint(50, 100)\n        difesa = random.randint(50, 100)\n        vita_max = random.randint(500, 1000)\n        mosse_scelte = random.sample(MOSSE, 4)\n        pokemon = [\n            nomi_scelti[i], tipo, attacco, difesa,\n            vita_max, vita_max, mosse_scelte,\n        ]\n        pokemon_generati.append(pokemon)\n    return pokemon_generati"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Cosa succede</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<ul>\n<li><code>NOMI</code> contiene abbastanza nomi per estrarne 3 diversi.</li>\n<li>Il tipo viene scelto tra <code>acqua</code>, <code>fuoco</code> ed <code>erba</code>.</li>\n<li>Attacco, difesa e vita rispettano i range richiesti.</li>\n<li>Le mosse sono 4, pescate dalla pool senza duplicati.</li>\n<li>La vita parte <strong>piena</strong>: <code>vita = vita_max</code>.</li>\n</ul>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "scegliere-il-proprio-pokémon",
+              "number": "3.2",
+              "title": "Scegliere il proprio Pokémon",
+              "titleHtml": "Scegliere il proprio Pokémon",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<p>Il programma genera 3 candidati, li mostra e legge una scelta da 1 a 3. Poi sceglie il bot tra i due rimanenti.</p>"
+                },
+                {
+                  "type": "collapse",
+                  "title": "scegli_pokemon e scelta del bot",
+                  "titleHtml": "scegli_pokemon e scelta del bot",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "def scegli_pokemon(candidati):\n    print(\"\\nScegli il tuo Pokemon:\")\n    for i in range(len(candidati)):\n        pokemon = candidati[i]\n        print(\"  \" + str(i + 1) + \". \" + pokemon[NOME]\n              + \" [\" + pokemon[TIPO] + \"]\")\n        print(\"     ATK \" + str(pokemon[ATTACCO])\n              + \"   DEF \" + str(pokemon[DIFESA])\n              + \"   HP \" + str(pokemon[VITA_MAX]))\n        stampa_mosse(pokemon)\n    scelta = leggi_intero(\"\\nNumero del Pokemon (1-3): \", 1, 3)\n    return scelta - 1"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "candidati = genera_pokemon(3)\nscelta = scegli_pokemon(candidati)\ngiocatore = candidati[scelta]\n\nrimanenti = []\nfor i in range(len(candidati)):\n    if i != scelta:\n        rimanenti.append(candidati[i])\n\nbot = random.choice(rimanenti)"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Dettaglio importante",
+                      "labelHtml": "Dettaglio importante",
+                      "tone": "quote",
+                      "html": "<p><code>scelta - 1</code> trasforma il numero mostrato all'utente (<code>1</code>, <code>2</code>, <code>3</code>) nell'indice della lista (<code>0</code>, <code>1</code>, <code>2</code>).</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><code>leggi_intero</code> ripete la domanda finché il valore non è un numero valido nel range: evita di andare in errore con un indice fuori dalla lista.</p>"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "danno-debolezze-e-barra-della-vita",
+          "number": "04",
+          "index": 4,
+          "title": "Danno, debolezze e barra della vita",
+          "titleHtml": "Danno, debolezze e barra della vita",
+          "lead": [],
+          "groups": [
+            {
+              "id": "le-formule-del-danno",
+              "number": "4.1",
+              "title": "Le formule del danno",
+              "titleHtml": "Le formule del danno",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<p>Il danno si costruisce in <strong>quattro passaggi</strong>, sempre nello stesso ordine. Il risultato finale viene troncato a intero con <code>int(...)</code>.</p>"
+                },
+                {
+                  "type": "collapse",
+                  "title": "Passaggi ed esempio numerico",
+                  "titleHtml": "Passaggi ed esempio numerico",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "code",
+                      "lang": "text",
+                      "code": "1. danno base\n   danno = danno_mossa * attacco / 50\n\n2. bonus di tipo (+50 fisso)\n   se tipo_pokemon == tipo_mossa:\n       danno = danno + 50\n\n3. difesa (riduce al massimo del 20%)\n   riduzione = (difesa - 50) / 50 * 0.2\n   danno = danno * (1 - riduzione)\n\n4. debolezza (+50%)\n   se il difensore è debole contro l'attaccante:\n       danno = danno * 1.5"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Esempio numerico</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "text",
+                      "code": "mossa:   danno 140\nattacco: 80\ndifesa:  90\ntipi:    uguali\nesito:   il difensore è debole\n\n140 * 80 / 50 = 224\n224 + 50      = 274       (bonus tipo)\nriduzione     = 0.16\n274 * 0.84    = 230.16    (difesa)\n230.16 * 1.5  = 345.24    (debolezza)\n\ndanno finale = 345"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Controllo",
+                      "labelHtml": "Controllo",
+                      "tone": "quote",
+                      "html": "<p>Con difesa <code>50</code> la riduzione è <code>0</code>; con difesa <code>100</code> vale <code>0.2</code>, cioè il 20%. Il range 50–100 garantisce che la difesa non aumenti mai il danno.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "debolezze-e-calcolo-del-danno",
+              "number": "4.2",
+              "title": "Debolezze e calcolo del danno",
+              "titleHtml": "Debolezze e calcolo del danno",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "e_debole e calcola_danno",
+                  "titleHtml": "e_debole e calcola_danno",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "def e_debole(tipo_difensore, tipo_attaccante):\n    if tipo_difensore == \"acqua\" and tipo_attaccante == \"erba\":\n        return True\n    if tipo_difensore == \"fuoco\" and tipo_attaccante == \"acqua\":\n        return True\n    if tipo_difensore == \"erba\" and tipo_attaccante == \"fuoco\":\n        return True\n    return False"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Il ciclo</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "text",
+                      "code": "acqua  batte  fuoco\nfuoco  batte  erba\nerba   batte  acqua"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "def calcola_danno(attaccante, difensore, mossa):\n    danno = mossa[MOSSA_DANNO]\n    danno = danno * attaccante[ATTACCO] / 50\n\n    if attaccante[TIPO] == mossa[MOSSA_TIPO]:\n        danno = danno + 50\n\n    riduzione = (difensore[DIFESA] - 50) / 50 * 0.2\n    danno = danno * (1 - riduzione)\n\n    if e_debole(difensore[TIPO], attaccante[TIPO]):\n        danno = danno * 1.5\n\n    return int(danno)"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Leggibilità",
+                      "labelHtml": "Leggibilità",
+                      "tone": "quote",
+                      "html": "<p>Ogni passaggio è una riga o un piccolo blocco: si vede subito l'ordine delle correzioni.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "una-barra-della-vita-fancy",
+              "number": "4.3",
+              "title": "Una barra della vita “fancy”",
+              "titleHtml": "Una barra della vita “fancy”",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<p>La barra usa due caratteri: <code>█</code> per la parte piena e <code>░</code> per quella vuota. La lunghezza è proporzionale alla vita rimanente.</p>"
+                },
+                {
+                  "type": "collapse",
+                  "title": "barra_vita ed esempi",
+                  "titleHtml": "barra_vita ed esempi",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "LUNGHEZZA_BARRA = 24\n\ndef barra_vita(vita, vita_max):\n    if vita < 0:\n        vita = 0\n    pieni = int(LUNGHEZZA_BARRA * vita / vita_max)\n    if vita > 0 and pieni == 0:\n        pieni = 1\n    vuoti = LUNGHEZZA_BARRA - pieni\n    percentuale = int(100 * vita / vita_max)\n    barra = \"█\" * pieni + \"░\" * vuoti\n    return (\"[\" + barra + \"] \" + str(vita) + \"/\"\n            + str(vita_max) + \" (\" + str(percentuale) + \"%)\")"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Esempi</strong></p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "text",
+                      "code": "[████████████████████████] 1000/1000 (100%)\n[████████████░░░░░░░░░░░░] 500/1000 (50%)\n[███░░░░░░░░░░░░░░░░░░░░░] 120/1000 (12%)\n[░░░░░░░░░░░░░░░░░░░░░░░░] 0/1000 (0%)"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Dettaglio",
+                      "labelHtml": "Dettaglio",
+                      "tone": "quote",
+                      "html": "<p>Se la vita è positiva ma la percentuale è troppo bassa per riempire una cella, forziamo <code>pieni = 1</code>: almeno un blocchetto resta visibile.</p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p>La barra è solo una <strong>stringa</strong>: possiamo costruirla con <code>*</code> e restituirla, poi stamparla dentro il riquadro del Pokémon.</p>"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "interfaccia-turni-e-ciclo-di-gioco",
+          "number": "05",
+          "index": 5,
+          "title": "Interfaccia, turni e ciclo di gioco",
+          "titleHtml": "Interfaccia, turni e ciclo di gioco",
+          "lead": [],
+          "groups": [
+            {
+              "id": "mostrare-pokémon-e-mosse",
+              "number": "5.1",
+              "title": "Mostrare Pokémon e mosse",
+              "titleHtml": "Mostrare Pokémon e mosse",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "stampa_pokemon e stampa_mosse",
+                  "titleHtml": "stampa_pokemon e stampa_mosse",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "def stampa_pokemon(pokemon, etichetta):\n    print(\"+\" + \"-\" * 56 + \"+\")\n    print(\"| \" + etichetta)\n    print(\"| \" + pokemon[NOME] + \" [\" + pokemon[TIPO] + \"]\")\n    print(\"| ATK \" + str(pokemon[ATTACCO])\n          + \"   DEF \" + str(pokemon[DIFESA]))\n    print(\"| HP  \" + barra_vita(pokemon[VITA],\n                                pokemon[VITA_MAX]))\n    print(\"+\" + \"-\" * 56 + \"+\")"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "def stampa_mosse(pokemon):\n    print(\"\\nMosse disponibili:\")\n    for i in range(len(pokemon[MOSSE_POKEMON])):\n        mossa = pokemon[MOSSE_POKEMON][i]\n        bonus = \" \"\n        if mossa[MOSSA_TIPO] == pokemon[TIPO]:\n            bonus = \"*\"\n        print(\"  \" + str(i + 1) + \". \"\n              + mossa[MOSSA_NOME].ljust(16)\n              + mossa[MOSSA_TIPO].ljust(7)\n              + \"dmg \" + str(mossa[MOSSA_DANNO]).rjust(3)\n              + \"  \" + bonus)\n    print(\"  (* = bonus di tipo: +50)\")"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Nota",
+                      "labelHtml": "Nota",
+                      "tone": "quote",
+                      "html": "<p>Il riquadro è fatto con <code>+</code>, <code>-</code> e <code>|</code>: non serve nessuna libreria grafica. <code>ljust</code> e <code>rjust</code> allineano le colonne.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "input-scelta-e-schermo",
+              "number": "5.2",
+              "title": "Input, scelta e schermo",
+              "titleHtml": "Input, scelta e schermo",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "leggi_intero e stampa_schermo",
+                  "titleHtml": "leggi_intero e stampa_schermo",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "def leggi_intero(messaggio, minimo, massimo):\n    while True:\n        testo = input(messaggio)\n        try:\n            valore = int(testo)\n        except ValueError:\n            print(\"Inserisci un numero.\")\n            continue\n        if valore < minimo or valore > massimo:\n            print(\"Inserisci un numero tra \"\n                  + str(minimo) + \" e \" + str(massimo) + \".\")\n            continue\n        return valore\n\n\ndef scegli_pokemon(candidati):\n    print(\"\\nScegli il tuo Pokemon:\")\n    for i in range(len(candidati)):\n        pokemon = candidati[i]\n        print()\n        print(\"  \" + str(i + 1) + \". \" + pokemon[NOME]\n              + \" [\" + pokemon[TIPO] + \"]\")\n        print(\"     ATK \" + str(pokemon[ATTACCO])\n              + \"   DEF \" + str(pokemon[DIFESA])\n              + \"   HP \" + str(pokemon[VITA_MAX]))\n        stampa_mosse(pokemon)\n    scelta = leggi_intero(\"\\nNumero del Pokemon (1-3): \", 1, 3)\n    return scelta - 1\n\n\ndef stampa_schermo(giocatore, bot, round_corrente):\n    print(\"\\n\" + \"=\" * 58)\n    print((\"ROUND \" + str(round_corrente)).center(58))\n    print(\"=\" * 58)\n    stampa_pokemon(bot, \"BOT\")\n    print()\n    stampa_pokemon(giocatore, \"TU\")\n    print()"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "eseguire-un-attacco",
+              "number": "5.3",
+              "title": "Eseguire un attacco",
+              "titleHtml": "Eseguire un attacco",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<p>La funzione modifica direttamente la lista del difensore: essendo una lista, il cambiamento è visibile anche fuori dalla funzione.</p>"
+                },
+                {
+                  "type": "collapse",
+                  "title": "esegui_attacco e turno_bot",
+                  "titleHtml": "esegui_attacco e turno_bot",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "def esegui_attacco(attaccante, difensore, mossa):\n    danno = calcola_danno(attaccante, difensore, mossa)\n\n    difensore[VITA] = difensore[VITA] - danno\n    if difensore[VITA] < 0:\n        difensore[VITA] = 0\n\n    print(\"\\n>> \" + attaccante[NOME] + \" usa \"\n          + mossa[MOSSA_NOME] + \"!\")\n    print(\"   danno inflitto: \" + str(danno))\n    if e_debole(difensore[TIPO], attaccante[TIPO]):\n        print(\"   E' super efficace!\")\n    print(\"   HP di \" + difensore[NOME] + \": \"\n          + barra_vita(difensore[VITA],\n                       difensore[VITA_MAX]))\n    return danno\n\n\ndef turno_bot(bot, giocatore):\n    mossa = random.choice(bot[MOSSE_POKEMON])\n    esegui_attacco(bot, giocatore, mossa)"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Perché funziona</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<ul>\n<li><code>difensore[VITA] = ...</code> cambia la lista originale.</li>\n<li>La vita non scende mai sotto <code>0</code>.</li>\n<li>Il messaggio “super efficace” viene stampato solo quando la debolezza si applica davvero.</li>\n</ul>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Attenzione",
+                      "labelHtml": "Attenzione",
+                      "tone": "warn",
+                      "html": "<p>Se copiassimo la lista del difensore, la modifica resterebbe locale. Qui passiamo la lista originale, quindi la vita cambia per tutti.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "il-ciclo-principale",
+              "number": "5.4",
+              "title": "Il ciclo principale",
+              "titleHtml": "Il ciclo principale",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<p>Il giocatore parte sempre per primo. Il bot risponde solo se è ancora vivo; il ciclo continua finché entrambi hanno vita positiva.</p>"
+                },
+                {
+                  "type": "collapse",
+                  "title": "Round, controlli e fine dello scontro",
+                  "titleHtml": "Round, controlli e fine dello scontro",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "round_corrente = 1\n\nwhile giocatore[VITA] > 0 and bot[VITA] > 0:\n    pulisci_schermo()\n    stampa_schermo(giocatore, bot, round_corrente)\n\n    stampa_mosse(giocatore)\n    numero = leggi_intero(\"\\nScegli una mossa (1-4): \", 1, 4)\n    mossa = giocatore[MOSSE_POKEMON][numero - 1]\n\n    esegui_attacco(giocatore, bot, mossa)\n\n    if bot[VITA] > 0:\n        input(\"\\nPremi INVIO: il bot sta per rispondere...\")\n        turno_bot(bot, giocatore)\n\n    if giocatore[VITA] > 0 and bot[VITA] > 0:\n        input(\"\\nPremi INVIO per il prossimo round...\")\n\n    round_corrente = round_corrente + 1"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "pulisci_schermo()\nprint(\"=\" * 58)\nif giocatore[VITA] > 0:\n    print(\"COMPLIMENTI \" + giocatore[NOME]\n          + \"! Hai vinto lo scontro!\")\nelse:\n    print(\"COMPLIMENTI \" + bot[NOME]\n          + \"! Il bot ha vinto lo scontro!\")\nprint(\"=\" * 58)\nprint(giocatore[NOME] + \": \"\n      + barra_vita(giocatore[VITA], giocatore[VITA_MAX]))\nprint(bot[NOME] + \": \"\n      + barra_vita(bot[VITA], bot[VITA_MAX]))"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Ordine dei controlli",
+                      "labelHtml": "Ordine dei controlli",
+                      "tone": "quote",
+                      "html": "<p>Dopo l'attacco del giocatore bisogna verificare se il bot è morto: altrimenti risponderebbe anche da KO. Lo stesso controllo si fa prima di annunciare il vincitore.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "pulire-il-terminale",
+              "number": "5.5",
+              "title": "Pulire il terminale",
+              "titleHtml": "Pulire il terminale",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Funzione cross-platform",
+                  "titleHtml": "Funzione cross-platform",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p>Per non accumulare schermate su schermate, all'inizio di ogni round puliamo il terminale. Il comando cambia a seconda del sistema operativo.</p>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "import os\n\ndef pulisci_schermo():\n    if os.name == \"nt\":\n        os.system(\"cls\")      # Windows\n    else:\n        os.system(\"clear\")    # macOS e Linux"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><code>os.name</code> vale <code>\"nt\"</code> su Windows e <code>\"posix\"</code> sugli altri sistemi.</p>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Alternativa",
+                      "labelHtml": "Alternativa",
+                      "tone": "quote",
+                      "html": "<p>Nei terminali moderni funziona anche la sequenza ANSI <code>print(\"\\033[2J\\033[H\", end=\"\")</code>. Ma su Windows vecchio e dentro IDLE può non funzionare: <code>os.system</code> è la soluzione più semplice e portabile per un esercizio in classe.</p>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Attenzione",
+                      "labelHtml": "Attenzione",
+                      "tone": "warn",
+                      "html": "<p>Se esegui il programma dall'IDE, la console potrebbe non essere un vero terminale: in quel caso la pulizia può sembrare non funzionare.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "esempio-di-scontro",
+              "number": "5.6",
+              "title": "Esempio di scontro",
+              "titleHtml": "Esempio di scontro",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Schermata di gioco e colpi",
+                  "titleHtml": "Schermata di gioco e colpi",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "code",
+                      "lang": "text",
+                      "code": "==========================================================\n                         ROUND 3\n==========================================================\n| BOT  Fiammetto [fuoco]   ATK 69   DEF 97\n| HP   [██████████░░░░░░░░░░░░░░] 334/756 (44%)\n|\n| TU   Vulcanix [erba]     ATK 78   DEF 98\n| HP   [█████████████░░░░░░░░░░░] 447/824 (54%)\n==========================================================\n\nMosse disponibili:\n  1. Raggio Solare   erba   dmg 135  *\n  2. Braciere        fuoco  dmg  50\n  3. Idropulsar      acqua  dmg 130\n  4. Eruzione        fuoco  dmg 200\n  (* = bonus di tipo: +50)\n\nScegli una mossa (1-4): 1"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "text",
+                      "code": ">> Vulcanix usa Raggio Solare!\n   danno inflitto: 211\n   HP di Fiammetto: [███░░░░░░░░░░░░░░░░░░░░░] 123/756 (16%)\n\nPremi INVIO: il bot sta per rispondere...\n>> Fiammetto usa Maremoto!\n   danno inflitto: 317\n   E' super efficace!\n   HP di Vulcanix: [███░░░░░░░░░░░░░░░░░░░░░] 130/824 (15%)\n\nPremi INVIO per il prossimo round...\n>> Vulcanix usa Raggio Solare!\n   danno inflitto: 211\n   HP di Fiammetto: [░░░░░░░░░░░░░░░░░░░░░░░░] 0/756 (0%)\n\n==========================================================\nCOMPLIMENTI Vulcanix! Hai vinto lo scontro!\n=========================================================="
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "codice-completo-e-consegna",
+          "number": "06",
+          "index": 6,
+          "title": "Codice completo e consegna",
+          "titleHtml": "Codice completo e consegna",
+          "lead": [],
+          "groups": [
+            {
+              "id": "codice-completo",
+              "number": "6.1",
+              "title": "Codice completo",
+              "titleHtml": "Codice completo",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Programma completo (dati, danno, interfaccia e turni)",
+                  "titleHtml": "Programma completo (dati, danno, interfaccia e turni)",
+                  "variant": "boxed",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "import os\nimport random\n\nTIPI = [\"acqua\", \"fuoco\", \"erba\"]\n\nNOMI = [\n    \"Fiammetto\", \"Acquaforte\", \"Fogliamara\", \"Vulcanix\",\n    \"Idrorex\", \"Erbaforte\", \"Carbonio\", \"Ondina\",\n]\n\n# Una mossa e' una lista: [nome, tipo, danno]\nMOSSE = [\n    [\"Pistolacqua\", \"acqua\", 50],\n    [\"Bolla\", \"acqua\", 80],\n    [\"Idropulsar\", \"acqua\", 130],\n    [\"Maremoto\", \"acqua\", 190],\n    [\"Braciere\", \"fuoco\", 50],\n    [\"Ruotafuoco\", \"fuoco\", 90],\n    [\"Lanciafiamme\", \"fuoco\", 140],\n    [\"Eruzione\", \"fuoco\", 200],\n    [\"Fogliolina\", \"erba\", 50],\n    [\"Frustata\", \"erba\", 85],\n    [\"Raggio Solare\", \"erba\", 135],\n    [\"Tempesta Verde\", \"erba\", 195],\n]\n\n# Un pokemon e' una lista:\n# [nome, tipo, attacco, difesa, vita, vita_max, mosse]\nNOME = 0\nTIPO = 1\nATTACCO = 2\nDIFESA = 3\nVITA = 4\nVITA_MAX = 5\nMOSSE_POKEMON = 6\n\n# Una mossa e' una lista: [nome, tipo, danno]\nMOSSA_NOME = 0\nMOSSA_TIPO = 1\nMOSSA_DANNO = 2\n\nLUNGHEZZA_BARRA = 24\n\n\ndef pulisci_schermo():\n    if os.name == \"nt\":\n        os.system(\"cls\")\n    else:\n        os.system(\"clear\")\n\n\ndef genera_pokemon(quanti):\n    nomi_scelti = random.sample(NOMI, quanti)\n    pokemon_generati = []\n    for i in range(quanti):\n        tipo = random.choice(TIPI)\n        attacco = random.randint(50, 100)\n        difesa = random.randint(50, 100)\n        vita_max = random.randint(500, 1000)\n        mosse_scelte = random.sample(MOSSE, 4)\n        pokemon = [nomi_scelti[i], tipo, attacco, difesa,\n                   vita_max, vita_max, mosse_scelte]\n        pokemon_generati.append(pokemon)\n    return pokemon_generati\n\n\ndef e_debole(tipo_difensore, tipo_attaccante):\n    if tipo_difensore == \"acqua\" and tipo_attaccante == \"erba\":\n        return True\n    if tipo_difensore == \"fuoco\" and tipo_attaccante == \"acqua\":\n        return True\n    if tipo_difensore == \"erba\" and tipo_attaccante == \"fuoco\":\n        return True\n    return False\n\n\ndef calcola_danno(attaccante, difensore, mossa):\n    danno = mossa[MOSSA_DANNO]\n    danno = danno * attaccante[ATTACCO] / 50\n\n    if attaccante[TIPO] == mossa[MOSSA_TIPO]:\n        danno = danno + 50\n\n    riduzione = (difensore[DIFESA] - 50) / 50 * 0.2\n    danno = danno * (1 - riduzione)\n\n    if e_debole(difensore[TIPO], attaccante[TIPO]):\n        danno = danno * 1.5\n\n    return int(danno)\n\n\ndef barra_vita(vita, vita_max):\n    if vita < 0:\n        vita = 0\n    pieni = int(LUNGHEZZA_BARRA * vita / vita_max)\n    if vita > 0 and pieni == 0:\n        pieni = 1\n    vuoti = LUNGHEZZA_BARRA - pieni\n    percentuale = int(100 * vita / vita_max)\n    barra = \"█\" * pieni + \"░\" * vuoti\n    return (\"[\" + barra + \"] \" + str(vita) + \"/\"\n            + str(vita_max) + \" (\" + str(percentuale) + \"%)\")\n\n\ndef stampa_pokemon(pokemon, etichetta):\n    print(\"+\" + \"-\" * 56 + \"+\")\n    print(\"| \" + etichetta)\n    print(\"| \" + pokemon[NOME] + \" [\" + pokemon[TIPO] + \"]\")\n    print(\"| ATK \" + str(pokemon[ATTACCO])\n          + \"   DEF \" + str(pokemon[DIFESA]))\n    print(\"| HP  \" + barra_vita(pokemon[VITA], pokemon[VITA_MAX]))\n    print(\"+\" + \"-\" * 56 + \"+\")\n\n\ndef stampa_mosse(pokemon):\n    print(\"\\nMosse disponibili:\")\n    for i in range(len(pokemon[MOSSE_POKEMON])):\n        mossa = pokemon[MOSSE_POKEMON][i]\n        bonus = \" \"\n        if mossa[MOSSA_TIPO] == pokemon[TIPO]:\n            bonus = \"*\"\n        print(\"  \" + str(i + 1) + \". \"\n              + mossa[MOSSA_NOME].ljust(16)\n              + mossa[MOSSA_TIPO].ljust(7)\n              + \"dmg \" + str(mossa[MOSSA_DANNO]).rjust(3)\n              + \"  \" + bonus)\n    print(\"  (* = bonus di tipo: +50)\")\n\n\ndef leggi_intero(messaggio, minimo, massimo):\n    while True:\n        testo = input(messaggio)\n        try:\n            valore = int(testo)\n        except ValueError:\n            print(\"Inserisci un numero.\")\n            continue\n        if valore < minimo or valore > massimo:\n            print(\"Inserisci un numero tra \"\n                  + str(minimo) + \" e \" + str(massimo) + \".\")\n            continue\n        return valore\n\n\ndef scegli_pokemon(candidati):\n    print(\"\\nScegli il tuo Pokemon:\")\n    for i in range(len(candidati)):\n        pokemon = candidati[i]\n        print()\n        print(\"  \" + str(i + 1) + \". \" + pokemon[NOME]\n              + \" [\" + pokemon[TIPO] + \"]\")\n        print(\"     ATK \" + str(pokemon[ATTACCO])\n              + \"   DEF \" + str(pokemon[DIFESA])\n              + \"   HP \" + str(pokemon[VITA_MAX]))\n        stampa_mosse(pokemon)\n    scelta = leggi_intero(\"\\nNumero del Pokemon (1-3): \", 1, 3)\n    return scelta - 1\n\n\ndef stampa_schermo(giocatore, bot, round_corrente):\n    print(\"\\n\" + \"=\" * 58)\n    print((\"ROUND \" + str(round_corrente)).center(58))\n    print(\"=\" * 58)\n    stampa_pokemon(bot, \"BOT\")\n    print()\n    stampa_pokemon(giocatore, \"TU\")\n    print()\n\n\ndef esegui_attacco(attaccante, difensore, mossa):\n    danno = calcola_danno(attaccante, difensore, mossa)\n    difensore[VITA] = difensore[VITA] - danno\n    if difensore[VITA] < 0:\n        difensore[VITA] = 0\n\n    print(\"\\n>> \" + attaccante[NOME] + \" usa \"\n          + mossa[MOSSA_NOME] + \"!\")\n    print(\"   danno inflitto: \" + str(danno))\n    if e_debole(difensore[TIPO], attaccante[TIPO]):\n        print(\"   E' super efficace!\")\n    print(\"   HP di \" + difensore[NOME] + \": \"\n          + barra_vita(difensore[VITA], difensore[VITA_MAX]))\n    return danno\n\n\ndef turno_bot(bot, giocatore):\n    mossa = random.choice(bot[MOSSE_POKEMON])\n    esegui_attacco(bot, giocatore, mossa)\n\n\ndef main():\n    candidati = genera_pokemon(3)\n\n    pulisci_schermo()\n    scelta = scegli_pokemon(candidati)\n    giocatore = candidati[scelta]\n\n    rimanenti = []\n    for i in range(len(candidati)):\n        if i != scelta:\n            rimanenti.append(candidati[i])\n    bot = random.choice(rimanenti)\n\n    pulisci_schermo()\n    print(\"Il tuo avversario e' \" + bot[NOME]\n          + \" [\" + bot[TIPO] + \"]!\")\n    input(\"Premi INVIO per iniziare lo scontro...\")\n\n    round_corrente = 1\n    while giocatore[VITA] > 0 and bot[VITA] > 0:\n        pulisci_schermo()\n        stampa_schermo(giocatore, bot, round_corrente)\n\n        stampa_mosse(giocatore)\n        numero = leggi_intero(\"\\nScegli una mossa (1-4): \", 1, 4)\n        mossa = giocatore[MOSSE_POKEMON][numero - 1]\n\n        esegui_attacco(giocatore, bot, mossa)\n\n        if bot[VITA] > 0:\n            input(\"\\nPremi INVIO: il bot sta per rispondere...\")\n            turno_bot(bot, giocatore)\n\n        if giocatore[VITA] > 0 and bot[VITA] > 0:\n            input(\"\\nPremi INVIO per il prossimo round...\")\n\n        round_corrente = round_corrente + 1\n\n    pulisci_schermo()\n    print(\"=\" * 58)\n    if giocatore[VITA] > 0:\n        print(\"COMPLIMENTI \" + giocatore[NOME]\n              + \"! Hai vinto lo scontro!\")\n    else:\n        print(\"COMPLIMENTI \" + bot[NOME]\n              + \"! Il bot ha vinto lo scontro!\")\n    print(\"=\" * 58)\n    print(giocatore[NOME] + \": \"\n          + barra_vita(giocatore[VITA], giocatore[VITA_MAX]))\n    print(bot[NOME] + \": \"\n          + barra_vita(bot[VITA], bot[VITA_MAX]))\n\n\nif __name__ == \"__main__\":\n    main()"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "checklist-prima-di-consegnare",
+              "number": "6.2",
+              "title": "Checklist prima di consegnare",
+              "titleHtml": "Checklist prima di consegnare",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Controlli finali",
+                  "titleHtml": "Controlli finali",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Dati e scontro</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<ul>\n<li>I 3 Pokémon hanno statistiche nei range richiesti.</li>\n<li>Ogni Pokémon ha esattamente 4 mosse diverse.</li>\n<li>La scelta 1–3 non manda il programma in errore.</li>\n<li>Il bot usa uno dei due Pokémon rimanenti.</li>\n<li>Il giocatore attacca per primo.</li>\n</ul>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<p><strong>Danno e output</strong></p>"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<ul>\n<li>Bonus tipo, difesa e debolezza sono nell'ordine giusto.</li>\n<li>La vita non scende sotto zero.</li>\n<li>Le barre HP sono proporzionali alla vita.</li>\n<li>Il messaggio finale nomina il vincitore.</li>\n<li>Il codice è diviso in funzioni con un compito chiaro.</li>\n</ul>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "possibili-estensioni",
+              "number": "6.3",
+              "title": "Possibili estensioni",
+              "titleHtml": "Possibili estensioni",
+              "blocks": [
+                {
+                  "type": "collapse",
+                  "title": "Idee per continuare",
+                  "titleHtml": "Idee per continuare",
+                  "variant": "plain",
+                  "open": false,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "html": "<ul>\n<li>Aggiungere pozioni che curano una volta per partita.</li>\n<li>Aggiungere mosse di stato (cura, difesa aumentata).</li>\n<li>Salvare i risultati su un file di testo.</li>\n<li>Fare un torneo tra 3 Pokémon.</li>\n<li>Mostrare la mossa del bot prima del messaggio di danno.</li>\n<li>Colorare la barra in base alla percentuale.</li>\n<li>Usare <code>time.sleep</code> per rallentare le stampe.</li>\n</ul>"
+                    },
+                    {
+                      "type": "callout",
+                      "label": "Consiglio",
+                      "labelHtml": "Consiglio",
+                      "tone": "quote",
+                      "html": "<p>Prima di aggiungere una funzione, chiediti: che input riceve? che output produce? che cosa modifica?</p>"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
+      "preamble": [],
       "stats": {
-        "sections": 0,
-        "subsections": 0,
-        "details": 0,
-        "words": 14,
-        "readTime": 1
+        "sections": 6,
+        "subsections": 19,
+        "details": 17,
+        "words": 1133,
+        "readTime": 6
       }
     },
     {
