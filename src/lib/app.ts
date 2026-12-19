@@ -9,10 +9,10 @@ import {
 } from './content';
 import { renderBlocks } from './render';
 import {
-  PYTHON_IDIOMATICO_ID,
-  PYTHON_IDIOMATICO_MAPS,
-  countMapNodes,
-} from '../data/python-idiomatico-map';
+  moduleHasMap,
+  moduleMapNodeCount,
+  moduleMapsForSection,
+} from '../data/maps';
 import { focusMapNode, mountMaps, renderMapCard } from './map-view';
 import {
   getLayout,
@@ -314,10 +314,6 @@ function legacyLinkMarkup(module: ModuleEntry): string {
   return `<p class="o-module-legacy"><a href="${escapeHtml(legacyModuleUrl(module.id))}" target="_blank" rel="noopener noreferrer">Versione legacy ↗</a></p>`;
 }
 
-function moduleHasMap(moduleId: string): boolean {
-  return moduleId === PYTHON_IDIOMATICO_ID;
-}
-
 function headerMarkup(module?: ModuleEntry, mapView = false): string {
   const hasMap = Boolean(module && moduleHasMap(module.id));
   return `<header class="o-header">
@@ -423,11 +419,7 @@ const SCHEMA_SVG = `<svg class="o-schema-svg" viewBox="0 0 480 360" role="img" a
 </svg>`;
 
 function moduleNodeCount(moduleId: string): number {
-  if (moduleId !== PYTHON_IDIOMATICO_ID) return 0;
-  return Object.values(PYTHON_IDIOMATICO_MAPS).reduce(
-    (total, maps) => total + maps.reduce((sum, map) => sum + countMapNodes(map.root), 0),
-    0,
-  );
+  return moduleMapNodeCount(moduleId);
 }
 
 function renderHome(): string {
@@ -486,7 +478,7 @@ function renderHome(): string {
         <p class="o-hero-sub">${escapeHtml(content.site.description)}</p>
         <div class="o-hero-actions">
           <a href="#moduli" class="o-btn-primary"><span aria-hidden="true">▸</span> Scegli un modulo</a>
-          <span class="o-hero-note">sezioni · sottosezioni richiudibili · mappa concettuale dove disponibile</span>
+          <span class="o-hero-note">sezioni · sottosezioni richiudibili · mappa concettuale per ogni modulo</span>
         </div>
       </div>
       <div class="o-schema">${SCHEMA_SVG}</div>
@@ -662,7 +654,7 @@ function renderModule(module: ModuleEntry): string {
   </main>`;
 }
 
-function renderMapUnavailable(module: ModuleEntry, mappedId: string): string {
+function renderMapUnavailable(module: ModuleEntry): string {
   const trackLabel = TRACK_LABELS[module.track] ?? module.track;
   const trackHue = TRACK_HUES[module.track] ?? 200;
   return `<main id="contenuto" class="o-module">
@@ -681,12 +673,11 @@ function renderMapUnavailable(module: ModuleEntry, mappedId: string): string {
     <div class="o-empty o-empty--map">
       <span class="o-empty-tag">[ MAPPA IN ARRIVO ]</span>
       <div class="o-empty-body">
-        <p>La mappa concettuale di questo modulo non è ancora disponibile. Per ora è attiva la mappa di <strong>Python idiomatico</strong> (Prime).</p>
+        <p>La mappa concettuale di questo modulo non è ancora disponibile.</p>
         <p>Puoi leggere il testo completo in versione estesa: stessa struttura, stessi contenuti.</p>
       </div>
       <div class="o-map-empty-actions">
         <a class="o-btn-primary" href="/${module.id}/" data-link>Apri il testo completo →</a>
-        ${module.id !== mappedId ? `<a class="o-back" data-link href="/${mappedId}/mappa/">Mappa di Python idiomatico →</a>` : ''}
         <a class="o-back" data-link href="/">← Torna all'indice</a>
       </div>
     </div>
@@ -697,7 +688,6 @@ function renderMapPage(module: ModuleEntry): string {
   const trackLabel = TRACK_LABELS[module.track] ?? module.track;
   const trackHue = TRACK_HUES[module.track] ?? 200;
   const totalLabel = String(module.stats.sections).padStart(2, '0');
-  const isMapped = moduleHasMap(module.id);
 
   if (!module.hasSections) {
     return `<main id="contenuto" class="o-module">
@@ -721,7 +711,7 @@ function renderMapPage(module: ModuleEntry): string {
     </main>`;
   }
 
-  if (!isMapped) return renderMapUnavailable(module, PYTHON_IDIOMATICO_ID);
+  if (!moduleHasMap(module.id)) return renderMapUnavailable(module);
 
   const consoleItems = module.sections
     .map(
@@ -756,7 +746,7 @@ function renderMapPage(module: ModuleEntry): string {
     .map((section) => {
       const hue = hueForSection(section);
       const leadHtml = section.lead.length > 0 ? renderBlocks(section.lead) : '';
-      const maps = PYTHON_IDIOMATICO_MAPS[section.id] ?? [];
+      const maps = moduleMapsForSection(module.id, section.id);
       const mapHtml =
         maps.length > 0
           ? `<div class="o-sheet-maps${maps.length > 1 ? ' o-sheet-maps--multi' : ''}">${maps

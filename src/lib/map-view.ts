@@ -1,12 +1,12 @@
 import hljs from 'highlight.js/lib/core';
 import cpp from 'highlight.js/lib/languages/cpp';
 import python from 'highlight.js/lib/languages/python';
-import {
-  PYTHON_IDIOMATICO_MAPS,
-  type MapCode,
-  type MapNode,
-  type MapNodeKind,
-  type SectionMap,
+import { findMapById } from '../data/maps';
+import type {
+  MapCode,
+  MapNode,
+  MapNodeKind,
+  SectionMap,
 } from '../data/python-idiomatico-map';
 
 hljs.registerLanguage('python', python);
@@ -244,8 +244,8 @@ function createController(card: HTMLElement, root: MapNode): MapController {
     const weights = branches.map((branch) => 1 + (branch.children?.length ?? 0) * 0.3);
     const totalWeight = weights.reduce((total, weight) => total + weight, 0) || 1;
     const r1 = Math.min(W * 0.22, H * 0.26);
-    const rx2 = W * 0.385;
-    const ry2 = H * 0.44;
+    const rx2 = W * 0.405;
+    const ry2 = H * 0.45;
 
     positions = new Map();
     positions.set(root.id, { x: cx, y: cy, angle: 0 });
@@ -264,7 +264,7 @@ function createController(card: HTMLElement, root: MapNode): MapController {
       branchPositions.push({ node: branch, point, index });
 
       const leaves = branch.children ?? [];
-      const spread = Math.min(Math.PI * 0.42, sector * 0.72);
+      const spread = Math.min(Math.PI * 0.42, sector * 0.70);
       leaves.forEach((leaf, leafIndex) => {
         const leafAngle =
           leaves.length === 1
@@ -430,10 +430,9 @@ function createController(card: HTMLElement, root: MapNode): MapController {
 export function mountMaps(scope: ParentNode = document): () => void {
   const cleanups: (() => void)[] = [];
   scope.querySelectorAll<HTMLElement>('[data-map-card]').forEach((card) => {
-    const sectionId = card.dataset.mapSection;
     const mapId = card.dataset.mapId;
-    if (!sectionId || !mapId) return;
-    const map = (PYTHON_IDIOMATICO_MAPS[sectionId] ?? []).find((entry) => entry.id === mapId);
+    if (!mapId) return;
+    const map = findMapById(mapId);
     if (!map) return;
     const controller = createController(card, map.root);
     controllers.set(card, controller);
