@@ -5,37 +5,91 @@ order: 3
 summary: Il ciclo for, enumerate, sorted/min/max, f-string e slicing per scrivere codice Python più chiaro.
 ---
 
-## Il `for each` e l'operatore `in`
+## Il ciclo `for` e il `for each`
 
-Python permette di scorrere direttamente i **valori** di una sequenza invece che i suoi indici, e di verificare la presenza di un elemento con `in`. A ogni problema affianchiamo la soluzione "non idiomatica" già conosciuta e la soluzione "idiomatica" con la sintassi nuova.
+Python offre due modi principali per scorrere una sequenza: il `for` con `range()` per ripetere un numero noto di volte e il `for each` per leggere direttamente i valori. Negli esercizi precedenti abbiamo usato volutamente una sintassi povera per capire meglio le motivazioni per utilizzare Python idiomatico.
 
-- `for valore in sequenza` scorre gli elementi senza `range()`, `len()` o `lista[i]`.
-- `x in sequenza` e `x not in sequenza` controllano l'appartenenza.
-- `sum()`, `max()` e `min()` sostituiscono gli accumulatori quando l'operazione è una sola.
-- Il `for i in range(...)` resta lo strumento giusto quando l'indice serve davvero.
+- `for i in range(n)` ripete un blocco un numero noto di volte; il limite finale è escluso.
+- `for valore in lista` scorre direttamente gli elementi, quando l'indice non serve.
+- L'indice resta necessario per modificare in place, confrontare elementi vicini o accedere a posizioni speculari.
+- "Idiomatico" non significa "sempre più corto": significa usare la sintassi che esprime meglio l'operazione.
 
-### Scorrere i valori di una sequenza
+### Il ciclo `for`
 
-<Collapse title="Dal ciclo con indice al for each" variant="plain">
-
-Negli esercizi precedenti avevamo delle regole volutamente povere: niente `in`, `sum()`, `max()`, `min()`; niente metodi come `.sort()`, `.count()`, `.index()`; cicli solo con `for i in range(...)` o `while`; accesso agli elementi **solo tramite indice** (`lista[i]`). Servivano per allenare la logica. Ora che la logica c'è, possiamo scrivere lo **stesso programma** in modo più corto, leggibile e meno soggetto a errori.
-
-#### Il ciclo con indice
-
-Con il ciclo con indice:
+Il `for` si usa quando sai **quante volte** ripetere un blocco o quando ti serve l'indice. I valori che la variabile assume sono prodotti da `range()`:
 
 ```python
-lista = [10, 20, 30]
-
-for i in range(len(lista)):
-    print(lista[i])
+for i in range(5):
+    print(i)      # Output: 0 1 2 3 4
 ```
 
-Il ciclo produce gli **indici** `0, 1, 2`; dentro il blocco usiamo `lista[i]` per ottenere il valore. Funziona, ma stiamo usando un giro di informazione in più: a noi interessano i **valori**, non le posizioni.
+`range(5)` produce i numeri `0, 1, 2, 3, 4`: a ogni giro `i` assume uno di questi valori e il blocco viene eseguito.
 
-#### Il `for each`
+> **N.B.** `range(5)` parte da `0` e si ferma **prima** di `5`: il limite finale è **escluso**.
 
-Python permette di scorrere direttamente gli **elementi** di una sequenza:
+#### Confronto tra `while` e `for`
+
+```python
+# Con while
+i = 0
+while i < 5:
+    print(i)
+    i = i + 1
+
+# Con for
+for i in range(5):
+    print(i)
+```
+
+Le due versioni stampano `0 1 2 3 4`. Con il `for` inizializzazione, condizione e aggiornamento sono racchiusi in una sola riga: usalo quando sai **quante volte** ripetere.
+
+#### Varianti di `range()`
+
+```python
+range(fine)                 # 1 parametro: da 0 a fine esclusa
+range(inizio, fine)         # 2 parametri: da inizio a fine esclusa
+range(inizio, fine, passo)  # 3 parametri: avanza di passo
+```
+
+| Scrittura          | Valori prodotti |
+| ------------------ | --------------- |
+| `range(5)`         | `0 1 2 3 4`     |
+| `range(2, 6)`      | `2 3 4 5`       |
+| `range(0, 10, 2)`  | `0 2 4 6 8`     |
+| `range(5, 0, -1)`  | `5 4 3 2 1`     |
+
+```python
+for i in range(1, 4):
+    print("giro", i)   # giro 1, giro 2, giro 3
+```
+
+`range` può ricevere **inizio**, **fine** (esclusa) e **passo**: se il passo è negativo si conta all'indietro.
+
+<Collapse title="Esempio: scorrere un vettore al contrario">
+```python
+v = [10, 20, 30, 40, 50]
+
+for i in range(len(v) - 1, -1, -1):
+    print(v[i])   # 50, poi 40, 30, 20, 10
+```
+</Collapse>
+
+<Collapse title="Esempio: contare i numeri pari in un vettore">
+```python
+v = [4, 7, 2, 9, 10, 3]
+
+pari = 0
+for i in range(len(v)):
+    if v[i] % 2 == 0:
+        pari = pari + 1
+
+print(pari)   # 3
+```
+</Collapse>
+
+### Il `for each`
+
+Python permette di scorrere direttamente gli elementi di una sequenza:
 
 ```python
 lista = [10, 20, 30]
@@ -67,125 +121,25 @@ Le due versioni stampano **la stessa cosa**. La seconda dice esattamente quello 
 
 > **N.B.** Il `for each` funziona su qualsiasi sequenza: liste, stringhe, e più avanti anche su altri tipi di collezioni.
 
+<Collapse title="Esempio: stampare tutti gli elementi di un vettore">
+```python
+v = [3, 7, 2, 9]
+
+for valore in v:
+    print(valore)
+```
 </Collapse>
 
-### Appartenenza, somme e estremi
-
-<Collapse title="L'operatore in">
-
+<Collapse title="Esempio: stampare tutti gli elementi di una stringa">
 ```python
-lista = [4, 8, 15, 16, 23, 42]
-cercato = 15
+parola = "ciao"
 
-print("Trovato:", cercato in lista)
+for carattere in parola:
+    print(carattere)
 ```
-
-`x in sequenza` restituisce:
-
-- `True` se `x` compare almeno una volta nella sequenza;
-- `False` altrimenti;
-- funziona anche sulle stringhe: `"a" in "casa"` vale `True`.
-
-Esiste anche la forma negata:
-
-```python
-if cercato not in lista:
-    print("Non c'è")
-```
-
 </Collapse>
 
-<Collapse title="Media e somma: dall'accumulatore a sum()">
-
-#### Versione con indice
-
-**Non idiomatico**
-
-```python
-voti = [7, 4, 9, 6]
-
-somma = 0
-for i in range(len(voti)):
-    somma = somma + voti[i]
-
-media = somma / len(voti)
-print(media)
-```
-
-#### Versione con il `for each`
-
-**Idiomatico**
-
-```python
-voti = [7, 4, 9, 6]
-
-somma = 0
-for voto in voti:
-    somma = somma + voto
-
-media = somma / len(voti)
-print(media)
-```
-
-L'accumulatore `somma` resta, ma sparisce tutta la gestione dell'indice: il ciclo ora dice *"per ogni voto, aggiungilo alla somma"*.
-
-#### La scorciatoia `sum()`
-
-Quando serve sommare tutti gli elementi di una lista, Python ha già una funzione pronta:
-
-```python
-voti = [7, 4, 9, 6]
-
-media = sum(voti) / len(voti)
-print(media)      # 6.5
-```
-
-- `sum(sequenza)` restituisce la somma di tutti gli elementi.
-- `len(sequenza)` restituisce il numero di elementi.
-
-Da qui in avanti useremo `sum()` senza reimplementarla: il ciclo con accumulatore resta utile quando la somma non è l'unica operazione da fare.
-
-</Collapse>
-
-<Collapse title="Massimo e minimo con il for each">
-
-#### Ricerca del massimo con indice
-
-**Non idiomatico**
-
-```python
-lista = [3, 7, 2, 9, 5]
-
-massimo = lista[0]
-for i in range(len(lista)):
-    if lista[i] > massimo:
-        massimo = lista[i]
-
-print(massimo)
-```
-
-#### Ricerca del massimo con il `for each`
-
-**Idiomatico**
-
-```python
-lista = [3, 7, 2, 9, 5]
-
-massimo = lista[0]
-for valore in lista:
-    if valore > massimo:
-        massimo = valore
-
-print(massimo)
-```
-
-La stessa struttura funziona per il minimo: basta partire da `lista[0]` e usare `<`. Le funzioni `max()` e `min()` arriveranno tra poco e elimineranno anche l'accumulatore.
-
-</Collapse>
-
-### I casi in cui serve l'indice
-
-<Collapse title="Quando il for each non basta: i tre controesempi" variant="plain">
+### Quando il `for each` non basta
 
 Il `for each` è comodo quando ci serve **solo il valore** di ogni elemento. Ma in alcuni problemi l'indice è parte della soluzione:
 
@@ -195,8 +149,7 @@ Il `for each` è comodo quando ci serve **solo il valore** di ogni elemento. Ma 
 
 In questi casi il `for i in range(...)` **resta superiore**: non è sintassi primitiva, è lo strumento giusto.
 
-#### Inversione in place
-
+<Collapse title="Controesempio 1 — inversione in place" variant="plain">
 Vogliamo invertire la lista **senza crearne una nuova**.
 
 ```python
@@ -218,9 +171,9 @@ Perché serve l'indice:
 - `for valore in v` ci dà una copia del valore, non la casella da modificare.
 
 > **N.B.** In Python esistono `v.reverse()` e `v[::-1]`, ma l'algoritmo di inversione in place è un ottimo esercizio di logica.
+</Collapse>
 
-#### Parola palindroma
-
+<Collapse title="Controesempio 2 — parola palindroma" variant="plain">
 Una parola è **palindroma** se si legge uguale da sinistra a destra e da destra a sinistra.
 
 ```python
@@ -241,9 +194,9 @@ Perché serve l'indice:
 - e così via.
 
 Con `for c in s` avremmo solo un carattere alla volta, senza il suo "specchio" dall'altra parte; più avanti lo slicing renderà questo controllo una riga.
+</Collapse>
 
-#### Lista crescente
-
+<Collapse title="Controesempio 3 — lista crescente" variant="plain">
 Una lista è **crescente** se ogni elemento è maggiore o uguale al precedente.
 
 ```python
@@ -263,6 +216,17 @@ Perché serve l'indice:
 - il ciclo parte da `1`, così `lista[i - 1]` esiste sempre.
 
 Con il `for each` si può fare tenendo da parte il valore precedente in una variabile, ma il codice diventa meno diretto: qui l'indice descrive meglio il problema.
+</Collapse>
+
+<Collapse title="Riepilogo: for each e indice">
+
+- `for valore in sequenza:` scorre direttamente i **valori**.
+- È la scelta migliore quando l'indice **non serve**.
+- Evita `range(len(...))` e `lista[i]`, quindi riduce gli errori.
+- Il `for i in range(...)` resta la scelta giusta per:
+  - modificare gli elementi in place;
+  - confrontare elementi vicini;
+  - accedere a posizioni speculari (palindroma, inversione).
 
 > **N.B.** "Idiomatico" non significa "sempre più corto": significa usare la sintassi che descrive meglio l'operazione.
 
@@ -273,13 +237,11 @@ Con il `for each` si può fare tenendo da parte il valore precedente in una vari
 Quando servono insieme posizione e valore, `enumerate` restituisce a ogni giro una coppia `(indice, valore)` che si può spacchettare in due variabili.
 
 - `for i, valore in enumerate(sequenza)` dà **indice e valore** in un colpo solo.
-- `start=1` fa partire il conteggio da `1` (utile per numerazioni "umane").
+- `start=x` fa partire il conteggio da `x`, anziché da zero.
 - Serve per numerare, trovare posizioni, modificare in place e fermarsi alla prima occorrenza.
 - Se l'indice non serve davvero, il `for each` resta più semplice.
 
-### Coppie indice-valore
-
-<Collapse title="Spacchettamento della coppia e parametro start" variant="plain">
+### Quando servono indice e valore
 
 A volte non basta il valore: ci serve anche **dove** si trova. Per esempio, dato `nomi = ["Ada", "Luca", "Sara"]`, vogliamo stampare:
 
@@ -289,7 +251,9 @@ A volte non basta il valore: ci serve anche **dove** si trova. Per esempio, dato
 3 Sara
 ```
 
-Con il solo `for nome in nomi` non sappiamo a che punto siamo. Con `range(len(nomi))` otteniamo l'indice, ma perdiamo la comodità di leggere direttamente il valore.
+Con il solo `for nome in nomi` non sappiamo a che punto siamo. Con `range(len(nomi))` otteniamo l'indice, ma perdiamo la comodità di leggere direttamente il valore. `enumerate` risolve esattamente questo problema.
+
+### Sintassi di `enumerate`
 
 ```python
 nomi = ["Ada", "Luca", "Sara"]
@@ -327,7 +291,7 @@ for i, nome in enumerate(nomi):
 
 `enumerate` è la sintassi idiomatica quando il problema richiede **sia la posizione sia il contenuto**.
 
-#### Il parametro `start=1`
+#### Il parametro `start`
 
 ```python
 nomi = ["Ada", "Luca", "Sara"]
@@ -340,34 +304,41 @@ for posizione, nome in enumerate(nomi, start=1):
 
 > **N.B.** Se vi accorgete di scrivere `for i in range(len(lista))` e poi usare **sia** `i` **sia** `lista[i]`, probabilmente `enumerate` è la scelta più leggibile.
 
-</Collapse>
+### Esempi
 
-### Casi d'uso tipici
-
-<Collapse title="Numerazione, posizione del massimo e tutte le posizioni">
-
-#### Stampa numerata
-
-Non idiomatico:
-
+<Collapse title="Esempio: lista numerata con start=1">
 ```python
+# Non idiomatico
 nomi = ["Ada", "Luca", "Sara"]
 
 for i in range(len(nomi)):
     print(i + 1, nomi[i])
-```
 
-Idiomatico:
-
-```python
+# Idiomatico
 nomi = ["Ada", "Luca", "Sara"]
 
 for posizione, nome in enumerate(nomi, start=1):
     print(posizione, nome)
 ```
+</Collapse>
 
-#### Posizione del massimo
+<Collapse title="Esempio: stringa">
+Anche una stringa è una sequenza: `enumerate` funziona allo stesso modo.
 
+```python
+for i, c in enumerate("ciao"):
+    print(i, c)
+```
+
+```text
+0 c
+1 i
+2 a
+3 o
+```
+</Collapse>
+
+<Collapse title="Altro caso d'uso: posizione del massimo">
 ```python
 voti = [6, 9, 7, 8]
 
@@ -385,9 +356,9 @@ print(indice_massimo)   # 1
 Con `enumerate` la condizione usa direttamente `voto`, mentre l'aggiornamento usa `i`: non dobbiamo più scrivere `voti[i]` per leggere il valore.
 
 > **N.B.** Con più massimi uguali restituisce la **prima** posizione (aggiorna solo con `>`).
+</Collapse>
 
-#### Tutte le posizioni
-
+<Collapse title="Altro caso d'uso: tutte le posizioni">
 ```python
 lista = [5, 10, 15, 10, 20, 10]
 cercato = 10
@@ -401,11 +372,9 @@ print(posizioni)   # [1, 3, 5]
 ```
 
 Il codice si legge quasi come l'enunciato: *per ogni posizione e valore, se il valore è quello cercato, salva la posizione*.
-
 </Collapse>
 
-<Collapse title="Modificare la lista in place" variant="plain">
-
+<Collapse title="Altro caso d'uso: modificare la lista in place">
 Qui il `for each` da solo **non basta**: `for valore in lista` dà una copia del valore, e assegnare `valore = 0` non cambia la lista.
 
 ```python
@@ -424,15 +393,9 @@ print(lista)   # [5, 0, 8, 0, 3]
 - `i` per **scrivere** nella posizione giusta.
 
 > **N.B.** Questo è il caso tipico in cui `enumerate` batte sia il `for each` sia il `for` con indice: unisce il meglio dei due.
-
 </Collapse>
 
-### Fermarsi alla prima occorrenza
-
-<Collapse title="Stop anticipato con break e iterazione su stringhe">
-
-#### Ricerca con `break`
-
+<Collapse title="Altro caso d'uso: fermarsi alla prima occorrenza">
 ```python
 lista = [4, 8, 15, 16, 23]
 cercato = 15
@@ -451,270 +414,146 @@ if trovato == False:
 - `break` interrompe il ciclo appena troviamo il valore.
 - `enumerate` fornisce l'indice senza doverlo gestire a mano.
 - La variabile `trovato` distingue "trovato" da "finito il ciclo senza trovarlo".
+</Collapse>
 
-#### Enumerare una stringa
+### Riepilogo
 
-Anche una stringa è una sequenza: `enumerate` funziona allo stesso modo.
+<Collapse title="Riepilogo `enumerate`">
 
-```python
-for i, c in enumerate("ciao"):
-    print(i, c)
-```
+- `for i, valore in enumerate(sequenza):` dà **indice e valore** a ogni giro.
+- `start=x` fa partire il conteggio da `x`, anziché da zero.
+- È la scelta giusta quando servono entrambi:
+  - numerare gli elementi;
+  - trovare posizioni;
+  - modificare in place;
+  - fermarsi alla prima occorrenza.
+- Il `for each` resta meglio quando l'indice **non serve davvero**.
 
-```text
-0 c
-1 i
-2 a
-3 o
-```
+> **N.B.** Se vi accorgete di scrivere `for i in range(len(lista))` e poi usare **sia** `i` **sia** `lista[i]`, probabilmente `enumerate` è la scelta più leggibile.
 
 </Collapse>
 
 ## Funzioni integrate: `sorted`, `min`, `max` e `key`
 
-Python offre funzioni già pronte per minimo, massimo, somma e ordinamento: non sono scorciatoie da evitare, ma il modo normale di scrivere questi programmi in Python.
+Python offre funzioni già pronte per minimo, massimo, somma e ordinamento: non sono scorciatoie da evitare, ma il modo normale di scrivere questi programmi in Python. Anche l'operatore `in` è uno strumento pronto per verificare l'appartenenza.
 
 - `min`, `max`, `sum` e `sorted` sono funzioni **pure**: non modificano l'originale.
 - `sorted(v)` crea una **nuova lista** ordinata; `v.sort()` modifica la lista sul posto e restituisce `None`.
 - `reverse=True` ordina dal più grande al più piccolo; `key=...` ordina o seleziona secondo un criterio.
+- `x in sequenza` e `x not in sequenza` verificano se un elemento è presente.
 - `max()` e `min()` su una lista vuota danno errore.
 
-### Le funzioni integrate e i casi limite
+### `sum()`
 
-<Collapse title="Le funzioni integrate in tabella">
+```python
+voti = [7, 4, 9, 6]
 
-#### Le funzioni principali
+print(sum(voti))                 # 26
+print(sum(voti) / len(voti))     # 6.5
+```
 
-| Funzione | Cosa restituisce |
-| -------- | ---------------- |
-| `min(sequenza)` | l'elemento più piccolo |
-| `max(sequenza)` | l'elemento più grande |
-| `sum(sequenza)` | la somma degli elementi |
-| `sorted(sequenza)` | una **nuova lista** ordinata |
+`sum(sequenza)` restituisce la somma di tutti gli elementi; la media è la somma divisa per il numero di elementi. Su una lista vuota restituisce `0`.
 
-#### Purezza e modifica sul posto
+```python
+print(sum([1, 2, 3], 10))        # 16
+```
 
-Sono funzioni **pure**: non modificano la sequenza originale e restituiscono un nuovo valore. `sort()` invece è un metodo e modifica la lista sul posto.
+`sum(sequenza, start=0)` accetta un secondo argomento opzionale, `start` (`int`, predefinito `0`): la somma parte da quel numero invece che da `0`.
 
-| Funzione | Restituisce | Modifica l'originale? |
-| -------- | ----------- | --------------------- |
-| `min(v)` | il minimo | no |
-| `max(v)` | il massimo | no |
-| `sum(v)` | la somma | no |
-| `sorted(v)` | una nuova lista ordinata | no |
-| `v.sort()` | `None` | **sì** |
-
-</Collapse>
-
-<Collapse title="Minimo, massimo e liste vuote" variant="plain">
-
-#### Versione con il ciclo
-
-**Non idiomatico**
+### `min()` e `max()`
 
 ```python
 lista = [3, 7, 2, 9, 5]
 
-massimo = lista[0]
-minimo = lista[0]
-
-for valore in lista:
-    if valore > massimo:
-        massimo = valore
-    if valore < minimo:
-        minimo = valore
-
-print("massimo:", massimo)
-print("minimo:", minimo)
+print(min(lista))   # 2
+print(max(lista))   # 9
 ```
 
-#### Versione con `max()` e `min()`
-
-**Idiomatico**
+`min(sequenza)` restituisce l'elemento più piccolo, `max(sequenza)` il più grande. Entrambi accettano anche più argomenti separati: `max(3, 7, 2)` vale `7`.
 
 ```python
-lista = [3, 7, 2, 9, 5]
+parole = ["programma", "re", "casa", "sole"]
 
-print("massimo:", max(lista))
-print("minimo:", min(lista))
+print(min(parole, key=len))   # "re"
+print(max(parole, key=len))   # "programma"
 ```
 
-`max()` e `min()` accettano anche più argomenti separati: `max(3, 7, 2)` vale `7`.
+`key` è un parametro opzionale (una funzione, predefinito `None`): stabilisce su cosa confrontare gli elementi. Qui `key=len` sceglie la parola più corta o più lunga.
 
-#### Liste vuote e `ValueError`
+> **N.B.** Su una lista vuota `max()` e `min()` danno `ValueError`: se la lista può essere vuota, controllala prima.
 
-**Attenzione alle liste vuote**
+### `l.reverse()`
 
 ```python
-numeri = []
+v = [1, 2, 3, 4, 5]
 
-print(max(numeri))   # ValueError: max() arg is an empty sequence
+v.reverse()
+
+print(v)   # [5, 4, 3, 2, 1]
 ```
 
-Non esiste il massimo di una lista vuota. Se la lista può essere vuota, va controllato prima:
+`lista.reverse()` inverte la lista **sul posto** e restituisce `None`.
 
 ```python
-if len(numeri) > 0:
-    print(max(numeri))
-else:
-    print("La lista è vuota")
+v = [1, 2, 3]
+
+print(v.reverse())   # None
+print(v)             # [3, 2, 1]
 ```
 
-> **N.B.** Lo stesso vale per `min()` e per la media: `sum(numeri) / len(numeri)` dà una divisione per zero se la lista è vuota.
+Non crea una nuova lista: modifica quella originale.
 
-</Collapse>
-
-### Ordinare una sequenza
-
-<Collapse title="Ordinare: sorted(), .sort() e reverse" variant="plain">
-
-Ci sono due modi per ordinare, ma **non sono uguali**.
-
-#### `sorted(lista)`: una nuova lista
+### `sort()` e `sorted()`
 
 ```python
 voti = [8, 6, 9, 7]
-ordinati = sorted(voti)
 
+ordinati = sorted(voti)
 print(ordinati)   # [6, 7, 8, 9]
 print(voti)       # [8, 6, 9, 7]
-```
 
-Restituisce una **nuova lista**; l'originale resta com'è.
-
-#### `lista.sort()`: modifica sul posto
-
-```python
-voti = [8, 6, 9, 7]
 voti.sort()
-
 print(voti)       # [6, 7, 8, 9]
 ```
 
-Modifica la lista **sul posto** e restituisce `None`.
-
-Regola pratica: se vi serve l'originale, usate `sorted()`; se volete trasformare la lista, usate `.sort()`.
-
-#### Ordinamento decrescente
-
-Entrambe le versioni accettano `reverse=True`:
+`sorted(sequenza)` restituisce una **nuova lista** ordinata; `lista.sort()` modifica la lista **sul posto** e restituisce `None`.
 
 ```python
 voti = [8, 6, 9, 7]
 
 print(sorted(voti, reverse=True))   # [9, 8, 7, 6]
 
-voti.sort(reverse=True)
-print(voti)                         # [9, 8, 7, 6]
-```
-
-> **N.B.** `reverse=True` non è la stessa cosa di `.reverse()`: `.reverse()` inverte l'ordine attuale, `reverse=True` ordina dal più grande al più piccolo.
-
-</Collapse>
-
-<Collapse title="Dal selection sort a sorted(), e il caso degli anagrammi">
-
-#### Scrittura manuale: selection sort
-
-**Non idiomatico**
-
-```python
-lista = [5, 3, 8, 1, 9]
-
-for i in range(len(lista)):
-    indice_minimo = i
-    for j in range(i + 1, len(lista)):
-        if lista[j] < lista[indice_minimo]:
-            indice_minimo = j
-    temp = lista[i]
-    lista[i] = lista[indice_minimo]
-    lista[indice_minimo] = temp
-
-print(lista)   # [1, 3, 5, 8, 9]
-```
-
-#### Con `sorted()`
-
-**Idiomatico**
-
-```python
-lista = [5, 3, 8, 1, 9]
-
-lista_ordinata = sorted(lista)
-
-print(lista_ordinata)   # [1, 3, 5, 8, 9]
-```
-
-Scrivere l'algoritmo una volta serve per **capire** come funziona l'ordinamento. Da qui in avanti, per ordinare davvero, si usa `sorted()`.
-
-#### Anagrammi
-
-Due parole sono **anagrammi** se contengono le stesse lettere, anche in ordine diverso. Se ordiniamo le lettere di entrambe le parole, due anagrammi diventano **identici**.
-
-```python
-parola_a = "roma"
-parola_b = "amor"
-
-print(sorted(parola_a) == sorted(parola_b))   # True
-```
-
-`sorted("roma")` restituisce `['a', 'm', 'o', 'r']`; `sorted("amor")` restituisce la stessa lista. Se vogliamo una stringa normale:
-
-```python
-print("".join(sorted(parola_a)))   # "amor"
-```
-
-> **N.B.** `sorted()` funziona su qualsiasi sequenza, anche sulle stringhe. Per confrontare due liste di caratteri basta `==`.
-
-</Collapse>
-
-### Ordinare secondo un criterio
-
-<Collapse title="La chiave key con len, abs e lambda" variant="plain">
-
-A volte non vogliamo l'ordine naturale, ma un ordine basato su qualcos'altro.
-
-```python
 parole = ["programma", "re", "casa", "sole"]
-
-print(sorted(parole, key=len))   # ['re', 'casa', 'sole', 'programma']
+print(sorted(parole, key=len))      # ['re', 'casa', 'sole', 'programma']
 ```
-
-`key=len` significa: *per confrontare due elementi, applica prima `len` a ciascuno*.
-
-La stessa `key` funziona anche con `max` e `min`:
 
 ```python
-parole = ["programma", "re", "casa", "sole"]
-
-print(max(parole, key=len))      # "programma"
+sorted(sequenza, reverse=False, key=None)
+sequenza.sort(reverse=False, key=None)
 ```
 
-- In `sorted` decide l'ordine.
-- In `max` / `min` decide quale elemento è il massimo / minimo.
+- **`reverse`** — parametro opzionale di tipo `bool`, predefinito `False`: se `True` ordina dal più grande al più piccolo.
+- **`key`** — parametro opzionale di tipo funzione, predefinito `None`: funzione applicata a ogni elemento per ottenere il valore su cui confrontare (es. `len`, `abs`).
 
-> **N.B.** `len` si passa **senza parentesi**: non stiamo chiamando la funzione, le stiamo dicendo quale funzione usare.
+> **N.B.** `reverse=True` non è la stessa cosa di `.reverse()`: `.reverse()` inverte l'ordine attuale, `reverse=True` ordina dal più grande al più piccolo. `sorted()` funziona anche sulle stringhe e restituisce una lista di caratteri.
 
-#### Altri esempi con `key`
+### Operatore `in`
 
 ```python
-numeri = [-8, 3, -1, 5]
+lista = [4, 8, 15, 16, 23, 42]
 
-print(sorted(numeri))              # [-8, -1, 3, 5]
-print(sorted(numeri, key=abs))     # [-1, 3, 5, -8]
-
-voti = [("Ada", 8), ("Luca", 6), ("Sara", 9)]
-
-print(sorted(voti, key=lambda voto: voto[1]))
-# [('Luca', 6), ('Ada', 8), ('Sara', 9)]
+print(15 in lista)   # True
+print(7 in lista)    # False
 ```
 
-- `key=abs` ordina per **valore assoluto**.
-- `key=lambda ...` ordina per il campo scelto.
+`x in sequenza` restituisce `True` se `x` compare almeno una volta nella sequenza, `False` altrimenti.
 
-> **N.B.** `lambda` è una funzione anonima compatta: la incontreremo meglio più avanti. Per ora basta sapere che `key` accetta una funzione.
+```python
+print("a" in "casa")      # True
+print("z" not in "casa")  # True
+```
 
-</Collapse>
+Funziona su liste, stringhe e altre collezioni. La forma negata è `not in`.
 
 ## f-string: costruire testo leggibile
 
@@ -782,7 +621,9 @@ Ciao Ada, hai 36 anni.
 
 </Collapse>
 
-<Collapse title="Espressioni dentro le graffe">
+### Espressioni dentro le graffe
+
+<Collapse title="Espressioni dentro le graffe" variant="plain">
 
 #### Calcoli dentro le graffe
 
@@ -813,9 +654,7 @@ print(f"Media: {sum(voti) / len(voti)}")
 
 ### Formattazione e allineamento
 
-<Collapse title="Formattazione dei numeri e report" variant="plain">
-
-#### Formati numerici
+<Collapse title="Decimali" variant="plain">
 
 Dopo i due punti, dentro le graffe, si può specificare **come** formattare il valore:
 
@@ -831,21 +670,12 @@ print(f"Media: {media:.0f}")    # Media: 6
 - `.1f` = 1 cifra decimale.
 - `.0f` = nessuna cifra decimale.
 
-La specifica dopo `:` è potente: non si limita a convertire, **formatta**.
-
-#### Report
-
 ```python
 nome = "Ada"
 voto = 8
 media = 7.5
 
 print(f"{nome} ha preso {voto}, media {media:.2f}")
-```
-
-Possiamo anche includere un'espressione:
-
-```python
 print(f"{nome} ha preso {voto}, dista {10 - voto} punti dal massimo")
 ```
 
@@ -853,9 +683,33 @@ print(f"{nome} ha preso {voto}, dista {10 - voto} punti dal massimo")
 
 </Collapse>
 
-<Collapse title="Allineamento, percentuali e zeri iniziali">
+<Collapse title="Percentuali" variant="plain">
 
-#### Larghezza minima e allineamento
+```python
+print(f"{0.734:.1%}")     # 73.4%
+print(f"{0.734:%}")       # 73.400000%
+```
+
+- `%` moltiplica per 100 e aggiunge il simbolo.
+- `.1%` = percentuale con 1 cifra decimale.
+
+</Collapse>
+
+<Collapse title="Orari" variant="plain">
+
+```python
+ore = 9
+minuti = 5
+
+print(f"{ore:02d}:{minuti:02d}")   # 09:05
+```
+
+- `02d` = intero con almeno 2 cifre, riempite con `0`.
+- `{7:02d}` stampa `07`; `{7:03d}` stampa `007`.
+
+</Collapse>
+
+<Collapse title="Allineamenti" variant="plain">
 
 Nella specifica di formato si indicano **larghezza** e **allineamento**:
 
@@ -870,39 +724,19 @@ print(f"{nome:<10}{voto:>5}")
 - `>5` = larghezza 5, allineato a **destra**.
 - `^10` = centrato.
 
+Esempio tabellare:
+
 ```python
 print(f"{'Nome':<10}{'Voto':>5}")
 print(f"{'Ada':<10}{8:>5}")
 print(f"{'Luca':<10}{6:>5}")
 ```
 
-#### Percentuali e riempimento con zeri
-
-```python
-print(f"{0.734:.1%}")     # 73.4%
-print(f"{0.734:%}")       # 73.400000%
-
-print(f"{7:02d}")         # 07
-print(f"{7:03d}")         # 007
-```
-
-- `%` moltiplica per 100 e aggiunge il simbolo.
-- `02d` = intero con almeno 2 cifre, riempite con `0`.
-
-Esempio pratico: orari e minuti.
-
-```python
-ore = 9
-minuti = 5
-print(f"{ore:02d}:{minuti:02d}")   # 09:05
-```
-
 </Collapse>
 
-### Caratteri speciali nel testo
+### Graffe letterali
 
-<Collapse title="Parentesi graffe letterali">
-
+<Collapse title="Doppie graffe" variant="plain">
 Se nel testo servono davvero le graffe, si raddoppiano:
 
 ```python
@@ -914,6 +748,20 @@ print(f"{{}} contiene un'espressione")
 ```
 
 > **N.B.** `{{` produce `{` e `}}` produce `}`. Una singola graffa apre sempre una sostituzione.
+</Collapse>
+
+### Riepilogo
+
+<Collapse title="Riepilogo f-string">
+
+- `f"..."` attiva le sostituzioni.
+- `{espressione}` inserisce il valore dell'espressione.
+- `{valore:.2f}` formatta un numero con due decimali.
+- `{testo:<10}` e `{numero:>5}` allineano su una larghezza fissa.
+- `{0.734:.1%}` formatta le percentuali.
+- `{{` e `}}` producono graffe letterali.
+
+> **N.B.** Rispetto a `+` e `str()`, la f-string tiene **la frase intera** in una sola stringa: si legge come il testo finale e si modifica senza toccare la punteggiatura.
 
 </Collapse>
 
@@ -927,7 +775,7 @@ Gli **indici negativi** contano dalla fine della sequenza; lo **slicing** estrae
 - Lo slice restituisce sempre una **nuova** sequenza: modificare la copia non modifica l'originale.
 - `v[::-1]` crea una copia invertita; `v.reverse()` modifica la lista sul posto.
 
-### Posizioni dalla fine
+### Indici negativi
 
 <Collapse title="Indici negativi e confronto con len() - k" variant="plain">
 
@@ -980,11 +828,9 @@ print(v[-3])   # 30
 
 </Collapse>
 
-### Estrarre sottosequenze
+### Slicing
 
-<Collapse title="La sintassi dello slicing e le forme abbreviate" variant="plain">
-
-Uno **slice** seleziona una **sottosequenza**:
+Lo **slicing** seleziona una **sottosequenza** di una lista o di una stringa:
 
 ```python
 sequenza[inizio:fine:passo]
@@ -994,20 +840,18 @@ sequenza[inizio:fine:passo]
 - `fine` è **escluso**;
 - `passo` è di quanto avanzare (default `1`).
 
-#### Argomenti opzionali
+Tutti e tre sono opzionali: le forme seguenti li omettono.
 
-Tutti e tre gli argomenti sono opzionali: le forme seguenti li omettono.
+| Scrittura   | Significato                       |
+| ----------- | --------------------------------- |
+| `v[a:b]`    | da `a` incluso a `b` escluso      |
+| `v[:b]`     | dall'inizio a `b` escluso         |
+| `v[a:]`     | da `a` fino alla fine             |
+| `v[:]`      | tutta la sequenza (copia)         |
+| `v[a:b:2]`  | uno ogni due                      |
+| `v[::-1]`   | tutta la sequenza al contrario    |
 
-| Scrittura | Significato |
-| --------- | ----------- |
-| `v[a:b]` | da `a` incluso a `b` escluso |
-| `v[:b]` | dall'inizio a `b` escluso |
-| `v[a:]` | da `a` fino alla fine |
-| `v[:]` | tutta la sequenza (copia) |
-| `v[a:b:2]` | uno ogni due |
-| `v[::-1]` | tutta la sequenza al contrario |
-
-#### Esempi di slicing
+<Collapse title="Esempi con indici e passi">
 
 ```python
 v = [10, 20, 30, 40, 50]
@@ -1026,15 +870,14 @@ print(v[::-1])    # [50, 40, 30, 20, 10]
 
 </Collapse>
 
-### Operazioni comuni con lo slicing
+### Applicazioni pratiche
 
-<Collapse title="Primi, ultimi, copia, inversione e rotazione">
+<Collapse title="Esempi">
 
-#### Primi e ultimi
-
-Non idiomatico:
+<Collapse title="Primi e ultimi" variant="plain">
 
 ```python
+# Non idiomatico
 v = [10, 20, 30, 40, 50, 60]
 
 primi = []
@@ -1047,11 +890,8 @@ for i in range(len(v) - 3, len(v)):
 
 print(primi)
 print(ultimi)
-```
 
-Idiomatico:
-
-```python
+# Idiomatico
 v = [10, 20, 30, 40, 50, 60]
 
 primi = v[:3]
@@ -1063,7 +903,9 @@ print(ultimi)   # [40, 50, 60]
 
 Lo slice descrive **quale parte** della lista vogliamo, non come copiarla passo passo.
 
-#### Inversione: due strumenti diversi
+</Collapse>
+
+<Collapse title="Invertire una lista" variant="plain">
 
 Nuova lista con `v[::-1]`:
 
@@ -1088,7 +930,9 @@ print(v)           # [5, 4, 3, 2, 1]
 
 `v[::-1]` crea una **copia** invertita e lascia l'originale intatto. `v.reverse()` modifica la lista originale e restituisce `None`. Sono due operazioni diverse: scegliete quella che serve.
 
-#### Copiare una lista
+</Collapse>
+
+<Collapse title="Copiare una lista" variant="plain">
 
 ```python
 v = [1, 2, 3]
@@ -1104,41 +948,12 @@ La versione non idiomatica crea una lista vuota e vi aggiunge gli elementi uno p
 
 > **N.B.** `copia = v` **non** crea una copia: fa sì che due nomi puntino alla **stessa** lista. Per una copia vera serve `v[:]` (o `v.copy()`).
 
-#### Rotazione con lo slicing
-
-A sinistra:
-
-```python
-v = [1, 2, 3, 4, 5]
-
-ruotata = v[1:] + v[:1]
-
-print(ruotata)   # [2, 3, 4, 5, 1]
-```
-
-A destra:
-
-```python
-v = [1, 2, 3, 4, 5]
-
-ruotata = v[-1:] + v[:-1]
-
-print(ruotata)   # [5, 1, 2, 3, 4]
-```
-
-L'idea è sempre la stessa: **taglia** la lista in due pezzi con lo slicing e **ricomponila** con `+`.
-
 </Collapse>
 
-### Palindromi, composizione e limiti
-
-<Collapse title="Palindroma: dal ciclo allo slice">
-
-#### Versione con il ciclo
-
-**Non idiomatico**
+<Collapse title="Palindroma manuale con indici negativi" variant="plain">
 
 ```python
+# Non idiomatico
 s = "anna"
 
 palindroma = True
@@ -1149,9 +964,22 @@ for i in range(len(s) // 2):
 print(palindroma)   # True
 ```
 
-#### Versione con lo slicing
+Con gli indici negativi il confronto speculare si scrive direttamente:
 
-**Idiomatico**
+```python
+s = "anna"
+
+palindroma = True
+for i in range(len(s) // 2):
+    if s[i] != s[-1 - i]:
+        palindroma = False
+
+print(palindroma)   # True
+```
+
+</Collapse>
+
+<Collapse title="Palindroma con slicing" variant="plain">
 
 ```python
 s = "anna"
@@ -1161,7 +989,9 @@ print(s == s[::-1])   # True
 
 `s[::-1]` è la parola al contrario. Il confronto `s == s[::-1]` dice esattamente *"la parola è uguale alla sua inversa"*.
 
-#### Palindroma "vera": ignorare maiuscole e spazi
+</Collapse>
+
+<Collapse title="Palindroma vera: ignorare maiuscole e spazi" variant="plain">
 
 Una frase come `"I topi non avevano nipoti"` è palindroma a meno di spazi e maiuscole.
 
@@ -1180,9 +1010,33 @@ print(pulita == pulita[::-1])   # True
 
 </Collapse>
 
-<Collapse title="Comporre slice: i tre voti più alti e i limiti fuori range">
+<Collapse title="Rotazioni" variant="plain">
 
-#### Classifica: i primi tre voti
+**Rotazione a sinistra**
+
+```python
+v = [1, 2, 3, 4, 5]
+
+ruotata = v[1:] + v[:1]
+
+print(ruotata)   # [2, 3, 4, 5, 1]
+```
+
+**Rotazione a destra**
+
+```python
+v = [1, 2, 3, 4, 5]
+
+ruotata = v[-1:] + v[:-1]
+
+print(ruotata)   # [5, 1, 2, 3, 4]
+```
+
+L'idea è sempre la stessa: **taglia** la lista in due pezzi con lo slicing e **ricomponila** con `+`.
+
+</Collapse>
+
+<Collapse title="Classifica: i primi tre voti" variant="plain">
 
 ```python
 voti = [8, 6, 9, 7, 10]
@@ -1201,7 +1055,9 @@ print(sorted(voti, reverse=True)[:3])
 
 > **N.B.** `sorted(...)` produce una lista ordinata; `[:3]` ne prende i primi tre elementi. Due strumenti diversi che si compongono bene.
 
-#### Oltre la lunghezza: indice vs slice
+</Collapse>
+
+<Collapse title="Indice fuori range vs slice" variant="plain">
 
 ```python
 v = [10, 20, 30]
@@ -1214,6 +1070,21 @@ print(v[10:])    # []  -> nessun errore
 - Lo slice accetta anche estremi oltre la lunghezza e restituisce una sequenza vuota.
 
 > **N.B.** Questo è un altro motivo per preferire lo slice quando si vuole "prendere al massimo i primi `k` elementi": funziona anche se la lista è più corta.
+
+</Collapse>
+
+</Collapse>
+
+<Collapse title="Riepilogo">
+
+- `v[-1]` è l'ultimo elemento, `v[-2]` il penultimo.
+- `v[a:b]` prende da `a` incluso a `b` **escluso**.
+- `v[:b]`, `v[a:]`, `v[:]` sono le forme abbreviate.
+- `v[::2]` prende un elemento ogni due; `v[::-1]` inverte.
+- Lo slice restituisce una **nuova** sequenza.
+- `v[::-1]` crea una copia invertita; `v.reverse()` modifica sul posto.
+- Palindroma: `s == s[::-1]`.
+- Rotazione: `v[1:] + v[:1]` a sinistra, `v[-1:] + v[:-1]` a destra.
 
 > **N.B.** Lo slicing è la sintassi idiomatica per "prendi questa parte di sequenza". Se vi trovate a copiare elementi con un ciclo e un indice, chiedetevi se uno slice non faccia la stessa cosa in una riga.
 

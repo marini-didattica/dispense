@@ -69,6 +69,8 @@ jobs:
           for path in \
             "/" \
             "/index.html" \
+            "/favicon.svg" \
+            "/favicon-mappa.svg" \
             "/prime/1-introduzione-python/" \
             "/prime/2-esercizi-python/" \
             "/prime/3-python-idiomatico/" \

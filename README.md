@@ -31,7 +31,7 @@ scripts/build-pdfs.mjs               # MDX AST -> Typst -> PDF per deck
 scripts/build-maps.mjs               # content.json -> maps for every module
 scripts/lib/source.mjs               # shared MDX source loader for site + PDF
 scripts/typst/dispensa.typ           # print layout for the PDF handouts
-public/                              # favicon, images, _redirects SPA fallback
+public/                              # favicons (dispense + mappa), images, _redirects SPA fallback
 ```
 
 Generated PDFs are written to `public/pdf/` (gitignored, copied into `dist/` by

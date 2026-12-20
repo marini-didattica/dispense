@@ -263,6 +263,10 @@ textarea {
   stroke: none;
 }
 
+.o-brand-mark .o-mark-accent {
+  stroke: var(--amber);
+}
+
 .o-brand-copy {
   display: flex;
   flex-direction: column;

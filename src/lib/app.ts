@@ -323,17 +323,39 @@ function pdfDownloadMarkup(module: ModuleEntry): string {
   </a>`;
 }
 
+const DISPENSE_BRAND_MARK = `<svg viewBox="0 0 24 24">
+          <path d="M12 6.4C9.8 5.1 6.7 4.6 4 5v13.1c2.7-.4 5.8.1 8 1.4 2.2-1.3 5.3-1.8 8-1.4V5c-2.7-.4-5.8.1-8 1.4Z"/>
+          <path d="M12 6.4v13.1"/>
+          <path d="M6.8 9h2.4M6.8 11.8h2.4M6.8 14.6h1.6"/>
+          <path class="o-mark-accent" d="M15.5 6v6.1l1.35-.9 1.35.9V5.7"/>
+        </svg>`;
+
+const MAPPA_BRAND_MARK = `<svg viewBox="0 0 24 24">
+          <path d="M12 10V7M10.4 13.4 6.6 16.7M13.6 13.4l3.8 3.3"/>
+          <circle cx="12" cy="12" r="2"/>
+          <circle cx="12" cy="5.2" r="1.8"/>
+          <circle cx="5.8" cy="17.6" r="1.8"/>
+          <circle cx="18.2" cy="17.6" r="1.8"/>
+        </svg>`;
+
+const DEFAULT_FAVICON = '/favicon.svg';
+const MAPPA_FAVICON = '/favicon-mappa.svg';
+
+function syncFavicon(mapView: boolean): void {
+  const favicon = document.getElementById('site-favicon');
+  if (favicon) favicon.setAttribute('href', mapView ? MAPPA_FAVICON : DEFAULT_FAVICON);
+}
+
 function headerMarkup(module?: ModuleEntry, mapView = false): string {
   const hasMap = Boolean(module && moduleHasMap(module.id));
+  const brandMark = mapView ? MAPPA_BRAND_MARK : DISPENSE_BRAND_MARK;
   return `<header class="o-header">
     <div class="o-header-inner">
       <a href="/" class="o-brand" data-link>
-        <span class="o-brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/><circle cx="12" cy="12" r="2.2"/></svg>
-        </span>
+        <span class="o-brand-mark${mapView ? ' o-brand-mark--mappa' : ''}" aria-hidden="true">${brandMark}</span>
         <span class="o-brand-copy">
           <strong>Marini didattica</strong>
-          <small>dispensa · lettura facilitata</small>
+          <small>dispense</small>
         </span>
       </a>
       ${
@@ -1148,6 +1170,7 @@ function render(): void {
     ${settingsPanelMarkup()}
   `;
 
+  syncFavicon(mapView);
   syncSettingsUI();
   if (route.type === 'module' && route.module.hasSections) {
     cleanup = mapView && moduleHasMap(route.module.id) ? bindMapPage() : bindModulePage();
