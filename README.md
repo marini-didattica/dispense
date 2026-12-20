@@ -26,10 +26,16 @@ src/
 │   └── settings.ts                  # shared didattica-settings + local layout
 ├── styles/global.css                # Dispense 3.0 + Mappa concettuale styles
 └── main.ts
-scripts/build-content.mjs            # MDX -> normalized content.json
+scripts/build-content.mjs            # MDX AST -> normalized content.json
+scripts/build-pdfs.mjs               # MDX AST -> Typst -> PDF per deck
 scripts/build-maps.mjs               # content.json -> maps for every module
+scripts/lib/source.mjs               # shared MDX source loader for site + PDF
+scripts/typst/dispensa.typ           # print layout for the PDF handouts
 public/                              # favicon, images, _redirects SPA fallback
 ```
+
+Generated PDFs are written to `public/pdf/` (gitignored, copied into `dist/` by
+Vite).
 
 The old `options/` showcase, Astro pages/components/layouts and old styles are
 gone. The repo now only ships the production dispense app.
@@ -58,16 +64,27 @@ gone. The repo now only ships the production dispense app.
 - Reading preferences sync with the main site, materiale and judge through the
   shared `didattica-settings` cookie/localStorage key; the layout choice is
   local to this site.
+- Every module reading page has a **Scarica PDF** button pointing to
+  `/pdf/<module>.pdf`. The PDF is generated from the same MDX AST with Typst
+  (different, print-oriented presentation; all collapses printed open, no
+  Mappa concettuale, no interactive JSX components). JSX components other than
+  `Collapse` are omitted from PDFs by default; add a component to
+  `PDF_STATIC_COMPONENTS` in `scripts/build-pdfs.mjs` only if it is static and
+  safe to print.
 
 ## Development
 
 ```sh
 bun install
-bun run dev            # content build + Vite dev server
+bun run dev            # content build + PDF build + Vite dev server
 bun run content:build  # regenerate src/data/content.json from MDX
-bun run build          # content build + tsc --noEmit + vite build -> dist/
+bun run pdf:build      # regenerate public/pdf/*.pdf from MDX
+bun run build          # content + PDF build + tsc --noEmit + vite build -> dist/
 bun run preview        # preview dist/
 ```
+
+The PDF build requires Typst 0.15 (`typst` on the PATH; set `TYPST` to override
+the binary). The CI workflow installs it with `typst-community/setup-typst`.
 
 ## Content
 
@@ -106,8 +123,9 @@ uploads `dist/` to the `marini-didattica-dispense` Cloudflare Pages project.
 It needs `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and the Pages project
 `marini-didattica-dispense`. `public/_redirects` provides the SPA fallback.
 
-After deploy, the workflow purges the dispense HTML routes from the Cloudflare
-cache of the `mattia-marini.com` zone. This needs a repository secret
+After deploy, the workflow purges the dispense HTML routes (and generated PDF
+URLs) from the Cloudflare cache of the `mattia-marini.com` zone. This needs a
+repository secret
 `CLOUDFLARE_CACHE_PURGE_TOKEN` containing a Cloudflare API token with
 `Zone → Cache Purge → Purge` permission on `mattia-marini.com`. If the secret
 is missing the step logs a warning and skips the purge; if present and rejected,

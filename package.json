@@ -8,8 +8,9 @@
   },
   "scripts": {
     "content:build": "node scripts/build-content.mjs",
-    "dev": "node scripts/build-content.mjs && vite --host",
-    "build": "node scripts/build-content.mjs && tsc --noEmit && vite build",
+    "pdf:build": "node scripts/build-pdfs.mjs",
+    "dev": "node scripts/build-content.mjs && node scripts/build-pdfs.mjs && vite --host",
+    "build": "node scripts/build-content.mjs && node scripts/build-pdfs.mjs && tsc --noEmit && vite build",
     "preview": "vite preview --host"
   },
   "dependencies": {

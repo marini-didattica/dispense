@@ -865,6 +865,54 @@ textarea {
   border-color: var(--cyan);
 }
 
+.o-module-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.9rem;
+  margin-top: 0.85rem;
+}
+
+.o-module-actions .o-module-legacy {
+  margin: 0;
+}
+
+.o-pdf-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.72rem;
+  border: 1px solid color-mix(in oklch, var(--sec) 42%, var(--border));
+  border-radius: 2px;
+  background: var(--sec-soft);
+  color: var(--sec-ink);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.o-pdf-download:hover {
+  border-color: var(--sec);
+  background: var(--sec-tint);
+  color: var(--ink);
+}
+
+.o-pdf-download svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .o-kicker {
   margin: 0 0 0.5rem;
   font-family: var(--font-mono);

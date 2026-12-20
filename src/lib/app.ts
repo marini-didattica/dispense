@@ -314,6 +314,15 @@ function legacyLinkMarkup(module: ModuleEntry): string {
   return `<p class="o-module-legacy"><a href="${escapeHtml(legacyModuleUrl(module.id))}" target="_blank" rel="noopener noreferrer">Versione legacy ↗</a></p>`;
 }
 
+function pdfDownloadMarkup(module: ModuleEntry): string {
+  const href = `/pdf/${module.id}.pdf`;
+  const filename = `${module.slug}.pdf`;
+  return `<a class="o-pdf-download" href="${escapeHtml(href)}" download="${escapeHtml(filename)}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+    <span>Scarica PDF</span>
+  </a>`;
+}
+
 function headerMarkup(module?: ModuleEntry, mapView = false): string {
   const hasMap = Boolean(module && moduleHasMap(module.id));
   return `<header class="o-header">
@@ -610,7 +619,10 @@ function renderModule(module: ModuleEntry): string {
       <p class="o-kicker">${escapeHtml(trackLabel)} · MODULO ${String(module.order).padStart(2, '0')}</p>
       <h1>${escapeHtml(module.title)}</h1>
       <p class="o-module-summary">${escapeHtml(module.summary)}</p>
-      ${legacyLinkMarkup(module)}
+      <div class="o-module-actions">
+        ${pdfDownloadMarkup(module)}
+        ${legacyLinkMarkup(module)}
+      </div>
       <dl class="o-stats">
         <div><dt>SEZIONI</dt><dd>${module.stats.sections}</dd></div>
         <div><dt>SCHEDE</dt><dd>${module.stats.details}</dd></div>

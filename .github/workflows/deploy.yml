@@ -37,6 +37,11 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v5
+        with:
+          typst-version: 0.15.1
+
       - name: Build
         run: bun run build
 
@@ -75,7 +80,19 @@ jobs:
             "/seconde/5-esercizi-avanzati/" \
             "/olimpiadi/1-programmazione-dinamica/" \
             "/olimpiadi/2-soluzioni-problemi-oii/" \
-            "/extra/vscode-web/"; do
+            "/extra/vscode-web/" \
+            "/pdf/prime/1-introduzione-python.pdf" \
+            "/pdf/prime/2-esercizi-python.pdf" \
+            "/pdf/prime/3-python-idiomatico.pdf" \
+            "/pdf/prime/4-funzioni-python.pdf" \
+            "/pdf/seconde/1-introduzione-python.pdf" \
+            "/pdf/seconde/2-esercizi-python.pdf" \
+            "/pdf/seconde/3-python-idiomatico.pdf" \
+            "/pdf/seconde/4-funzioni-python.pdf" \
+            "/pdf/seconde/5-esercizi-avanzati.pdf" \
+            "/pdf/olimpiadi/1-programmazione-dinamica.pdf" \
+            "/pdf/olimpiadi/2-soluzioni-problemi-oii.pdf" \
+            "/pdf/extra/vscode-web.pdf"; do
             if [ "$first" -eq 0 ]; then payload+=','; fi
             payload+="\"https://dispense.didattica.mattia-marini.com${path}\""
             first=0
